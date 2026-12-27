@@ -13,30 +13,27 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="article">
-  <a class="skip-link" href="#article-page" data-i18n="skip">Skip to article</a>
+  <a class="skip-link" href="#article-page">Skip to article</a>
 
   <header class="site-header">
     <div class="container masthead">
       <a class="brand" href="index.html">
         <span class="brand-title">1001 <em>ATTACKS</em></span>
-        <span class="brand-sub" data-i18n="tagline">Global Wrestling Media &amp; Technical Archive</span>
+        <span class="brand-sub">Global Wrestling Media &amp; Technical Archive</span>
       </a>
       <div class="header-actions">
-        <div class="lang-switch" role="group" aria-label="Language / Язык">
-          <button type="button" data-lang="en" aria-pressed="true">EN</button>
-          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
-        </div>
+        <div id="google_translate_element" class="gt-slot" role="group" aria-label="Translate this site"></div>
         <a class="btn btn-accent" href="mailto:1001attacks@gmail.com" aria-label="Contact / Submit Story">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6L22 7"/></svg>
-          <span class="contact-label" data-i18n="contactBtn">Contact</span><span class="contact-extra" data-i18n="contactExtra"> / Submit Story</span>
+          <span class="contact-label">Contact</span><span class="contact-extra"> / Submit Story</span>
         </a>
       </div>
     </div>
     <nav class="container main-nav" aria-label="Main navigation">
-      <a href="index.html#articles" data-i18n="navArticles">Articles</a>
-      <a href="index.html?cat=technical#articles" data-i18n="navTechniques">Techniques</a>
-      <a href="index.html?cat=news#articles" data-i18n="navNews">News</a>
-      <a href="index.html#about" data-i18n="navAbout">About</a>
+      <a href="index.html#articles">Articles</a>
+      <a href="index.html?cat=technical#articles">Techniques</a>
+      <a href="index.html?cat=news#articles">News</a>
+      <a href="index.html#about">About</a>
     </nav>
   </header>
 
@@ -53,35 +50,53 @@
     <div class="container footer-grid">
       <div>
         <h3>1001 ATTACKS</h3>
-        <p data-i18n="footerAbout">An informational &amp; educational wrestling resource for fans, athletes and coaches. Long-form analytics, technical breakdowns and tournament news — free, in English and Russian, beyond the 2,200-character limit.</p>
+        <p>An informational &amp; educational wrestling resource for fans, athletes and coaches. Long-form analytics, technical breakdowns and tournament news — free in any language, beyond the 2,200-character limit.</p>
         <a class="btn btn-accent" href="mailto:1001attacks@gmail.com">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6L22 7"/></svg>
           <span>1001attacks@gmail.com</span>
         </a>
       </div>
       <div>
-        <h3 data-i18n="footerExplore">Explore the archive</h3>
+        <h3>Explore the archive</h3>
         <ul>
-          <li><a href="index.html#articles" data-i18n="fNavAll">All articles</a></li>
-          <li><a href="index.html?cat=technical#articles" data-i18n="fNavTechnical">Technical breakdowns</a></li>
-          <li><a href="index.html?cat=news#articles" data-i18n="fNavNews">Tournament news</a></li>
-          <li><a href="index.html?cat=story#articles" data-i18n="fNavStory">Interviews &amp; stories</a></li>
-          <li><a href="index.html#about" data-i18n="fNavAbout">About the project</a></li>
+          <li><a href="index.html#articles">All articles</a></li>
+          <li><a href="index.html?cat=technical#articles">Technical breakdowns</a></li>
+          <li><a href="index.html?cat=news#articles">Tournament news</a></li>
+          <li><a href="index.html?cat=story#articles">Interviews &amp; stories</a></li>
+          <li><a href="index.html#about">About the project</a></li>
         </ul>
       </div>
       <div>
-        <h3 data-i18n="footerContact">Contact for coaches &amp; athletes</h3>
-        <p data-i18n="footerContactText">Pitch a technique breakdown, share a training story or ask a question — the editorial desk reads every email.</p>
-        <p><a href="mailto:1001attacks@gmail.com" data-i18n="footerEmail">Write to 1001attacks@gmail.com →</a></p>
+        <h3>Contact for coaches &amp; athletes</h3>
+        <p>Pitch a technique breakdown, share a training story or ask a question — the editorial desk reads every email.</p>
+        <p><a href="mailto:1001attacks@gmail.com">Write to 1001attacks@gmail.com →</a></p>
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>© 2026 1001 ATTACKS · <span data-i18n="footerTag">Global Wrestling Media &amp; Technical Archive</span></p>
-      <p data-i18n="footerNote">Lightweight static site · GitHub Pages ready</p>
+      <p>© 2026 1001 ATTACKS · <span>Global Wrestling Media &amp; Technical Archive</span></p>
+      <p>Lightweight static site · GitHub Pages ready</p>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" hidden></div>
   <script src="app.js" defer></script>
+  <!-- Google Translate: full-site translation into any language -->
+  <script>
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: "en",
+        autoDisplay: false
+      }, "google_translate_element");
+    }
+  </script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+          onerror="document.getElementById('google_translate_element').style.display='none'"></script>
+  <script>
+    /* offline / blocked widget: hide the empty slot so the header stays clean */
+    setTimeout(function () {
+      var slot = document.getElementById("google_translate_element");
+      if (slot && !slot.firstChild) slot.style.display = "none";
+    }, 5000);
+  </script>
 </body>
 </html>

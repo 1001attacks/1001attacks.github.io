@@ -200,29 +200,59 @@ a, button, .video-facade { touch-action: manipulation; }
   flex: none;
 }
 
-.lang-switch {
+/* ---------- Google Translate widget (header slot + banner suppression) ---------- */
+
+/* The widget injects a fixed banner iframe and shifts the page down with an
+   inline `body { top: Npx }` — suppress both so the sticky header never moves. */
+body { top: 0 !important; }
+.goog-te-banner-frame, .skiptranslate > iframe, #goog-gt-tt { display: none !important; }
+
+/* The slot styled like the rest of the header controls */
+.gt-slot {
+  position: relative;
   display: inline-flex;
+  align-items: center;
   border: 1px solid var(--line);
   border-radius: 999px;
   overflow: hidden;
 }
-.lang-switch button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 .75rem;
+.gt-slot::after {
+  content: "▾";
+  position: absolute;
+  right: .55rem;
+  pointer-events: none;
+  font-size: .62rem;
+  color: var(--muted);
+}
+/* strip Google's default gadget chrome: logo, "Powered by", stray label text */
+.gt-slot .goog-te-gadget {
+  font-size: 0 !important;
+  line-height: 1;
+  margin: 0 !important;
+}
+.gt-slot .goog-logo-link,
+.gt-slot .goog-te-gadget > span > a,
+.gt-slot .goog-te-gadget-icon { display: none !important; }
+.gt-slot .goog-te-combo {
+  appearance: none;
+  -webkit-appearance: none;
   border: 0;
   background: transparent;
-  color: var(--ink);
+  cursor: pointer;
   font-family: var(--sans);
   font-size: .78rem;
   font-weight: 600;
-  cursor: pointer;
+  color: var(--ink);
+  min-height: 44px;
+  max-width: clamp(96px, 24vw, 150px);
+  padding: 0 1.35rem 0 .85rem;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  outline-offset: -2px;
 }
-.lang-switch button[aria-pressed="true"] {
-  background: var(--ink);
-  color: #fff;
-}
+.gt-slot .goog-te-combo:focus-visible { outline: 2px solid var(--crimson); }
+.gt-slot .goog-te-combo option { font-weight: 500; }
 
 .main-nav {
   display: flex;

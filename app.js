@@ -1,8 +1,12 @@
 /* ============================================================
    1001 ATTACKS — app.js
-   Article feed + category filters + RU/EN switcher + article reader.
+   Article feed + category filters + article reader.
    Vanilla JS, no dependencies. Video embeds are click-to-load
    facades so nothing streams until the reader asks for it.
+   Site language: English UI + Google Translate widget for every
+   other language (see index.html / article.html footer scripts).
+   Articles are authored in ONE language (flat title/excerpt/body);
+   the legacy bilingual `i18n` object is still supported.
    ============================================================ */
 (function () {
   "use strict";
@@ -10,174 +14,6 @@
   var PAGE = document.body.dataset.page || "home";
   var EMAIL = "1001attacks@gmail.com";
   var MAILTO = "mailto:" + EMAIL;
-  var LS_KEY = "a1001lang";
-
-  /* ---------------- i18n ---------------- */
-
-  var I18N = {
-    en: {
-      skip: "Skip to content",
-      tagline: "Global Wrestling Media & Technical Archive",
-      navArticles: "Articles",
-      navTechniques: "Techniques",
-      navNews: "News",
-      navAbout: "About",
-
-      heroKicker: "International wrestling media",
-      heroTitle: "Deep-dive wrestling analytics, technical breakdowns, and global news.",
-      heroMission: "1001 ATTACKS is an independent editorial home for the world wrestling community — athletes, coaches and fans worldwide. We publish what a short caption can never hold: long-form analysis of freestyle, Greco-Roman and women's wrestling, free for everyone, in English and Russian.",
-      heroCta: "Read Latest Articles",
-      contactBtn: "Contact",
-      contactExtra: " / Submit Story",
-      contactSubmit: "Contact / Submit Story",
-      stat1d: "Free & open access",
-      stat2d: "Styles covered",
-      stat3d: "Characters per deep dive",
-
-      feedKicker: "The archive",
-      feedTitle: "Latest Articles",
-      tabAll: "All",
-      loading: "Loading the archive…",
-      loadError: "The article feed could not be loaded.",
-      loadErrorHint: "If you opened this page as a local file, serve the folder with any static server (e.g. python3 -m http.server) and try again.",
-      retry: "Retry",
-      emptyFeed: "No articles in this category yet.",
-      readMore: "Read article",
-      minRead: "min read",
-      translationNote: "English version",
-
-      backToArticles: "← Back to all articles",
-      share: "Share",
-      copied: "Link copied to clipboard",
-      copyFail: "Could not copy — please copy the address from the browser bar",
-      contactSubmit: "Contact / Submit Story",
-      notFound: "Article not found.",
-      notFoundHint: "It may have been renamed. Browse the archive instead:",
-      prevArticle: "← Previous article",
-      nextArticle: "Next article →",
-      playVideo: "Play video",
-
-      aboutKicker: "About the project",
-      aboutTitle: "Wrestling, explained properly",
-      aboutP1: "1001 ATTACKS is an independent, informational and educational wrestling resource for a worldwide community of fans, active athletes and coaches. It exists as a place to read long-form technical breakdowns, tournament analytics, interviews and history that simply do not fit into a short post caption.",
-      aboutP2: "Every article here is free and open, published in English and Russian, because world wrestling speaks both languages. Coaches and athletes who want to contribute a breakdown, share a training story or propose a topic are always welcome — the fastest way to reach the editorial desk is email.",
-
-      footerAbout: "An informational & educational wrestling resource for fans, athletes and coaches. Long-form analytics, technical breakdowns and tournament news — free, in English and Russian, beyond the 2,200-character limit.",
-      footerExplore: "Explore the archive",
-      fNavAll: "All articles",
-      fNavTechnical: "Technical breakdowns",
-      fNavNews: "Tournament news",
-      fNavStory: "Interviews & stories",
-      fNavAbout: "About the project",
-      footerContact: "Contact for coaches & athletes",
-      footerContactText: "Pitch a technique breakdown, share a training story or ask a question — the editorial desk reads every email.",
-      footerEmail: "Write to 1001attacks@gmail.com →",
-      footerTag: "Global Wrestling Media & Technical Archive",
-      footerNote: "Lightweight static site · GitHub Pages ready"
-    },
-    ru: {
-      skip: "Перейти к содержимому",
-      tagline: "Мировое борцовское медиа и технический архив",
-      navArticles: "Статьи",
-      navTechniques: "Техника",
-      navNews: "Новости",
-      navAbout: "О проекте",
-
-      heroKicker: "Международное борцовское медиа",
-      heroTitle: "Глубокая аналитика, технические разборы и мировые новости борьбы.",
-      heroMission: "1001 ATTACKS — независимая редакция для мирового борцовского сообщества: спортсмены, тренеры и болельщики со всего мира. Мы публикуем то, что не вместит короткая подпись: длинные разборы вольной, греко-римской и женской борьбы — бесплатно, на русском и английском.",
-      heroCta: "Читать последние статьи",
-      contactBtn: "Связаться",
-      contactExtra: " / Предложить историю",
-      contactSubmit: "Связаться / Предложить историю",
-      stat1d: "Бесплатный доступ",
-      stat2d: "Стиля борьбы",
-      stat3d: "Знаков в разборе",
-
-      feedKicker: "Архив",
-      feedTitle: "Последние статьи",
-      tabAll: "Все",
-      loading: "Загружаем архив…",
-      loadError: "Не удалось загрузить ленту статей.",
-      loadErrorHint: "Если страница открыта как локальный файл, запустите папку через любой статический сервер (например python3 -m http.server) и попробуйте снова.",
-      retry: "Повторить",
-      emptyFeed: "В этой категории пока нет статей.",
-      readMore: "Читать статью",
-      minRead: "мин чтения",
-      translationNote: "Английская версия",
-
-      backToArticles: "← Ко всем статьям",
-      share: "Поделиться",
-      copied: "Ссылка скопирована в буфер обмена",
-      copyFail: "Не удалось скопировать — скопируйте адрес из строки браузера",
-      contactSubmit: "Связаться / Предложить историю",
-      notFound: "Статья не найдена.",
-      notFoundHint: "Возможно, она была переименована. Посмотрите архив:",
-      prevArticle: "← Предыдущая статья",
-      nextArticle: "Следующая статья →",
-      playVideo: "Смотреть видео",
-
-      aboutKicker: "О проекте",
-      aboutTitle: "Борьба, объяснённая по-настоящему",
-      aboutP1: "1001 ATTACKS — независимое информационно-образовательное борцовское медиа для всемирного сообщества болельщиков, действующих спортсменов и тренеров. Здесь выходят длинные технические разборы, аналитика турниров, интервью и история, которым просто не хватает места в короткой подписи к посту.",
-      aboutP2: "Каждая статья здесь бесплатна и открыта, публикуется на русском и английском — мировая борьба говорит на обоих языках. Тренеры и спортсмены, которые хотят предложить разбор, поделиться историей подготовки или темой, всегда приветствуются: самый быстрый путь до редакции — электронная почта.",
-
-      footerAbout: "Информационно-образовательный борцовский ресурс для болельщиков, спортсменов и тренеров. Длинная аналитика, технические разборы и новости турниров — бесплатно, на русском и английском, без лимита в 2 200 знаков.",
-      footerExplore: "Разделы архива",
-      fNavAll: "Все статьи",
-      fNavTechnical: "Технические разборы",
-      fNavNews: "Новости турниров",
-      fNavStory: "Интервью и истории",
-      fNavAbout: "О проекте",
-      footerContact: "Контакты для тренеров и спортсменов",
-      footerContactText: "Предложите разбор приёма, расскажите историю подготовки или задайте вопрос — редакция читает каждое письмо.",
-      footerEmail: "Написать на 1001attacks@gmail.com →",
-      footerTag: "Мировое борцовское медиа и технический архив",
-      footerNote: "Лёгкий статический сайт · готов к GitHub Pages"
-    }
-  };
-
-  var lang = "en";
-  try {
-    var saved = localStorage.getItem(LS_KEY);
-    if (saved === "en" || saved === "ru") lang = saved;
-    else if ((navigator.language || "").toLowerCase().indexOf("ru") === 0) lang = "ru";
-  } catch (e) { /* storage unavailable — keep default */ }
-
-  function t(key) {
-    var d = I18N[lang];
-    return d && d[key] != null ? d[key] : (I18N.en[key] != null ? I18N.en[key] : key);
-  }
-
-  function applyStaticI18n() {
-    document.documentElement.lang = lang;
-    document.querySelectorAll("[data-i18n]").forEach(function (el) {
-      el.textContent = t(el.getAttribute("data-i18n"));
-    });
-    var contactBtn = document.querySelector(".header-actions .btn-accent");
-    if (contactBtn) contactBtn.setAttribute("aria-label", t("contactSubmit"));
-    document.querySelectorAll(".lang-switch button").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
-    });
-  }
-
-  document.querySelectorAll(".lang-switch button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      if (b.dataset.lang === lang) return;
-      lang = b.dataset.lang;
-      try { localStorage.setItem(LS_KEY, lang); } catch (e) { /* ignore */ }
-      applyStaticI18n();
-      if (PAGE === "home") {
-        if (DATA) { renderTabs(); renderFeed(); }
-        var feedStatus = document.getElementById("feed-status");
-        if (lastHomeError && feedStatus && !feedStatus.hidden) showHomeError();
-      } else if (currentArticle) {
-        renderArticle(currentArticle);
-      } else if (lastArticleError) {
-        showArticleError(lastArticleError.notFound);
-      }
-    });
-  });
 
   /* ---------------- helpers ---------------- */
 
@@ -188,10 +24,29 @@
     return node;
   }
 
+  /* Article text accessor. New format: flat fields in one language —
+     { title, excerpt, body }. Legacy format: i18n.{en,ru} (en preferred,
+     ru as fallback so old entries keep working whatever they contain). */
+  function tr(a) {
+    if (a.title != null) {
+      return { title: a.title, excerpt: a.excerpt || "", body: a.body || [] };
+    }
+    var i = a.i18n || {};
+    return i.en || i.ru || { title: a.id, excerpt: "", body: [] };
+  }
+
+  /* Caption accessor: plain string in any language, or legacy {en,ru}. */
+  function caption(c) {
+    if (c == null) return "";
+    return typeof c === "string" ? c : (c.en || c.ru || "");
+  }
+
+  /* Visitor's own locale → month names follow whatever language
+     Google Translate is (or is not) applying. */
   function fmtDate(iso) {
     try {
       return new Date(iso + "T12:00:00").toLocaleDateString(
-        lang === "ru" ? "ru-RU" : "en-US",
+        undefined,
         { day: "numeric", month: "long", year: "numeric" }
       );
     } catch (e) { return iso; }
@@ -202,7 +57,7 @@
     for (var i = 0; i < DATA.categories.length; i++) {
       if (DATA.categories[i].id === id) {
         var lbl = DATA.categories[i].label;
-        return lbl[lang] || lbl.en || id;
+        return typeof lbl === "string" ? lbl : (lbl.en || id);
       }
     }
     return id;
@@ -254,7 +109,7 @@
     container.appendChild(el("p", null, message));
     if (opts && opts.hint) container.appendChild(el("p", null, opts.hint));
     if (opts && opts.retry) {
-      var btn = el("button", "btn", t("retry"));
+      var btn = el("button", "btn", opts.retryLabel || "Retry");
       btn.type = "button";
       btn.addEventListener("click", opts.retry);
       container.appendChild(btn);
@@ -278,7 +133,7 @@
     var wrap = el("div", "video-facade");
     wrap.setAttribute("role", "button");
     wrap.setAttribute("tabindex", "0");
-    wrap.setAttribute("aria-label", t("playVideo") + " — " + provider);
+    wrap.setAttribute("aria-label", "Play video — " + provider);
     wrap.appendChild(el("span", "video-facade__provider", provider === "rutube" ? "RuTube" : "YouTube"));
 
     var play = el("button", "video-facade__play");
@@ -333,18 +188,18 @@
       var ok = document.execCommand("copy");
       document.body.removeChild(ta);
       if (ok) done();
-      else toast(t("copyFail"));
+      else toast("Could not copy — please copy the address from the browser bar");
     } catch (e) {
-      toast(t("copyFail"));
+      toast("Could not copy — please copy the address from the browser bar");
     }
   }
 
-  function shareArticle(article, tr) {
+  function shareArticle(article, title) {
     var url = location.href;
     if (navigator.share) {
-      navigator.share({ title: tr.title, url: url }).catch(function () { /* user cancelled */ });
+      navigator.share({ title: title, url: url }).catch(function () { /* user cancelled */ });
     } else {
-      copyText(url, function () { toast(t("copied")); });
+      copyText(url, function () { toast("Link copied to clipboard"); });
     }
   }
 
@@ -358,10 +213,9 @@
     var c = params.get("cat");
     if (c) activeCat = c;
 
-    var grid = document.getElementById("feed-grid");
     var status = document.getElementById("feed-status");
     status.hidden = false;
-    status.textContent = t("loading");
+    status.textContent = "Loading the archive…";
 
     loadData()
       .then(function () {
@@ -384,16 +238,17 @@
   }
 
   function showHomeError() {
-    statusBox(document.getElementById("feed-status"), t("loadError"), {
-      hint: t("loadErrorHint"),
+    statusBox(document.getElementById("feed-status"), "The article feed could not be loaded.", {
+      hint: "If you opened this page as a local file, serve the folder with any static server (e.g. python3 -m http.server) and try again.",
       retry: function () {
         DATA_PROMISE = null;
-        document.getElementById("feed-status").hidden = true;
-        document.getElementById("feed-status").textContent = t("loading");
-        document.getElementById("feed-status").hidden = false;
+        var status = document.getElementById("feed-status");
+        status.hidden = true;
+        status.textContent = "Loading the archive…";
+        status.hidden = false;
         loadData().then(function () {
           lastHomeError = false;
-          document.getElementById("feed-status").hidden = true;
+          status.hidden = true;
           renderTabs();
           renderFeed();
         }).catch(function () { lastHomeError = true; showHomeError(); });
@@ -416,8 +271,11 @@
   function renderTabs() {
     var box = document.getElementById("filter-tabs");
     box.textContent = "";
-    var list = [{ id: "all", label: t("tabAll") }].concat(
-      DATA.categories.map(function (c) { return { id: c.id, label: c.label[lang] || c.label.en || c.id }; })
+    var list = [{ id: "all", label: "All" }].concat(
+      DATA.categories.map(function (c) {
+        var lbl = c.label;
+        return { id: c.id, label: typeof lbl === "string" ? lbl : (lbl.en || c.id) };
+      })
     );
     list.forEach(function (c) {
       var n = c.id === "all"
@@ -457,12 +315,11 @@
     });
 
     if (!list.length) {
-      grid.appendChild(el("p", "status-box", t("emptyFeed")));
+      grid.appendChild(el("p", "status-box", "No articles in this category yet."));
       return;
     }
 
     list.forEach(function (a, i) {
-      var tr = a.i18n[lang] || a.i18n.en;
       var card = el("article", "card" + (i === 0 ? " card--lead" : ""));
       card.dataset.cat = a.category;
 
@@ -487,20 +344,20 @@
       meta.appendChild(el("span", "chip", catLabel(a.category)));
       meta.dataset.cat = a.category;
       meta.appendChild(document.createTextNode(fmtDate(a.date)));
-      meta.appendChild(document.createTextNode(" · " + a.readTime + " " + t("minRead")));
+      meta.appendChild(document.createTextNode(" · " + a.readTime + " min read"));
       card.appendChild(meta);
 
       var h3 = el("h3", "card-title");
-      var link = el("a", null, tr.title);
+      var link = el("a", null, tr(a).title);
       link.href = articleUrl(a.id);
       h3.appendChild(link);
       card.appendChild(h3);
 
-      card.appendChild(el("p", "card-excerpt", tr.excerpt));
+      card.appendChild(el("p", "card-excerpt", tr(a).excerpt));
 
       var more = el("a", "card-link");
       more.href = articleUrl(a.id);
-      more.innerHTML = t("readMore") + " <span class='arrow'>→</span>";
+      more.innerHTML = "Read article <span class='arrow'>→</span>";
       card.appendChild(more);
 
       grid.appendChild(card);
@@ -530,7 +387,7 @@
 
     var status = document.getElementById("article-status");
     status.hidden = false;
-    status.textContent = t("loading");
+    status.textContent = "Loading the archive…";
 
     loadData()
       .then(function () {
@@ -561,26 +418,26 @@
     root.hidden = true;
     status.hidden = false;
     status.textContent = "";
-    status.appendChild(el("p", null, notFound ? t("notFound") : t("loadError")));
-    if (notFound) status.appendChild(el("p", null, t("notFoundHint")));
-    var back = el("a", "btn", t("backToArticles"));
+    status.appendChild(el("p", null, notFound ? "Article not found." : "The article feed could not be loaded."));
+    if (notFound) status.appendChild(el("p", null, "It may have been renamed. Browse the archive instead:"));
+    var back = el("a", "btn", "← Back to all articles");
     back.href = "index.html#articles";
     status.appendChild(back);
   }
 
   function renderArticle(a) {
-    var tr = a.i18n[lang] || a.i18n.en;
+    var txt = tr(a);
     var root = document.getElementById("article-root");
     var status = document.getElementById("article-status");
     root.textContent = "";
     root.hidden = false;
     status.hidden = true;
 
-    document.title = tr.title + " — 1001 ATTACKS";
+    document.title = txt.title + " — 1001 ATTACKS";
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute("content", tr.excerpt);
+    if (md) md.setAttribute("content", txt.excerpt);
 
-    var back = el("a", "back-link", t("backToArticles"));
+    var back = el("a", "back-link", "← Back to all articles");
     back.href = "index.html#articles";
     root.appendChild(back);
 
@@ -589,7 +446,7 @@
       var cover = el("figure", "article-cover");
       var img = document.createElement("img");
       img.src = a.image;
-      img.alt = tr.title;
+      img.alt = txt.title;
       img.decoding = "async";
       img.addEventListener("error", function () {
         if (cover.parentNode) cover.parentNode.removeChild(cover); /* missing file → text-only view */
@@ -604,34 +461,32 @@
     chip.dataset.cat = a.category;
     headMeta.appendChild(chip);
     head.appendChild(headMeta);
-    var h1 = el("h1", null, tr.title);
+    var h1 = el("h1", null, txt.title);
     head.appendChild(h1);
     root.appendChild(head);
 
     var meta = el("div", "article-meta");
     meta.appendChild(document.createTextNode(fmtDate(a.date)));
-    meta.appendChild(document.createTextNode(" · " + a.readTime + " " + t("minRead")));
-    if (!a.i18n[lang]) meta.appendChild(document.createTextNode(" · " + t("translationNote")));
+    meta.appendChild(document.createTextNode(" · " + a.readTime + " min read"));
     root.appendChild(meta);
 
-    root.appendChild(el("p", "standfirst", tr.excerpt));
+    root.appendChild(el("p", "standfirst", txt.excerpt));
 
     if (a.video) {
-      var cap = (a.video.caption && (a.video.caption[lang] || a.video.caption.en)) || "";
-      root.appendChild(buildVideo(a.video, cap));
+      root.appendChild(buildVideo(a.video, caption(a.video.caption)));
     }
 
     var body = el("div", "article-body");
-    body.innerHTML = tr.body.join("\n"); // trusted content from our own articles.json
+    body.innerHTML = txt.body.join("\n"); // trusted content from our own articles.json
     root.appendChild(body);
 
     var actions = el("div", "article-actions");
-    var shareBtn = el("button", "btn btn-ghost", t("share"));
+    var shareBtn = el("button", "btn btn-ghost", "Share");
     shareBtn.type = "button";
-    shareBtn.addEventListener("click", function () { shareArticle(a, tr); });
+    shareBtn.addEventListener("click", function () { shareArticle(a, txt.title); });
     actions.appendChild(shareBtn);
     actions.appendChild(el("span", "spacer"));
-    var contact = el("a", "btn btn-primary", t("contactSubmit"));
+    var contact = el("a", "btn btn-primary", "Contact / Submit Story");
     contact.href = MAILTO;
     contact.title = EMAIL;
     actions.appendChild(contact);
@@ -646,19 +501,16 @@
     var older = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
     [newer, older].forEach(function (nb, k) {
       if (!nb) return;
-      var ntr = nb.i18n[lang] || nb.i18n.en;
       var card = el("a", "next-card");
       card.href = articleUrl(nb.id);
-      card.appendChild(el("span", "dir", k === 0 ? t("prevArticle") : t("nextArticle")));
-      card.appendChild(el("span", "ntitle", ntr.title));
+      card.appendChild(el("span", "dir", k === 0 ? "← Previous article" : "Next article →"));
+      card.appendChild(el("span", "ntitle", tr(nb).title));
       nav.appendChild(card);
     });
     if (nav.childNodes.length) root.appendChild(nav);
   }
 
   /* ================= boot ================= */
-
-  applyStaticI18n();
 
   if (PAGE === "home") {
     initHome();

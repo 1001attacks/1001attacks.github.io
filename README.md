@@ -13,7 +13,7 @@ Built for GitHub Pages — pure HTML/CSS/JS, no build step, no dependencies, sys
 | `index.html` | Homepage: masthead, hero, category-filtered article feed, about, footer |
 | `article.html` | Reader view (`article.html?id=<slug>`): distraction-free long-read typography, share, video embeds |
 | `style.css` | Mobile-first editorial design (#FAFAFA / #111111 / navy / crimson) |
-| `app.js` | Feed rendering, category filters, RU/EN language switcher, article loader, click-to-load video facades |
+| `app.js` | Feed rendering, category filters, article loader, click-to-load video facades |
 | `articles.json` | **All article content lives here — edit this file to publish** |
 | `images/` | Optional folder for article cover photos (compressed `.webp` / `.jpg`) |
 
@@ -40,10 +40,9 @@ Append an object to the `articles` array:
   "readTime": 9,
   "image": "images/my-photo.webp",
   "video": null,
-  "i18n": {
-    "en": { "title": "…", "excerpt": "…", "body": ["<p>…</p>", "<h2>…</h2>", "<blockquote>…</blockquote>"] },
-    "ru": { "title": "…", "excerpt": "…", "body": ["<p>…</p>"] }
-  }
+  "title": "…",
+  "excerpt": "…",
+  "body": ["<p>…</p>", "<h2>…</h2>", "<blockquote>…</blockquote>"]
 }
 ```
 
@@ -53,21 +52,21 @@ Rules and options:
 - `category` — `technical` | `news` | `story`. Tabs and their labels come from the `categories` array at the top of the file (rename labels freely, or add a new category and it appears as a new tab automatically).
 - `date` — `YYYY-MM-DD`; the feed sorts by date, newest first. The first card in the list is rendered as the large "lead" card.
 - `readTime` — integer minutes, shown in the meta line.
+- `title` / `excerpt` / `body` — **write in ONE language, any language** (Russian, English, Persian, Georgian — whichever you drafted in). No translation pairs needed: the built-in Google Translate selector translates the whole site, these texts included, for every visitor. `body` is an array of HTML block strings (`<p>`, `<h2>`, `<h3>`, `<ul>/<li>`, `<ol>`, `<blockquote>`, `<strong>`, `<em>`, `<a href>`). Rendered as-is, so keep it to these tags. Long reads of 5,000–15,000 characters are what the reader view is designed for.
+- Legacy bilingual format still works: an article with an `i18n: { en: {...}, ru: {...} }` object instead of flat `title/excerpt/body` renders its English version (Russian as fallback). New articles don't need it.
 - `image` — optional cover photo: a short path like `"images/my-photo.webp"` pointing to a file inside the repo's `images/` folder. It renders full-width at the top of the reader view (with the title as alt text) and as a 16:9 cover on the feed card. Compress covers to 200–300 KB, `.webp` or quality-tuned `.jpg`, ideally ≥1200px wide. If the file is missing or the path has a typo, the image is skipped silently — the card/article stays clean. Omit the field for text-only articles.
-- `body` — array of HTML block strings (`<p>`, `<h2>`, `<h3>`, `<ul>/<li>`, `<ol>`, `<blockquote>`, `<strong>`, `<em>`, `<a href>`). Rendered as-is, so keep it to these tags. Long reads of 5,000–15,000 characters are what the reader view is designed for.
-- `i18n.ru` is optional — if a Russian version is missing, the reader falls back to English and marks it in the meta line.
 - **Embedded video (bandwidth-saving):** instead of an `<iframe>` in the body, set a structured video field:
 
 ```json
-"video": { "provider": "youtube", "id": "VIDEO_ID", "caption": { "en": "…", "ru": "…" } }
+"video": { "provider": "youtube", "id": "VIDEO_ID", "caption": "…" }
 ```
 
-  `provider` is `youtube` or `rutube`. The reader shows a lightweight play facade and loads the player only when clicked. For RuTube, `id` is the UUID part of a `rutube.ru/video/<uuid>/` link. Leave `video: null` for text-only articles.
+  `provider` is `youtube` or `rutube`. `caption` is a plain string in your language (a legacy `{ "en": "…", "ru": "…" }` object also still works). The reader shows a lightweight play facade and loads the player only when clicked. For RuTube, `id` is the UUID part of a `rutube.ru/video/<uuid>/` link. Leave `video: null` for text-only articles.
 
 ## Features
 
 - **Mobile-first** — 95% of the audience reads on smartphones: single-column layout, horizontally scrollable filter tabs, readable 17–18px serif long-read typography, no fixed widths.
-- **RU / EN switcher** — full UI + article content translation, remembered in `localStorage`, auto-detects Russian browsers on first visit.
+- **Google Translate built in** — a compact selector in the header (on both pages) translates the entire site — UI, feed, full articles — into any Google Translate language (Russian, Persian, Turkish, Japanese, Georgian, French, Spanish…). The default top banner frame is suppressed via CSS so it never shifts the layout; the header stays put. UI language of the site itself: English.
 - **Category filters** — All / Technical Breakdowns / Tournament News / Interviews & Stories, driven entirely by `articles.json`; deep links like `index.html?cat=news#articles` work for sharing.
 - **Share** — native share sheet on mobile, clipboard fallback on desktop.
 - **Cover photos** — optional `"image"` field per article: editorial cover on the feed card and at the top of the reader, cropped to a uniform 16:9, loaded lazily so off-screen covers never cost bandwidth.
