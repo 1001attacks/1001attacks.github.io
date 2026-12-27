@@ -154,6 +154,8 @@
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       el.textContent = t(el.getAttribute("data-i18n"));
     });
+    var contactBtn = document.querySelector(".header-actions .btn-accent");
+    if (contactBtn) contactBtn.setAttribute("aria-label", t("contactSubmit"));
     document.querySelectorAll(".lang-switch button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     });
@@ -368,6 +370,12 @@
         status.hidden = true;
         renderTabs();
         renderFeed();
+        /* the feed grew after the browser's own hash jump — re-anchor
+           so #articles / #about land below the sticky app bar */
+        if (location.hash) {
+          var target = document.getElementById(location.hash.slice(1));
+          if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
+        }
       })
       .catch(function () {
         lastHomeError = true;
@@ -393,6 +401,18 @@
     });
   }
 
+  /* Mobile: keep the active category tab visible on the swipeable strip */
+  function centerActiveTab(smooth) {
+    var btn = document.querySelector('#filter-tabs .tab[aria-pressed="true"]');
+    if (!btn || !btn.scrollIntoView) return;
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    btn.scrollIntoView({
+      behavior: smooth && !reduce ? "smooth" : "auto",
+      block: "nearest",
+      inline: "center"
+    });
+  }
+
   function renderTabs() {
     var box = document.getElementById("filter-tabs");
     box.textContent = "";
@@ -412,6 +432,7 @@
       btn.addEventListener("click", function () { setActiveCat(c.id, true); });
       box.appendChild(btn);
     });
+    centerActiveTab(false);
   }
 
   function setActiveCat(cat, fromClick) {
@@ -420,6 +441,7 @@
       b.setAttribute("aria-pressed", String(b.dataset.cat === cat));
     });
     renderFeed();
+    centerActiveTab(true);
     if (fromClick) {
       var url = location.pathname + (cat === "all" ? "" : "?cat=" + encodeURIComponent(cat)) + "#articles";
       try { history.replaceState(null, "", url); } catch (e) { /* file:// or restricted context — URL just stays */ }
