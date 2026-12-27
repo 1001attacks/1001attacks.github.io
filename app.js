@@ -3,7 +3,7 @@
    Article feed + category filters + article reader.
    Vanilla JS, no dependencies. Video embeds are click-to-load
    facades so nothing streams until the reader asks for it.
-   Site language: English UI + Google Translate widget for every
+   Site language: Russian UI + Google Translate widget for every
    other language (see index.html / article.html footer scripts).
    Articles are authored in ONE language (flat title/excerpt/body);
    the legacy bilingual `i18n` object is still supported.
@@ -109,7 +109,7 @@
     container.appendChild(el("p", null, message));
     if (opts && opts.hint) container.appendChild(el("p", null, opts.hint));
     if (opts && opts.retry) {
-      var btn = el("button", "btn", opts.retryLabel || "Retry");
+      var btn = el("button", "btn", opts.retryLabel || "Повторить");
       btn.type = "button";
       btn.addEventListener("click", opts.retry);
       container.appendChild(btn);
@@ -133,7 +133,7 @@
     var wrap = el("div", "video-facade");
     wrap.setAttribute("role", "button");
     wrap.setAttribute("tabindex", "0");
-    wrap.setAttribute("aria-label", "Play video — " + provider);
+    wrap.setAttribute("aria-label", "Смотреть видео — " + provider);
     wrap.appendChild(el("span", "video-facade__provider", provider === "rutube" ? "RuTube" : "YouTube"));
 
     var play = el("button", "video-facade__play");
@@ -188,9 +188,9 @@
       var ok = document.execCommand("copy");
       document.body.removeChild(ta);
       if (ok) done();
-      else toast("Could not copy — please copy the address from the browser bar");
+      else toast("Не удалось скопировать — скопируйте адрес из строки браузера");
     } catch (e) {
-      toast("Could not copy — please copy the address from the browser bar");
+      toast("Не удалось скопировать — скопируйте адрес из строки браузера");
     }
   }
 
@@ -199,7 +199,7 @@
     if (navigator.share) {
       navigator.share({ title: title, url: url }).catch(function () { /* user cancelled */ });
     } else {
-      copyText(url, function () { toast("Link copied to clipboard"); });
+      copyText(url, function () { toast("Ссылка скопирована в буфер обмена"); });
     }
   }
 
@@ -215,7 +215,7 @@
 
     var status = document.getElementById("feed-status");
     status.hidden = false;
-    status.textContent = "Loading the archive…";
+    status.textContent = "Загружаем архив…";
 
     loadData()
       .then(function () {
@@ -238,13 +238,13 @@
   }
 
   function showHomeError() {
-    statusBox(document.getElementById("feed-status"), "The article feed could not be loaded.", {
-      hint: "If you opened this page as a local file, serve the folder with any static server (e.g. python3 -m http.server) and try again.",
+    statusBox(document.getElementById("feed-status"), "Не удалось загрузить ленту статей.", {
+      hint: "Если страница открыта как локальный файл, запустите папку через любой статический сервер (например python3 -m http.server) и попробуйте снова.",
       retry: function () {
         DATA_PROMISE = null;
         var status = document.getElementById("feed-status");
         status.hidden = true;
-        status.textContent = "Loading the archive…";
+        status.textContent = "Загружаем архив…";
         status.hidden = false;
         loadData().then(function () {
           lastHomeError = false;
@@ -271,7 +271,7 @@
   function renderTabs() {
     var box = document.getElementById("filter-tabs");
     box.textContent = "";
-    var list = [{ id: "all", label: "All" }].concat(
+    var list = [{ id: "all", label: "Все" }].concat(
       DATA.categories.map(function (c) {
         var lbl = c.label;
         return { id: c.id, label: typeof lbl === "string" ? lbl : (lbl.en || c.id) };
@@ -315,7 +315,7 @@
     });
 
     if (!list.length) {
-      grid.appendChild(el("p", "status-box", "No articles in this category yet."));
+      grid.appendChild(el("p", "status-box", "В этой категории пока нет статей."));
       return;
     }
 
@@ -344,7 +344,7 @@
       meta.appendChild(el("span", "chip", catLabel(a.category)));
       meta.dataset.cat = a.category;
       meta.appendChild(document.createTextNode(fmtDate(a.date)));
-      meta.appendChild(document.createTextNode(" · " + a.readTime + " min read"));
+      meta.appendChild(document.createTextNode(" · " + a.readTime + " мин чтения"));
       card.appendChild(meta);
 
       var h3 = el("h3", "card-title");
@@ -357,7 +357,7 @@
 
       var more = el("a", "card-link");
       more.href = articleUrl(a.id);
-      more.innerHTML = "Read article <span class='arrow'>→</span>";
+      more.innerHTML = "Читать статью <span class='arrow'>→</span>";
       card.appendChild(more);
 
       grid.appendChild(card);
@@ -387,7 +387,7 @@
 
     var status = document.getElementById("article-status");
     status.hidden = false;
-    status.textContent = "Loading the archive…";
+    status.textContent = "Загружаем архив…";
 
     loadData()
       .then(function () {
@@ -418,9 +418,9 @@
     root.hidden = true;
     status.hidden = false;
     status.textContent = "";
-    status.appendChild(el("p", null, notFound ? "Article not found." : "The article feed could not be loaded."));
-    if (notFound) status.appendChild(el("p", null, "It may have been renamed. Browse the archive instead:"));
-    var back = el("a", "btn", "← Back to all articles");
+    status.appendChild(el("p", null, notFound ? "Статья не найдена." : "Не удалось загрузить ленту статей."));
+    if (notFound) status.appendChild(el("p", null, "Возможно, она была переименована. Посмотрите архив:"));
+    var back = el("a", "btn", "← Ко всем статьям");
     back.href = "index.html#articles";
     status.appendChild(back);
   }
@@ -437,7 +437,7 @@
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute("content", txt.excerpt);
 
-    var back = el("a", "back-link", "← Back to all articles");
+    var back = el("a", "back-link", "← Ко всем статьям");
     back.href = "index.html#articles";
     root.appendChild(back);
 
@@ -467,7 +467,7 @@
 
     var meta = el("div", "article-meta");
     meta.appendChild(document.createTextNode(fmtDate(a.date)));
-    meta.appendChild(document.createTextNode(" · " + a.readTime + " min read"));
+    meta.appendChild(document.createTextNode(" · " + a.readTime + " мин чтения"));
     root.appendChild(meta);
 
     root.appendChild(el("p", "standfirst", txt.excerpt));
@@ -481,12 +481,12 @@
     root.appendChild(body);
 
     var actions = el("div", "article-actions");
-    var shareBtn = el("button", "btn btn-ghost", "Share");
+    var shareBtn = el("button", "btn btn-ghost", "Поделиться");
     shareBtn.type = "button";
     shareBtn.addEventListener("click", function () { shareArticle(a, txt.title); });
     actions.appendChild(shareBtn);
     actions.appendChild(el("span", "spacer"));
-    var contact = el("a", "btn btn-primary", "Contact / Submit Story");
+    var contact = el("a", "btn btn-primary", "Связаться / Предложить историю");
     contact.href = MAILTO;
     contact.title = EMAIL;
     actions.appendChild(contact);
@@ -503,7 +503,7 @@
       if (!nb) return;
       var card = el("a", "next-card");
       card.href = articleUrl(nb.id);
-      card.appendChild(el("span", "dir", k === 0 ? "← Previous article" : "Next article →"));
+      card.appendChild(el("span", "dir", k === 0 ? "← Предыдущая статья" : "Следующая статья →"));
       card.appendChild(el("span", "ntitle", tr(nb).title));
       nav.appendChild(card);
     });

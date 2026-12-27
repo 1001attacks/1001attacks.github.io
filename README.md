@@ -66,8 +66,8 @@ Rules and options:
 ## Features
 
 - **Mobile-first** — 95% of the audience reads on smartphones: single-column layout, horizontally scrollable filter tabs, readable 17–18px serif long-read typography, no fixed widths.
-- **Google Translate built in** — a compact selector in the header (on both pages) translates the entire site — UI, feed, full articles — into any Google Translate language (Russian, Persian, Turkish, Japanese, Georgian, French, Spanish…). The default top banner frame is suppressed via CSS so it never shifts the layout; the header stays put. UI language of the site itself: English.
-- **Category filters** — All / Technical Breakdowns / Tournament News / Interviews & Stories, driven entirely by `articles.json`; deep links like `index.html?cat=news#articles` work for sharing.
+- **Google Translate built in** — a compact selector in the header (on both pages) translates the entire site — UI, feed, full articles — into any Google Translate language (English, Persian, Turkish, Japanese, Georgian, French, Spanish…). The default top banner frame is suppressed via CSS so it never shifts the layout; the header stays put. The site's own UI language is **Russian**: write articles in Russian, visitors pick any other language in the selector (`pageLanguage: "ru"` in both HTML files).
+- **Category filters** — Все / Технические разборы / Новости турниров / Интервью и истории, driven entirely by `articles.json`; deep links like `index.html?cat=news#articles` work for sharing.
 - **Share** — native share sheet on mobile, clipboard fallback on desktop.
 - **Cover photos** — optional `"image"` field per article: editorial cover on the feed card and at the top of the reader, cropped to a uniform 16:9, loaded lazily so off-screen covers never cost bandwidth.
 - **Contact / Submit Story** — the header button, the hero and the footer, plus a "Contact / Submit Story" action under every article, all point to the editorial desk at `1001attacks@gmail.com` (plain `mailto:` links — no third-party widgets).
