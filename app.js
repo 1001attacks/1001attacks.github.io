@@ -466,6 +466,23 @@
       var card = el("article", "card" + (i === 0 ? " card--lead" : ""));
       card.dataset.cat = a.category;
 
+      /* optional cover photo ("image" field) — decorative here, the title link follows */
+      if (a.image) {
+        var cover = el("a", "card-img-link");
+        cover.href = articleUrl(a.id);
+        var img = document.createElement("img");
+        img.className = "card-img";
+        img.loading = "lazy"; /* native lazy-loading: nothing downloads until near the viewport */
+        img.decoding = "async";
+        img.alt = "";
+        img.addEventListener("error", function () {
+          if (cover.parentNode) cover.parentNode.removeChild(cover); /* missing file → clean card */
+        });
+        img.src = a.image;
+        cover.appendChild(img);
+        card.appendChild(cover);
+      }
+
       var meta = el("div", "card-meta");
       meta.appendChild(el("span", "chip", catLabel(a.category)));
       meta.dataset.cat = a.category;
@@ -566,6 +583,20 @@
     var back = el("a", "back-link", t("backToArticles"));
     back.href = "index.html#articles";
     root.appendChild(back);
+
+    /* optional cover photo ("image" field) */
+    if (a.image) {
+      var cover = el("figure", "article-cover");
+      var img = document.createElement("img");
+      img.src = a.image;
+      img.alt = tr.title;
+      img.decoding = "async";
+      img.addEventListener("error", function () {
+        if (cover.parentNode) cover.parentNode.removeChild(cover); /* missing file → text-only view */
+      });
+      cover.appendChild(img);
+      root.appendChild(cover);
+    }
 
     var head = el("div", "article-head");
     var headMeta = el("div", "card-meta");

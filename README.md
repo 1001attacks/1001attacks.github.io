@@ -15,11 +15,12 @@ Built for GitHub Pages — pure HTML/CSS/JS, no build step, no dependencies, sys
 | `style.css` | Mobile-first editorial design (#FAFAFA / #111111 / navy / crimson) |
 | `app.js` | Feed rendering, category filters, RU/EN language switcher, article loader, click-to-load video facades |
 | `articles.json` | **All article content lives here — edit this file to publish** |
+| `images/` | Optional folder for article cover photos (compressed `.webp` / `.jpg`) |
 
 ## Deploy to GitHub Pages
 
 1. Create a GitHub repository (e.g. `1001attacks-site`).
-2. Upload **all five files + this README** to the repository root (or to a `/docs` folder).
+2. Upload **all files (including `articles.json` and the `images/` folder) + this README** to the repository root (or to a `/docs` folder).
 3. Repository → **Settings → Pages** → Source: `Deploy from a branch` → Branch: `main` → Folder: `/ (root)` (or `/docs` if you used it) → Save.
 4. Your site goes live in a minute or two at `https://<username>.github.io/<repo>/`.
 
@@ -37,6 +38,7 @@ Append an object to the `articles` array:
   "category": "technical",
   "date": "2027-01-10",
   "readTime": 9,
+  "image": "images/my-photo.webp",
   "video": null,
   "i18n": {
     "en": { "title": "…", "excerpt": "…", "body": ["<p>…</p>", "<h2>…</h2>", "<blockquote>…</blockquote>"] },
@@ -51,6 +53,7 @@ Rules and options:
 - `category` — `technical` | `news` | `story`. Tabs and their labels come from the `categories` array at the top of the file (rename labels freely, or add a new category and it appears as a new tab automatically).
 - `date` — `YYYY-MM-DD`; the feed sorts by date, newest first. The first card in the list is rendered as the large "lead" card.
 - `readTime` — integer minutes, shown in the meta line.
+- `image` — optional cover photo: a short path like `"images/my-photo.webp"` pointing to a file inside the repo's `images/` folder. It renders full-width at the top of the reader view (with the title as alt text) and as a 16:9 cover on the feed card. Compress covers to 200–300 KB, `.webp` or quality-tuned `.jpg`, ideally ≥1200px wide. If the file is missing or the path has a typo, the image is skipped silently — the card/article stays clean. Omit the field for text-only articles.
 - `body` — array of HTML block strings (`<p>`, `<h2>`, `<h3>`, `<ul>/<li>`, `<ol>`, `<blockquote>`, `<strong>`, `<em>`, `<a href>`). Rendered as-is, so keep it to these tags. Long reads of 5,000–15,000 characters are what the reader view is designed for.
 - `i18n.ru` is optional — if a Russian version is missing, the reader falls back to English and marks it in the meta line.
 - **Embedded video (bandwidth-saving):** instead of an `<iframe>` in the body, set a structured video field:
@@ -67,5 +70,6 @@ Rules and options:
 - **RU / EN switcher** — full UI + article content translation, remembered in `localStorage`, auto-detects Russian browsers on first visit.
 - **Category filters** — All / Technical Breakdowns / Tournament News / Interviews & Stories, driven entirely by `articles.json`; deep links like `index.html?cat=news#articles` work for sharing.
 - **Share** — native share sheet on mobile, clipboard fallback on desktop.
+- **Cover photos** — optional `"image"` field per article: editorial cover on the feed card and at the top of the reader, cropped to a uniform 16:9, loaded lazily so off-screen covers never cost bandwidth.
 - **Contact / Submit Story** — the header button, the hero and the footer, plus a "Contact / Submit Story" action under every article, all point to the editorial desk at `1001attacks@gmail.com` (plain `mailto:` links — no third-party widgets).
-- **Performance** — zero frameworks, zero web-font requests, zero images; video players load on click only.
+- **Performance** — zero frameworks, zero web fonts; cover photos lazy-load (`loading="lazy"`), video players load on click only.

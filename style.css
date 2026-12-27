@@ -374,10 +374,11 @@ a, button, .video-facade { touch-action: manipulation; }
 }
 
 .card {
+  --card-pad: 1.15rem; /* cover photos bleed to the card edges via this var */
   display: flex;
   flex-direction: column;
   gap: .55rem;
-  padding: 1.15rem;
+  padding: var(--card-pad);
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -388,7 +389,21 @@ a, button, .video-facade { touch-action: manipulation; }
   transform: translateY(-2px);
 }
 
-.card--lead { padding: 1.45rem; }
+.card--lead { --card-pad: 1.45rem; }
+
+/* Optional cover photo (articles.json "image" field) */
+.card-img-link {
+  display: block;
+  margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 0; /* full-bleed to the card edges */
+  border-bottom: 1px solid var(--line);
+}
+.card-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9; /* any source photo is cropped to one uniform cover */
+  object-fit: cover;
+  border-radius: 3px 3px 0 0;
+}
 
 .card-meta {
   display: flex;
@@ -469,6 +484,17 @@ a, button, .video-facade { touch-action: manipulation; }
   text-decoration: none;
 }
 .back-link:hover { color: var(--crimson); }
+
+/* Optional cover photo (articles.json "image" field) */
+.article-cover { margin: 0 0 1.4rem; }
+.article-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
 
 .article-head h1 {
   margin: .5em 0 .35em;
