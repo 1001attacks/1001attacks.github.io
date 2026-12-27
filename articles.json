@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "technical",
+      "label": {
+        "en": "Technical Breakdowns",
+        "ru": "Технические разборы"
+      }
+    },
+    {
+      "id": "news",
+      "label": {
+        "en": "Tournament News",
+        "ru": "Новости турниров"
+      }
+    },
+    {
+      "id": "story",
+      "label": {
+        "en": "Interviews & Stories",
+        "ru": "Интервью и истории"
+      }
+    }
+  ],
+  "articles": [
+    {
+      "id": "knee-tap-cheapest-two-points",
+      "category": "technical",
+      "date": "2026-12-14",
+      "readTime": 7,
+      "video": {
+        "provider": "youtube",
+        "id": "H7S4WLmunUQ",
+        "caption": {
+          "en": "Study film: the far-knee tap from short offense, shown in detail.",
+          "ru": "Учебный материал: дальний подсеч коленом из короткой атаки — детальный разбор."
+        }
+      },
+      "i18n": {
+        "en": {
+          "title": "The Knee Tap: Freestyle's Cheapest Two Points",
+          "excerpt": "No penetration step, no high-amplitude lift — just timing, a short step and a hand on the elbow. Why the knee tap is the most economical takedown in freestyle, and how to drill it so it actually scores.",
+          "body": [
+            "<p>In a sport that celebrates the four-point throw, the knee tap is the quiet assassin of freestyle wrestling. It needs no deep penetration step, no dramatic change of level, no grip fight won at the collarbone. It needs one thing above all: the moment when your opponent commits his weight forward. Watch enough world-level finals and you will see it again and again — a snap, a short step, a knee placed behind a knee, and a wrestler is on the mat before he understands what happened.</p>",
+            "<h2>The mechanics: a lever, not a lift</h2>",
+            "<p>The knee tap belongs to the family of leverage takedowns. Instead of attacking under the opponent's centre of gravity, you attack the base itself: you remove one of the four points of support and add your force in the direction his balance is already breaking. The recipe has three parts — an upper-body grip that controls the opponent's shoulder line, a pull that starts the fall, and a knee that lands slightly behind his knee or ankle, closing the escape route the foot would otherwise take.</p>",
+            "<p>Because your hips never drop below the opponent's level, the attack costs a fraction of the energy of a classic penetration step. That is why the knee tap is at its deadliest late in a match, when legs are heavy and grips are tired — and why it pairs so naturally with the two-on-one and the front headlock, the two positions where a wrestler's weight is already drifting forward.</p>",
+            "<h2>Entry one: from the two-on-one</h2>",
+            "<p>The two-on-one is the classic delivery system. From the control, angle your opponent slightly across his own near foot, feel the leg load, then pull the elbow down and across while your same-side knee lands behind his ankle. Keep your head on the inside and your chest tall: the moment the elbow passes his hip line, the tap does the rest. And if he squares up to defend, treat the square-up itself as the trigger — a wrestler who turns to face you has just loaded his far leg for you.</p>",
+            "<h2>Entry two: short offense and the front headlock</h2>",
+            "<p>When the opponent shoots and you win the front headlock, his own momentum does half of your work. Snap the crown of his head toward the mat, wait for the hips to rise — that is the signal — and drop your knee across the far ankle while the underhook arm presses his shoulder down. This is the version you see most often at senior level, because it converts a purely defensive position into two points in under a second.</p>",
+            "<h2>When the tap is the wrong call</h2>",
+            "<p>Respect the exceptions. Against an opponent who is significantly taller and keeps his hips back, the tap becomes a gamble: you are betting on balance you cannot actually break, so use the same grip to snap and go behind instead. Against a deep overhook or a heavy whizzer, clear the danger first — a tap attempted from a lost position is the fastest way to give up a go-behind of your own. The knee tap is a counter-puncher's weapon, not a magic key: it rewards the wrestler who knows which invitation to accept.</p>",
+            "<h2>Three details that decide the finish</h2>",
+            "<ul><li><strong>Knee placement beats knee force.</strong> The foot you are tapping must have nowhere to step: behind the heel or across the ankle, never toward the toes.</li><li><strong>Pull with the hand, finish with the chest.</strong> The arms start the fall; the chest and hips complete it. A tap made only with the arms leaves the opponent standing.</li><li><strong>Stay square for one step, then angle.</strong> A straight-on attack invites the whizzer; a fifteen-degree offset turns his defence into your next attack.</li></ul>",
+            "<h2>The mistakes that kill the move</h2>",
+            "<p>Three errors account for almost every failed knee tap. The first is reaching — grabbing at the collar instead of controlling the elbow turns the attack into a static clinch. The second is the lazy knee: a tap placed in front of the opponent's leg gifts him a free step back into balance. The third is waiting. The knee tap lives inside a half-second window after the weight shifts; if you see the shift and count to two, you have already lost it.</p>",
+            "<h2>A five-minute drill that actually transfers</h2>",
+            "<p>Have a partner walk forward at half intensity while you hold the two-on-one. Your only job is the finish: elbow down, knee behind the ankle, hands never touching the mat. Five minutes, switching roles every thirty seconds. A week later, add a whistle drill — the coach calls the push at random moments, and you must finish inside one second. When the tap survives a whistle at match speed, take it into live wrestling from the front headlock. Most wrestlers see it start scoring in live rounds within two weeks — usually first against the opponent who pushes the hardest.</p>",
+            "<p>Under the current United World Wrestling rules, a completed tap is a two-point takedown — and because the finish usually leaves the opponent's hips exposed on the way down, it often chains straight into a score for the danger position. Two cheap points earned without a single change of level: in a sport decided by one attack, that is not a trick, that is an economy.</p>",
+            "<blockquote>The best takedown is not the most spectacular one. It is the one your opponent does not see while he is pushing into you.</blockquote>"
+          ]
+        },
+        "ru": {
+          "title": "Подсеч коленом: самые выгодные два очка в вольной борьбе",
+          "excerpt": "Без прохода в ноги и без амплитудного броска — только тайминг, короткий шаг и рука на локте. Почему подсеч коленом — самый экономичный приём вольной борьбы и как его тренировать, чтобы он реально приносил очки.",
+          "body": [
+            "<p>В спорте, который славится бросками на четыре очка, подсеч коленом (knee tap) остаётся тихим убийцей вольной борьбы. Ему не нужен глубокий проход в ноги, резкая смена уровня или выигранный захват у ключиц. Ему нужно одно: момент, когда противник переносит вес тела вперёд. Насмотритесь финалов мирового уровня — и вы увидите это снова и снова: рывок, короткий шаг, колено за коленом соперника — и борец лежит на ковре, ещё не понимая, что произошло.</p>",
+            "<h2>Механика: рычаг, а не подъём</h2>",
+            "<p>Подсеч коленом принадлежит к семейству рычаговых тейкдаунов. Вместо того чтобы атаковать под центром тяжести соперника, вы атакуете саму опору: убираете одну из четырёх точек поддержки и добавляете своё усилие в ту сторону, куда равновесие уже ломается. Рецепт из трёх частей: захват верхней части тела, контролирующий линию плеч соперника; тяга, запускающая падение; и колено, которое ставится чуть позади его колена или голеностопа, закрывая стопе путь к шагу.</p>",
+            "<p>Поскольку ваши бёдра никогда не опускаются ниже уровня соперника, атака стоит в разы дешевле классического прохода. Именно поэтому подсеч смертельно опасен в конце схватки, когда ноги налиты тяжестью, а захваты устали, — и именно поэтому он так естественно сочетается с обратным захватом руки (two-on-one) и передним поясом: в этих двух позициях вес соперника уже идёт вперёд.</p>",
+            "<h2>Вход первый: из обратного захвата руки</h2>",
+            "<p>Обратный захват руки — классическая система доставки. Из позиции слегка разворачивайте соперника поперёк его ближней стопы, почувствуйте, как нога загружается, и тяните локоть вниз и через себя, ставя одноимённое колено за его голеностоп. Держите голову внутри, грудь высоко: как только локоть проходит линию его бедра, подсеч делает всё остальное. А если он развернулся грудью к вам, чтобы защищаться, — считайте это триггером: борец, который повернулся лицом, только что сам загрузил для вас свою дальнюю ногу.</p>",
+            "<h2>Вход второй: короткая атака и передний пояс</h2>",
+            "<p>Когда соперник идёт в атаку, а вы встречаете его передним поясом, его же инерция делает половину вашей работы. Свалите макушку к ковру, дождитесь, пока поднимутся бёдра, — это и есть сигнал — и опустите колено на дальний голеностоп, прижимая его плечо рукой с захвата из-под плеча. Именно этот вариант чаще всего встречается на взрослом уровне: он превращает чисто оборонительную позицию в два очка меньше чем за секунду.</p>",
+            "<h2>Когда подсеч — неверное решение</h2>",
+            "<p>Уважайте исключения. Против значительно более высокого соперника, который постоянно отставляет бёдра назад, подсеч превращается в азартную игру: вы ставите на равновесие, которое не можете сломать, — лучше используйте тот же захват для рывка и прохода за спину. Против глубокого обратного пояса сначала уберите угрозу: подсеч из проигранной позиции — самый быстрый способ самому получить проход за спину. Подсеч — оружие контратакующего, а не волшебный ключ: он вознаграждает того, кто понимает, какое приглашение принимать, а какое — нет.</p>",
+            "<h2>Три детали, которые решают финиш</h2>",
+            "<ul><li><strong>Точность важнее силы.</strong> Стопа, которую вы подсекаете, не должна иметь куда шагнуть: за пяткой или поперёк голеностопа — никогда в сторону носков.</li><li><strong>Тяните рукой, завершайте грудью.</strong> Руки запускают падение, грудь и бёдра его завершают. Подсеч, сделанный только руками, оставляет соперника на ногах.</li><li><strong>Один шаг в квадрат, потом — угол.</strong> Прямая атака приглашает обратный пояс; смещение на пятнадцать градусов превращает его защиту в вашу следующую атаку.</li></ul>",
+            "<h2>Ошибки, которые убивают приём</h2>",
+            "<p>Три ошибки объясняют почти каждый неудачный подсеч. Первая — «дотягивание»: захват за ворот вместо контроля локтя превращает атаку в статичный клинч. Вторая — ленивое колено: подсеч, поставленный перед ногой соперника, дарит ему свободный шаг назад в равновесие. Третья — ожидание. Подсеч живёт в окне в полсекунды после переноса веса: если вы увидели перенос и досчитали до двух, вы его уже упустили.</p>",
+            "<h2>Пятиминутное упражнение, которое переносится на схватку</h2>",
+            "<p>Партнёр идёт вперёд в половине интенсивности, вы держите обратный захват руки. Ваша единственная задача — финиш: локоть вниз, колено за голеностоп, ладони не касаются ковра. Пять минут, смена ролей каждые тридцать секунд. Через неделю добавьте упражнение со свистком: тренер в случайный момент командует «толкай», и вы обязаны завершить подсеч за одну секунду. Когда подсеч выживает со свистком на соревновательной скорости, переходите к живой борьбе из переднего пояса. У большинства борцов приём начинает приносить очки в спаррингах в течение двух недель — обычно сначала против того, кто толкается сильнее всех.</p>",
+            "<p>По действующим правилам United World Wrestling выполненный подсеч — тейкдаун на два очка, а поскольку финиш обычно оставляет бёдра соперника открытыми, он часто сразу цепляется с оценкой за опасное положение. Два «дешёвых» очка без единой смены уровня: в спорте, где всё решает одна атака, это не трюк — это экономика.</p>",
+            "<blockquote>Лучший тейкдаун — не самый зрелищный. Это тот, который соперник не видит, пока толкается в вас.</blockquote>"
+          ]
+        }
+      }
+    },
+    {
+      "id": "astana-2026-worlds-recap",
+      "category": "news",
+      "date": "2026-11-03",
+      "readTime": 6,
+      "video": null,
+      "i18n": {
+        "en": {
+          "title": "Astana 2026: How the USA Reclaimed the Freestyle Throne",
+          "excerpt": "Nine points decided the men's freestyle team race — but the individual podiums told a dozen smaller stories. The full review of the 2026 World Wrestling Championships in Astana.",
+          "body": [
+            "<p>For six evenings in Kazakhstan's capital, the men's freestyle team race at the 2026 World Wrestling Championships looked like a photo finish. When the final points table at Barys Arena was settled on 1 November, the United States stood first with 194 points, Russia second with 185, and Iran third with 133 — a nine-point margin that felt, for most of the week, about half that size.</p>",
+            "<p>The championships ran from 24 October to 1 November and gathered 789 wrestlers from 90 countries — the second time Kazakhstan has hosted the senior worlds after 2019. A year earlier in Zagreb, it was Iran who finished top of the men's freestyle team table; Astana answered that result with a different ending.</p>",
+            "<h2>Five American golds, built on a new generation</h2>",
+            "<p>The United States did not win on depth alone: five of the ten freestyle titles went to the Americans. Spencer Lee took the 57 kg crown — the first world title of his career — and Levi Haines matched him at 79 kg, also completing his first golden run at a senior Worlds. Bo Bassett, one of the most discussed prospects of his generation, added gold at 65 kg, while Kyle Dake (86 kg) and Kyle Snyder (97 kg) supplied the veteran spine of the team. At 92 kg, Trent Hidlay reached the final and settled for silver behind Russia's Amanula Gadzhimagomedov.</p>",
+            "<h2>Russia's answer at the light end</h2>",
+            "<p>Russia's challenge was carried by three champions: Ibragim Ibragimov at 70 kg, Inalbek Sheriev at 74 kg, and Gadzhimagomedov at 92 kg. With 185 team points, the Russians kept the race alive until the final session, their champions spanning the card from 70 to 92 kg. Iran, so strong in Zagreb in 2025, finished third on 133 points, with Ahmad Javan (61 kg) and the heavyweight Amir Hossein Zare (125 kg) taking gold.</p>",
+            "<h2>Greco-Roman: the Iranian machine</h2>",
+            "<p>If men's freestyle belonged to the USA, Greco-Roman belonged to Iran. The Iranian team won the discipline standings with 192 points — almost ninety clear of Azerbaijan in second place — and collected four individual titles: Saeid Esmaeili (67 kg), Danial Sohrabi (72 kg), Gholamreza Farrokhi (82 kg) and Fardin Hedayati (130 kg). The remaining Greco golds were divided among Azerbaijan's Eldaniz Azizli (55 kg) and Sanan Suleymanov (77 kg), Japan's Koto Gomi (60 kg), Armenia's Karen Aslanyan (63 kg), Bulgaria's Semen Novikov (87 kg) and Belarus's Kiryl Maskevich (97 kg).</p>",
+            "<h2>The full champions' list</h2>",
+            "<p>For the archive, here is how the ten men's freestyle titles in Astana were distributed:</p>",
+            "<ul><li>57 kg — Spencer Lee (USA)</li><li>61 kg — Ahmad Javan (IRI)</li><li>65 kg — Bo Bassett (USA)</li><li>70 kg — Ibragim Ibragimov (RUS)</li><li>74 kg — Inalbek Sheriev (RUS)</li><li>79 kg — Levi Haines (USA)</li><li>86 kg — Kyle Dake (USA)</li><li>92 kg — Amanula Gadzhimagomedov (RUS)</li><li>97 kg — Kyle Snyder (USA)</li><li>125 kg — Amir Hossein Zare (IRI)</li></ul>",
+            "<p>Zare's heavyweight title deserves a separate line: the 125 kg class remains a stronghold of Iranian freestyle, and in Astana he closed the division's card the way a favourite is supposed to. On the Greco-Roman side, Fardin Hedayati's gold at 130 kg — the weight class Mijaín López made immortal — confirmed that the division has entered a new, contested era.</p>",
+            "<h2>What the table says about 2027</h2>",
+            "<p>The United States left Astana with seven golds and fifteen total medals across all disciplines, topping the overall medal table, and the American women's freestyle team also finished as champions. The men's freestyle table — 194, 185, 133 — sketches the plot of the next cycle: an American team rebuilt around a new generation of champions, a Russian team whose lightweights suddenly look the deepest in the world, and an Iranian school that remains the benchmark in Greco-Roman. The next chapter will be written in 2027 — and after Astana, nobody should expect it to be quiet.</p>",
+            "<p>Which final from Astana deserves a full technical breakdown on these pages? Tell us in the comments under our latest Instagram post — the loudest request gets the deepest analysis.</p>"
+          ]
+        },
+        "ru": {
+          "title": "Астана-2026: как США вернули себе трон вольной борьбы",
+          "excerpt": "Девять очков разрыва в командной гонке — и дюжина отдельных историй на пьедесталах. Полный обзор чемпионата мира-2026 по борьбе в Астане.",
+          "body": [
+            "<p>Шесть вечеров в столице Казахстана командная гонка в мужской вольной борьбе на чемпионате мира-2026 выглядела как фотофиниш. Когда 1 ноября в Barys Arena финальная таблица была закрыта, первое место заняли США — 194 очка, второе — Россия, 185, третье — Иран, 133. Разрыв в девять очков, который большую часть недели казался вдвое меньше.</p>",
+            "<p>Чемпионат проходил с 24 октября по 1 ноября и собрал 789 борцов из 90 стран — Казахстан принял взрослый чемпионат мира во второй раз после 2019 года. Годом ранее, в Загребе, верх командной таблицы мужской вольной борьбы занимал Иран; Астана ответила на тот результат другим финалом.</p>",
+            "<h2>Пять американских золотых: ставка на новую генерацию</h2>",
+            "<p>США победили не только глубиной состава: пять из десяти титулов ушли американцам. Спенсер Ли взял золото на 57 кг — первый титул чемпиона мира в его карьере, — а Леви Хейнс повторил это на 79 кг, тоже впервые завершив взрослый чемпионат мира на верхней ступени пьедестала. Бо Бассетт, один из самых обсуждаемых проспектов своего поколения, добавил золото на 65 кг, а Кайл Дейк (86 кг) и Кайл Снайдер (97 кг) дали команде опытный костяк. На 92 кг Трент Хидлей дошёл до финала, где уступил россиянину Амануле Гаджимагомедову, и взял серебро.</p>",
+            "<h2>Ответ России на лёгких весах</h2>",
+            "<p>Российскую гонку вытащили три чемпиона: Ибрагим Ибрагимов (70 кг), Иналбек Шериев (74 кг) и Гаджимагомедов (92 кг). Со 185 командными очками россияне удерживали интригу до финальной сессии, а их чемпионы накрыли карту турнира с 70 до 92 кг. Иран, так мощно выступивший в Загребе в 2025 году, на этот раз финишировал третьим со 133 очками: золото взяли Ахмад Джаван (61 кг) и супертяжёлый Амирхоссейн Заре (125 кг).</p>",
+            "<h2>Греко-римская борьба: иранская машина</h2>",
+            "<p>Если мужская вольная борьба досталась США, то греко-римская — Ирану. Команда Ирана выиграла зачёт дисциплины со 192 очками — почти на девяносто больше, чем у идущего вторым Азербайджана, — и собрала четыре индивидуальных титула: Саид Эсмаили (67 кг), Даниал Сохраби (72 кг), Голамреза Фаррохи (82 кг) и Фардин Хедаяти (130 кг). Остальное золото разделили Элдениз Азизли (55 кг) и Санан Сулейманов (77 кг) из Азербайджана, Кото Гоми (60 кг) из Японии, Карен Асланян (63 кг) из Армении, Семён Новиков (87 кг) из Болгарии и Кирилл Маскевич (97 кг) из Беларуси.</p>",
+            "<h2>Полный список чемпионов</h2>",
+            "<p>Для архива — как распределились десять титулов мужской вольной борьбы в Астане:</p>",
+            "<ul><li>57 кг — Спенсер Ли (США)</li><li>61 кг — Ахмад Джаван (Иран)</li><li>65 кг — Бо Бассетт (США)</li><li>70 кг — Ибрагим Ибрагимов (Россия)</li><li>74 кг — Иналбек Шериев (Россия)</li><li>79 кг — Леви Хейнс (США)</li><li>86 кг — Кайл Дейк (США)</li><li>92 кг — Аманула Гаджимагомедов (Россия)</li><li>97 кг — Кайл Снайдер (США)</li><li>125 кг — Амирхоссейн Заре (Иран)</li></ul>",
+            "<p>Тяжеловесный титул Заре заслуживает отдельной строки: категория до 125 кг остаётся оплотом иранской вольной школы, и в Астане он закрыл карточку дивизиона так, как положено фавориту. В греко-римской борьбе золото Фардина Хедаяти на 130 кг — весовой категории, которую Михаин Лопес сделал бессмертной, — подтвердило, что дивизион вступил в новую, оспариваемую эру.</p>",
+            "<h2>Что таблица говорит о сезоне-2027</h2>",
+            "<p>США покинули Астану с семью золотыми и пятнадцатью медалями по всем дисциплинам, возглавив общий медальный зачёт; чемпионами финишировала и женская вольная команда. Мужская таблица вольной борьбы — 194, 185, 133 — набрасывает сюжет следующего цикла: американская команда, перестроенная вокруг новой генерации чемпионов; российская команда, чьи лёгкие веса внезапно стали глубочайшими в мире; и иранская школа, остающаяся эталоном в греко-римской борьбе. Следующая глава будет написана в 2027 году — и после Астаны тихой её никто не ждёт.</p>",
+            "<p>Какой финал из Астаны заслуживает полного технического разбора на этих страницах? Напишите в комментариях под последним постом в Instagram — самый громкий запрос получит самый глубокий анализ.</p>"
+          ]
+        }
+      }
+    },
+    {
+      "id": "five-golds-mijain-lopez",
+      "category": "story",
+      "date": "2026-11-20",
+      "readTime": 8,
+      "video": {
+        "provider": "youtube",
+        "id": "HUZV9nDlNgA",
+        "caption": {
+          "en": "The decisive moments of the Paris 2024 superfinal — the fifth gold in a row.",
+          "ru": "Решающие моменты суперинала в Париже-2024 — пятое золото подряд."
+        }
+      },
+      "i18n": {
+        "en": {
+          "title": "Five Golds, One Pair of Shoes: The Immortality of Mijaín López",
+          "excerpt": "Beijing, London, Rio, Tokyo, Paris. On 6 August 2024 the Cuban giant wrote a line no Olympian had ever written — then took off his shoes and left them in the middle of the mat.",
+          "body": [
+            "<p>There are athletes who make history, and there are athletes who make the record book irrelevant. For twenty years, Greco-Roman wrestling had the second kind. On the evening of 6 August 2024, inside the Grand Palais Éphémère in Paris, Mijaín López Núñez of Cuba beat Yasmani Acosta of Chile 6–0 in the 130 kg final — and with that fifth consecutive Olympic title, from Beijing 2008 to Paris 2024, became the first and only athlete in modern Olympic history to win five gold medals in the same individual event.</p>",
+            "<p>Then came the moment the sport will replay forever. No tears, no lap of honour: the 1.96-metre giant from Entronque de Herradura simply unlaced his wrestling shoes, placed them in the centre of the mat, and walked away. In wrestling, leaving your shoes on the mat is a sentence. It means retirement — announced not through a press release, but through the most poetic gesture the sport has.</p>",
+            "<h2>The Kid who never stopped growing</h2>",
+            "<p>López was born on 20 August 1982 in the small town of Entronque de Herradura and came up through the legendary Cerro Pelado club, shaped for years by coach Pedro Val. The wrestling world first knew him by a nickname that sounds like a joke today: «The Kid». The Kid turned 120 kg into an art form, then 130 kg, and somewhere along the way turned the super-heavyweight division into his personal property for two decades.</p>",
+            "<h2>A museum of gold</h2>",
+            "<p>The numbers deserve to be read slowly. Five Olympic titles: Beijing 2008, London 2012, Rio 2016, Tokyo 2020, Paris 2024. Five world championships: Budapest 2005, Baku 2007, Herning 2009, Moscow 2010, Tashkent 2014 — plus three world silvers. Five Pan-American Games titles from 2003 to 2019 and nine Pan-American Championships golds. Counting the Games, ten world-level titles — across the entire history of the sport, only Aleksandr Karelin, with twelve, has more.</p>",
+            "<p>And yet the Paris final was almost ordinary: 6–0, an opponent from Chile, a scoreboard that never trembled. Across the whole Olympic tournament, López outscored his opponents 20–2.</p>",
+            "<h2>The timeline, in one breath</h2>",
+            "<ul><li>2005, Budapest — world champion at 120 kg, the first world title.</li><li>2008, Beijing — Olympic gold, the first of five.</li><li>2012, London — the second Olympic title.</li><li>2014, Tashkent — the fifth and last world championship.</li><li>2016, Rio — the third Olympic title, already at the new 130 kg limit.</li><li>2020, Tokyo — the fourth, in a Games delayed by a pandemic.</li><li>2024, Paris — the fifth, and the shoes on the mat.</li></ul>",
+            "<h2>The style that never aged</h2>",
+            "<p>Statistics alone do not explain two decades at the summit. López's wrestling was famously narrow: a short list of weapons — the headlock, the lift from par terre, the gut-turn engine — repeated with such precision and such patience that opponents had no mystery to solve, only a wall to climb. Where other giants chased size, he chased position; where others gambled, he waited. It is a lesson the super-heavyweights of every new generation relearn the hard way: technique does not get old if you never let it get sloppy.</p>",
+            "<blockquote>He did not simply beat his opponents. He outlived them, outlasted them — and then beat them: twenty years of the same headlock, the same lift, the same calm face.</blockquote>",
+            "<h2>What the shoes on the mat really said</h2>",
+            "<p>Cuban wrestling has given the world many champions, but López's exit belongs to a different genre. He carried his country's flag at four consecutive Opening Ceremonies — Beijing, London, Rio, Tokyo — and his younger brother Michel López boxed at the highest professional level; in that family, sport is a native language. When the giant finally lowered the shoes onto the mat, Greco-Roman wrestling lost the one constant it had known since 2008. The 130 kg division stopped being a weight class and became, briefly, a place with a single owner.</p>",
+            "<h2>Why the record will stand</h2>",
+            "<p>To repeat what López did, a wrestler must reach an Olympic final five times across twenty years — through rule changes, through the evolution of the sport itself, through injuries and new generations. That is why the five golds will likely stand for decades: it is not a record of dominance alone, but of survival, longevity, and a technical identity so stable that opponents spent twenty years preparing for the same attack and failed to stop it anyway.</p>",
+            "<p>Our archive of super-heavyweight Greco-Roman technique — the headlocks, the lifts, the par terre work this dynasty was built on — lives in our Instagram. Watch the final seconds of Paris below, then tell us: which legend deserves the next deep dive?</p>"
+          ]
+        },
+        "ru": {
+          "title": "Пять золотых и одна пара борцовок: бессмертие Михаина Лопеса",
+          "excerpt": "Пекин, Лондон, Рио, Токио, Париж. 6 августа 2024 года кубинский гигант написал строку, которую не писал ни один олимпиец, — а потом снял борцовки и оставил их в центре ковра.",
+          "body": [
+            "<p>Есть спортсмены, которые делают историю, а есть те, кто делает книгу рекордов бессмысленной. Двадцать лет греко-римская борьба жила со спортсменом второго типа. Вечером 6 августа 2024 года в Гран-Пале-Эфемер в Париже кубинец Михаин Лопес Нуньес победил чилийца Ясмани Акосту 6:0 в финале категории до 130 кг — и с пятым подряд олимпийским титулом, от Пекина-2008 до Парижа-2024, стал первым и единственным спортсменом в истории современных Олимпийских игр, выигравшим пять золотых медалей в одной и той же индивидуальной дисциплине.</p>",
+            "<p>А потом наступил момент, который спорт будет показывать вечно. Без слёз и круга почёта: гигант ростом 1,96 метра из Энтронке-де-Эррадуры просто расшнуровал борцовки, положил их в центр ковра и ушёл. В борьбе оставить борцовки на ковре — это целое предложение. Оно означает завершение карьеры — объявленное не пресс-релизом, а самым поэтичным жестом, который есть в этом спорте.</p>",
+            "<h2>«Ребёнок», который так и не перестал расти</h2>",
+            "<p>Лопес родился 20 августа 1982 года в маленьком городке Энтронке-де-Эррадура и вырос в легендарном клубе «Серро Пеладо», который годами формировал тренер Педро Валь. Борцовский мир сначала знал его по прозвищу, звучащему сегодня как шутка: «The Kid» — «Ребёнок». «Ребёнок» превратил 120 кг в искусство, потом — 130 кг, а где-то по пути сделал супертяжёлую категорию личной собственностью на два десятилетия.</p>",
+            "<h2>Музей золота</h2>",
+            "<p>Цифры стоит читать медленно. Пять олимпийских титулов: Пекин-2008, Лондон-2012, Рио-2016, Токио-2020, Париж-2024. Пять чемпионств мира: Будапешт-2005, Баку-2007, Хернинг-2009, Москва-2010, Ташкент-2014 — плюс три серебра чемпионатов мира. Пять побед на Панамериканских играх с 2003 по 2019 год и девять золотых Панамериканских чемпионатов. С учётом Игр — десять титулов мирового уровня: за всю историю спорта больше только у Александра Карелина, у которого двенадцать.</p>",
+            "<p>И всё же парижский финал был почти будничным: 6:0, соперник из Чили, табло, которое ни разу не дрогнуло. За весь олимпийский турнир Лопес переборол соперников со счётом 20:2 по очкам.</p>",
+            "<h2>Хронология на одном дыхании</h2>",
+            "<ul><li>2005, Будапешт — чемпион мира на 120 кг, первый мировой титул.</li><li>2008, Пекин — олимпийское золото, первое из пяти.</li><li>2012, Лондон — второй олимпийский титул.</li><li>2014, Ташкент — пятое и последнее чемпионство мира.</li><li>2016, Рио — третий олимпийский титул, уже на новом лимите 130 кг.</li><li>2020, Токио — четвёртый, на Играх, перенесённых пандемией.</li><li>2024, Париж — пятый, и борцовки на ковре.</li></ul>",
+            "<h2>Стиль, который не старился</h2>",
+            "<p>Одной статистикой двадцать лет на вершине не объяснить. Борьба Лопеса была нарочито узкой: короткий арсенал — обратный пояс, подъём из партера, «мельница» на мосту, — повторённый с такой точностью и таким терпением, что соперникам оставалось не разгадывать загадку, а штурмовать стену. Пока другие гиганты делали ставку на массу, он делал ставку на позицию; пока другие рисковали, он ждал. Это урок, который каждое новое поколение супертяжеловесов усваивает тяжёлым путём: техника не стареет, если ты не позволяешь ей стать небрежной.</p>",
+            "<blockquote>Он не просто побеждал соперников. Он их переживал, выдыхал — и потом побеждал: двадцать лет одного и того же захвата, одного и того же подъёма, одного и того же спокойного лица.</blockquote>",
+            "<h2>Что на самом деле сказали борцовки на ковре</h2>",
+            "<p>Кубинская борьба подарила миру многих чемпионов, но уход Лопеса — отдельный жанр. Он нёс флаг своей страны на четырёх церемониях открытия подряд — Пекин, Лондон, Рио, Токио, — а его младший брат Мичел Лопес боксировал на высшем профессиональном уровне: в этой семье спорт — родной язык. Когда гигант наконец опустил борцовки на ковёр, греко-римская борьба потеряла единственную константу, которую знала с 2008 года. Категория до 130 кг перестала быть весовой категорией и стала — хотя бы на время — местом с одним владельцем.</p>",
+            "<h2>Почему этот рекорд простоит</h2>",
+            "<p>Чтобы повторить сделанное Лопесом, борец должен пять раз за двадцать лет дойти до олимпийского финала — через смену правил, эволюцию самого спорта, травмы и новые поколения. Поэтому пять золотых, вероятно, простоят десятилетия: это рекорд не только доминации, но и выживания, долголетия и технической идентичности настолько устойчивой, что соперники двадцать лет готовились к одной и той же атаке — и всё равно не могли её остановить.</p>",
+            "<p>Наш архив супертяжёлой греко-римской техники — захваты, подъёмы, работа в партере, на которой построена эта династия, — живёт в нашем Instagram. Посмотрите финальные секунды Парижа ниже и скажите: какой легенде следующий глубокий разбор?</p>"
+          ]
+        }
+      }
+    }
+  ]
+}

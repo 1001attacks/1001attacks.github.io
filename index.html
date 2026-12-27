@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1001 ATTACKS — Global Wrestling Media &amp; Technical Archive</title>
+  <meta name="description" content="Deep-dive wrestling analytics, technical breakdowns and global news from @1001attacks — the international wrestling community of 230,000+ fans, athletes and coaches. Freestyle, Greco-Roman and women's wrestling.">
+  <meta name="theme-color" content="#0E2A47">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23B01327'/><text x='32' y='43' font-family='Georgia,serif' font-weight='700' font-size='24' fill='%23fff' text-anchor='middle'>1001</text></svg>">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="1001 ATTACKS">
+  <meta property="og:title" content="1001 ATTACKS — Global Wrestling Media &amp; Technical Archive">
+  <meta property="og:description" content="Deep-dive wrestling analytics, technical breakdowns and global news. Built by the @1001attacks community — 230,000+ fans, athletes and coaches.">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#articles" data-i18n="skip">Skip to articles</a>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="brand" href="index.html">
+        <span class="brand-title">1001 <em>ATTACKS</em></span>
+        <span class="brand-sub" data-i18n="tagline">Global Wrestling Media &amp; Technical Archive</span>
+      </a>
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language / Язык">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+        <a class="btn btn-ig" href="https://www.instagram.com/1001attacks/" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <span class="ig-handle">@1001attacks</span>
+        </a>
+      </div>
+    </div>
+    <nav class="container main-nav" aria-label="Main navigation">
+      <a href="index.html#articles" data-i18n="navArticles">Articles</a>
+      <a href="index.html?cat=technical#articles" data-cat-link="technical" data-i18n="navTechniques">Techniques</a>
+      <a href="index.html?cat=news#articles" data-cat-link="news" data-i18n="navNews">News</a>
+      <a href="index.html#about" data-i18n="navAbout">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <p class="kicker" data-i18n="heroKicker">International wrestling media</p>
+      <h1 data-i18n="heroTitle">Deep-dive wrestling analytics, technical breakdowns, and global news.</h1>
+      <p class="hero-mission" data-i18n="heroMission">1001 ATTACKS is the editorial home of the @1001attacks community — more than 230,000 athletes, coaches and fans worldwide. We publish what an Instagram caption can never hold: long-form analysis of freestyle, Greco-Roman and women's wrestling, free for everyone, in English and Russian.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#articles" data-i18n="heroCta">Read Latest Articles</a>
+        <a class="btn btn-ghost" href="https://www.instagram.com/1001attacks/" target="_blank" rel="noopener" data-i18n="heroFollow">Follow @1001attacks</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt data-i18n="stat1d">Instagram community</dt><dd><span>230K+</span></dd></div>
+        <div><dt data-i18n="stat2d">Styles covered</dt><dd>3</dd></div>
+        <div><dt data-i18n="stat3d">Characters per deep dive</dt><dd>5K–15K</dd></div>
+      </dl>
+    </section>
+
+    <!-- Articles feed -->
+    <section id="articles" class="container feed" aria-labelledby="feed-title">
+      <div class="section-head">
+        <p class="kicker" data-i18n="feedKicker">The archive</p>
+        <h2 id="feed-title" data-i18n="feedTitle">Latest Articles</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+
+      <div class="filter-tabs" id="filter-tabs" role="group" aria-label="Article categories"></div>
+
+      <div class="status-box" id="feed-status" hidden></div>
+      <div class="feed-grid" id="feed-grid" aria-live="polite">
+        <noscript><p class="status-box">JavaScript is required to load the article feed. Please enable it, or browse the archive on Instagram @1001attacks.</p></noscript>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="container about" aria-labelledby="about-title">
+      <div class="section-head">
+        <p class="kicker" data-i18n="aboutKicker">About the project</p>
+        <h2 id="about-title" data-i18n="aboutTitle">Wrestling, explained properly</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="about-grid">
+        <p data-i18n="aboutP1">1001 ATTACKS is an independent, informational and educational wrestling resource built around the international community of @1001attacks — 230,000+ followers on Instagram. It exists for fans, active athletes and coaches: a place to read long-form technical breakdowns, tournament analytics, interviews and history that simply do not fit into a social media caption.</p>
+        <p data-i18n="aboutP2">Every article here is free and open, published in English and Russian, because world wrestling speaks both languages. Coaches and athletes who want to contribute a breakdown, share a training story or propose a topic are always welcome — the fastest way to reach the editorial desk is a direct message on Instagram.</p>
+        <a class="btn btn-ig" href="https://www.instagram.com/1001attacks/" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="aboutCta">Follow @1001attacks</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>1001 ATTACKS</h3>
+        <p data-i18n="footerAbout">An informational &amp; educational wrestling resource for fans, athletes and coaches. Long-form analytics, technical breakdowns and tournament news — free, in English and Russian, beyond the 2,200-character limit.</p>
+        <a class="btn btn-ig" href="https://www.instagram.com/1001attacks/" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+          <span>@1001attacks</span>
+        </a>
+      </div>
+      <div>
+        <h3 data-i18n="footerExplore">Explore the archive</h3>
+        <ul>
+          <li><a href="index.html#articles" data-i18n="fNavAll">All articles</a></li>
+          <li><a href="index.html?cat=technical#articles" data-i18n="fNavTechnical">Technical breakdowns</a></li>
+          <li><a href="index.html?cat=news#articles" data-i18n="fNavNews">Tournament news</a></li>
+          <li><a href="index.html?cat=story#articles" data-i18n="fNavStory">Interviews &amp; stories</a></li>
+          <li><a href="index.html#about" data-i18n="fNavAbout">About the project</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="footerContact">Contact for coaches &amp; athletes</h3>
+        <p data-i18n="footerContactText">Pitch a technique breakdown, share a training story or ask a question — the editorial desk reads every direct message.</p>
+        <p><a href="https://www.instagram.com/1001attacks/" target="_blank" rel="noopener" data-i18n="footerDm">DM @1001attacks on Instagram →</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2026 @1001attacks · <span data-i18n="footerTag">Global Wrestling Media &amp; Technical Archive</span></p>
+      <p data-i18n="footerNote">Lightweight static site · GitHub Pages ready</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

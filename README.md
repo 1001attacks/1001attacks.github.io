@@ -1,0 +1,69 @@
+# 1001 ATTACKS — Global Wrestling Media & Technical Archive
+
+A lightweight, framework-free editorial website for the international wrestling media project **@1001attacks** (230,000+ followers on Instagram). Long-form articles that exceed Instagram's 2,200-character limit: technical breakdowns, tournament news, interviews & stories.
+
+Built for GitHub Pages — pure HTML/CSS/JS, no build step, no dependencies, system fonts only.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | Homepage: masthead, hero, category-filtered article feed, about, footer |
+| `article.html` | Reader view (`article.html?id=<slug>`): distraction-free long-read typography, share, video embeds |
+| `style.css` | Mobile-first editorial design (#FAFAFA / #111111 / navy / crimson) |
+| `app.js` | Feed rendering, category filters, RU/EN language switcher, article loader, click-to-load video facades |
+| `articles.json` | **All article content lives here — edit this file to publish** |
+
+## Deploy to GitHub Pages
+
+1. Create a GitHub repository (e.g. `1001attacks-site`).
+2. Upload **all five files + this README** to the repository root (or to a `/docs` folder).
+3. Repository → **Settings → Pages** → Source: `Deploy from a branch` → Branch: `main` → Folder: `/ (root)` (or `/docs` if you used it) → Save.
+4. Your site goes live in a minute or two at `https://<username>.github.io/<repo>/`.
+
+Update flow: edit `articles.json`, push. Done — no HTML to touch.
+
+> Note: `fetch()` does not work from `file://`. To preview locally, run `python3 -m http.server` in this folder and open `http://localhost:8000`.
+
+## How to add a new article (edit `articles.json` only)
+
+Append an object to the `articles` array:
+
+```json
+{
+  "id": "my-new-article-slug",
+  "category": "technical",
+  "date": "2027-01-10",
+  "readTime": 9,
+  "video": null,
+  "i18n": {
+    "en": { "title": "…", "excerpt": "…", "body": ["<p>…</p>", "<h2>…</h2>", "<blockquote>…</blockquote>"] },
+    "ru": { "title": "…", "excerpt": "…", "body": ["<p>…</p>"] }
+  }
+}
+```
+
+Rules and options:
+
+- `id` — URL slug, lowercase letters/numbers/hyphens; must be unique. The article URL becomes `article.html?id=my-new-article-slug`.
+- `category` — `technical` | `news` | `story`. Tabs and their labels come from the `categories` array at the top of the file (rename labels freely, or add a new category and it appears as a new tab automatically).
+- `date` — `YYYY-MM-DD`; the feed sorts by date, newest first. The first card in the list is rendered as the large "lead" card.
+- `readTime` — integer minutes, shown in the meta line.
+- `body` — array of HTML block strings (`<p>`, `<h2>`, `<h3>`, `<ul>/<li>`, `<ol>`, `<blockquote>`, `<strong>`, `<em>`, `<a href>`). Rendered as-is, so keep it to these tags. Long reads of 5,000–15,000 characters are what the reader view is designed for.
+- `i18n.ru` is optional — if a Russian version is missing, the reader falls back to English and marks it in the meta line.
+- **Embedded video (bandwidth-saving):** instead of an `<iframe>` in the body, set a structured video field:
+
+```json
+"video": { "provider": "youtube", "id": "VIDEO_ID", "caption": { "en": "…", "ru": "…" } }
+```
+
+  `provider` is `youtube` or `rutube`. The reader shows a lightweight play facade and loads the player only when clicked. For RuTube, `id` is the UUID part of a `rutube.ru/video/<uuid>/` link. Leave `video: null` for text-only articles.
+
+## Features
+
+- **Mobile-first** — 95% of the audience comes from the Instagram app: single-column layout, horizontally scrollable filter tabs, readable 17–18px serif long-read typography, no fixed widths.
+- **RU / EN switcher** — full UI + article content translation, remembered in `localStorage`, auto-detects Russian browsers on first visit.
+- **Category filters** — All / Technical Breakdowns / Tournament News / Interviews & Stories, driven entirely by `articles.json`; deep links like `index.html?cat=news#articles` work for sharing.
+- **Share** — native share sheet on mobile, clipboard fallback on desktop.
+- **Discuss on Instagram** — every article links back to [@1001attacks](https://www.instagram.com/1001attacks/).
+- **Performance** — zero frameworks, zero web-font requests, zero images; video players load on click only.
