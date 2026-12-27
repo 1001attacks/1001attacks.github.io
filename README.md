@@ -1,6 +1,8 @@
 # 1001 ATTACKS — Global Wrestling Media & Technical Archive
 
-A lightweight, framework-free editorial website for the international wrestling media project **@1001attacks** (230,000+ followers on Instagram). Long-form articles that exceed Instagram's 2,200-character limit: technical breakdowns, tournament news, interviews & stories.
+A lightweight, framework-free editorial website for the international wrestling media project **1001 ATTACKS** — Global Wrestling Media & Technical Archive. Long-form articles that go far beyond a short post caption: technical breakdowns, tournament news, interviews & stories.
+
+Contact / story submissions: **1001attacks@gmail.com**
 
 Built for GitHub Pages — pure HTML/CSS/JS, no build step, no dependencies, system fonts only.
 
@@ -61,9 +63,9 @@ Rules and options:
 
 ## Features
 
-- **Mobile-first** — 95% of the audience comes from the Instagram app: single-column layout, horizontally scrollable filter tabs, readable 17–18px serif long-read typography, no fixed widths.
+- **Mobile-first** — 95% of the audience reads on smartphones: single-column layout, horizontally scrollable filter tabs, readable 17–18px serif long-read typography, no fixed widths.
 - **RU / EN switcher** — full UI + article content translation, remembered in `localStorage`, auto-detects Russian browsers on first visit.
 - **Category filters** — All / Technical Breakdowns / Tournament News / Interviews & Stories, driven entirely by `articles.json`; deep links like `index.html?cat=news#articles` work for sharing.
 - **Share** — native share sheet on mobile, clipboard fallback on desktop.
-- **Discuss on Instagram** — every article links back to [@1001attacks](https://www.instagram.com/1001attacks/).
+- **Contact / Submit Story** — the header button, the hero and the footer, plus a "Contact / Submit Story" action under every article, all point to the editorial desk at `1001attacks@gmail.com` (plain `mailto:` links — no third-party widgets).
 - **Performance** — zero frameworks, zero web-font requests, zero images; video players load on click only.

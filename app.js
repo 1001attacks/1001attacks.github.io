@@ -8,7 +8,8 @@
   "use strict";
 
   var PAGE = document.body.dataset.page || "home";
-  var IG_URL = "https://www.instagram.com/1001attacks/";
+  var EMAIL = "1001attacks@gmail.com";
+  var MAILTO = "mailto:" + EMAIL;
   var LS_KEY = "a1001lang";
 
   /* ---------------- i18n ---------------- */
@@ -24,10 +25,12 @@
 
       heroKicker: "International wrestling media",
       heroTitle: "Deep-dive wrestling analytics, technical breakdowns, and global news.",
-      heroMission: "1001 ATTACKS is the editorial home of the @1001attacks community — more than 230,000 athletes, coaches and fans worldwide. We publish what an Instagram caption can never hold: long-form analysis of freestyle, Greco-Roman and women's wrestling, free for everyone, in English and Russian.",
+      heroMission: "1001 ATTACKS is an independent editorial home for the world wrestling community — athletes, coaches and fans worldwide. We publish what a short caption can never hold: long-form analysis of freestyle, Greco-Roman and women's wrestling, free for everyone, in English and Russian.",
       heroCta: "Read Latest Articles",
-      heroFollow: "Follow @1001attacks",
-      stat1d: "Instagram community",
+      contactBtn: "Contact",
+      contactExtra: " / Submit Story",
+      contactSubmit: "Contact / Submit Story",
+      stat1d: "Free & open access",
       stat2d: "Styles covered",
       stat3d: "Characters per deep dive",
 
@@ -47,7 +50,7 @@
       share: "Share",
       copied: "Link copied to clipboard",
       copyFail: "Could not copy — please copy the address from the browser bar",
-      discuss: "Discuss on Instagram",
+      contactSubmit: "Contact / Submit Story",
       notFound: "Article not found.",
       notFoundHint: "It may have been renamed. Browse the archive instead:",
       prevArticle: "← Previous article",
@@ -56,9 +59,8 @@
 
       aboutKicker: "About the project",
       aboutTitle: "Wrestling, explained properly",
-      aboutP1: "1001 ATTACKS is an independent, informational and educational wrestling resource built around the international community of @1001attacks — 230,000+ followers on Instagram. It exists for fans, active athletes and coaches: a place to read long-form technical breakdowns, tournament analytics, interviews and history that simply do not fit into a social media caption.",
-      aboutP2: "Every article here is free and open, published in English and Russian, because world wrestling speaks both languages. Coaches and athletes who want to contribute a breakdown, share a training story or propose a topic are always welcome — the fastest way to reach the editorial desk is a direct message on Instagram.",
-      aboutCta: "Follow @1001attacks",
+      aboutP1: "1001 ATTACKS is an independent, informational and educational wrestling resource for a worldwide community of fans, active athletes and coaches. It exists as a place to read long-form technical breakdowns, tournament analytics, interviews and history that simply do not fit into a short post caption.",
+      aboutP2: "Every article here is free and open, published in English and Russian, because world wrestling speaks both languages. Coaches and athletes who want to contribute a breakdown, share a training story or propose a topic are always welcome — the fastest way to reach the editorial desk is email.",
 
       footerAbout: "An informational & educational wrestling resource for fans, athletes and coaches. Long-form analytics, technical breakdowns and tournament news — free, in English and Russian, beyond the 2,200-character limit.",
       footerExplore: "Explore the archive",
@@ -68,8 +70,8 @@
       fNavStory: "Interviews & stories",
       fNavAbout: "About the project",
       footerContact: "Contact for coaches & athletes",
-      footerContactText: "Pitch a technique breakdown, share a training story or ask a question — the editorial desk reads every direct message.",
-      footerDm: "DM @1001attacks on Instagram →",
+      footerContactText: "Pitch a technique breakdown, share a training story or ask a question — the editorial desk reads every email.",
+      footerEmail: "Write to 1001attacks@gmail.com →",
       footerTag: "Global Wrestling Media & Technical Archive",
       footerNote: "Lightweight static site · GitHub Pages ready"
     },
@@ -83,10 +85,12 @@
 
       heroKicker: "Международное борцовское медиа",
       heroTitle: "Глубокая аналитика, технические разборы и мировые новости борьбы.",
-      heroMission: "1001 ATTACKS — редакция международного сообщества @1001attacks: более 230 000 спортсменов, тренеров и болельщиков со всего мира. Мы публикуем то, что не вместит ни одна подпись в Instagram: длинные разборы вольной, греко-римской и женской борьбы — бесплатно, на русском и английском.",
+      heroMission: "1001 ATTACKS — независимая редакция для мирового борцовского сообщества: спортсмены, тренеры и болельщики со всего мира. Мы публикуем то, что не вместит короткая подпись: длинные разборы вольной, греко-римской и женской борьбы — бесплатно, на русском и английском.",
       heroCta: "Читать последние статьи",
-      heroFollow: "Подписаться: @1001attacks",
-      stat1d: "Сообщество в Instagram",
+      contactBtn: "Связаться",
+      contactExtra: " / Предложить историю",
+      contactSubmit: "Связаться / Предложить историю",
+      stat1d: "Бесплатный доступ",
       stat2d: "Стиля борьбы",
       stat3d: "Знаков в разборе",
 
@@ -106,7 +110,7 @@
       share: "Поделиться",
       copied: "Ссылка скопирована в буфер обмена",
       copyFail: "Не удалось скопировать — скопируйте адрес из строки браузера",
-      discuss: "Обсудить в Instagram",
+      contactSubmit: "Связаться / Предложить историю",
       notFound: "Статья не найдена.",
       notFoundHint: "Возможно, она была переименована. Посмотрите архив:",
       prevArticle: "← Предыдущая статья",
@@ -115,9 +119,8 @@
 
       aboutKicker: "О проекте",
       aboutTitle: "Борьба, объяснённая по-настоящему",
-      aboutP1: "1001 ATTACKS — независимое информационно-образовательное борцовское медиа, выросшее из международного сообщества @1001attacks — более 230 000 подписчиков в Instagram. Оно создано для болельщиков, действующих спортсменов и тренеров: здесь выходят длинные технические разборы, аналитика турниров, интервью и история, которым просто не хватает места в подписи к посту.",
-      aboutP2: "Каждая статья здесь бесплатна и открыта, публикуется на русском и английском — мировая борьба говорит на обоих языках. Тренеры и спортсмены, которые хотят предложить разбор, поделиться историей подготовки или темой, всегда приветствуются: самый быстрый путь до редакции — личное сообщение в Instagram.",
-      aboutCta: "Подписаться: @1001attacks",
+      aboutP1: "1001 ATTACKS — независимое информационно-образовательное борцовское медиа для всемирного сообщества болельщиков, действующих спортсменов и тренеров. Здесь выходят длинные технические разборы, аналитика турниров, интервью и история, которым просто не хватает места в короткой подписи к посту.",
+      aboutP2: "Каждая статья здесь бесплатна и открыта, публикуется на русском и английском — мировая борьба говорит на обоих языках. Тренеры и спортсмены, которые хотят предложить разбор, поделиться историей подготовки или темой, всегда приветствуются: самый быстрый путь до редакции — электронная почта.",
 
       footerAbout: "Информационно-образовательный борцовский ресурс для болельщиков, спортсменов и тренеров. Длинная аналитика, технические разборы и новости турниров — бесплатно, на русском и английском, без лимита в 2 200 знаков.",
       footerExplore: "Разделы архива",
@@ -127,8 +130,8 @@
       fNavStory: "Интервью и истории",
       fNavAbout: "О проекте",
       footerContact: "Контакты для тренеров и спортсменов",
-      footerContactText: "Предложите разбор приёма, расскажите историю подготовки или задайте вопрос — редакция читает каждое личное сообщение.",
-      footerDm: "Написать @1001attacks в Instagram →",
+      footerContactText: "Предложите разбор приёма, расскажите историю подготовки или задайте вопрос — редакция читает каждое письмо.",
+      footerEmail: "Написать на 1001attacks@gmail.com →",
       footerTag: "Мировое борцовское медиа и технический архив",
       footerNote: "Лёгкий статический сайт · готов к GitHub Pages"
     }
@@ -575,11 +578,10 @@
     shareBtn.addEventListener("click", function () { shareArticle(a, tr); });
     actions.appendChild(shareBtn);
     actions.appendChild(el("span", "spacer"));
-    var discuss = el("a", "btn btn-primary", t("discuss"));
-    discuss.href = IG_URL;
-    discuss.target = "_blank";
-    discuss.rel = "noopener";
-    actions.appendChild(discuss);
+    var contact = el("a", "btn btn-primary", t("contactSubmit"));
+    contact.href = MAILTO;
+    contact.title = EMAIL;
+    actions.appendChild(contact);
     root.appendChild(actions);
 
     /* prev / next by date */
