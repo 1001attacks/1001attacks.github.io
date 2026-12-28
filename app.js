@@ -1,8 +1,8 @@
 /* ============================================================
-   1001 ATTACKS — app.js
-   Article feed + category filters + article reader.
-   Vanilla JS, no dependencies. Video embeds are click-to-load
-   facades so nothing streams until the reader asks for it.
+   1001attacks | WRESTLING MEDIA — app.js
+   Article feed, category filters, live search, documents archive,
+   article reader. Vanilla JS, no dependencies. Video embeds are
+   click-to-load facades so nothing streams until the reader asks for it.
    Site language: Russian UI + Google Translate widget for every
    other language (see index.html / article.html footer scripts).
    Articles are authored in ONE language (flat title/excerpt/body);
@@ -12,8 +12,6 @@
   "use strict";
 
   var PAGE = document.body.dataset.page || "home";
-  var EMAIL = "1001attacks@gmail.com";
-  var MAILTO = "mailto:" + EMAIL;
 
   /* ---------------- helpers ---------------- */
 
@@ -311,11 +309,13 @@
     grid.textContent = "";
 
     var list = sortedArticles().filter(function (a) {
-      return activeCat === "all" || a.category === activeCat;
+      return (activeCat === "all" || a.category === activeCat) && matchesQuery(a);
     });
 
     if (!list.length) {
-      grid.appendChild(el("p", "status-box", "В этой категории пока нет статей."));
+      grid.appendChild(el("p", "status-box", query
+        ? "По запросу «" + query + "» статьи не найдены."
+        : "В этой категории пока нет статей."));
       return;
     }
 
@@ -363,18 +363,6 @@
       grid.appendChild(card);
     });
   }
-
-  /* Home page: intercept "Techniques"/"News" nav links when already on index */
-  document.querySelectorAll("[data-cat-link]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      if (PAGE !== "home" || !DATA) return;
-      e.preventDefault();
-      setActiveCat(a.dataset.catLink, true);
-      document.getElementById("articles").scrollIntoView({
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
-      });
-    });
-  });
 
   /* ================= ARTICLE PAGE ================= */
 
@@ -433,7 +421,7 @@
     root.hidden = false;
     status.hidden = true;
 
-    document.title = txt.title + " — 1001 ATTACKS";
+    document.title = txt.title + " — 1001attacks | WRESTLING MEDIA";
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute("content", txt.excerpt);
 
@@ -485,11 +473,6 @@
     shareBtn.type = "button";
     shareBtn.addEventListener("click", function () { shareArticle(a, txt.title); });
     actions.appendChild(shareBtn);
-    actions.appendChild(el("span", "spacer"));
-    var contact = el("a", "btn btn-primary", "Связаться / Предложить историю");
-    contact.href = MAILTO;
-    contact.title = EMAIL;
-    actions.appendChild(contact);
     root.appendChild(actions);
 
     /* prev / next by date */
@@ -558,12 +541,119 @@
     if (restore) restore.addEventListener("click", restoreOriginal);
   }
 
+  /* ================= DOCUMENTS ================= */
+
+  var DOCS = null;
+
+  function loadDocs() {
+    return fetch("documents.json")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (json) {
+        if (!json || !Array.isArray(json.documents)) throw new Error("Bad JSON shape");
+        DOCS = json.documents;
+      });
+  }
+
+  function renderDocs() {
+    var list = document.getElementById("docs-list");
+    if (!list) return;
+    document.getElementById("docs-status").hidden = true;
+    list.textContent = "";
+    var items = DOCS.filter(docMatches);
+    if (!items.length) {
+      list.appendChild(el("p", "status-box", query
+        ? "По запросу «" + query + "» документы не найдены."
+        : "Документы пока не добавлены."));
+      return;
+    }
+    items.forEach(function (d) {
+      var row = el("article", "doc-row");
+      var body = el("div", "doc-row__body");
+      var meta = el("div", "card-meta");
+      meta.appendChild(el("span", "chip", "PDF"));
+      /* plain text nodes merge inside a flex container — join with " · " */
+      var bits = [];
+      if (d.source) bits.push(d.source);
+      if (d.date) bits.push(fmtDate(d.date));
+      if (d.lang) bits.push(d.lang.toUpperCase());
+      if (d.size) bits.push(d.size);
+      if (bits.length) meta.appendChild(document.createTextNode(bits.join(" · ")));
+      body.appendChild(meta);
+      body.appendChild(el("h3", "doc-row__title", d.title));
+      if (d.description) body.appendChild(el("p", "doc-row__desc", d.description));
+      row.appendChild(body);
+
+      var act = el("div", "doc-row__actions");
+      var open = el("a", "btn", "Открыть");
+      open.href = d.file;
+      open.target = "_blank";
+      open.rel = "noopener";
+      act.appendChild(open);
+      var dl = el("a", "btn btn-primary", "Скачать");
+      dl.href = d.file;
+      dl.setAttribute("download", "");
+      act.appendChild(dl);
+      row.appendChild(act);
+      list.appendChild(row);
+    });
+  }
+
+  /* ---------------- live search (articles + documents) ---------------- */
+
+  var query = "";
+
+  function matchesQuery(a) {
+    if (!query) return true;
+    var x = tr(a);
+    return (x.title + " " + x.excerpt + " " + x.body.join(" ")).toLowerCase().indexOf(query) !== -1;
+  }
+
+  function docMatches(d) {
+    if (!query) return true;
+    var hay = ((d.title || "") + " " + (d.description || "") + " " + (d.source || "")).toLowerCase();
+    return hay.indexOf(query) !== -1;
+  }
+
+  function setQuery(raw) {
+    query = raw.trim().toLowerCase();
+    if (DATA) renderFeed();
+    if (DOCS) renderDocs();
+  }
+
+  function initSearch() {
+    var input = document.getElementById("site-search");
+    if (!input) return;
+    if (PAGE === "home") {
+      var q0 = new URLSearchParams(location.search).get("q");
+      if (q0) input.value = q0;
+      query = (q0 || "").trim().toLowerCase();
+      input.addEventListener("input", function () { setQuery(input.value); });
+    } else {
+      /* article page: hand the query over to the home page search */
+      var deb = null;
+      input.addEventListener("input", function () {
+        clearTimeout(deb);
+        deb = setTimeout(function () {
+          var v = input.value.trim();
+          if (v.length >= 2) location.href = "index.html?q=" + encodeURIComponent(v);
+        }, 700);
+      });
+    }
+  }
+
   /* ================= boot ================= */
 
   initTrNote();
+  initSearch();
 
   if (PAGE === "home") {
     initHome();
+    loadDocs()
+      .then(renderDocs)
+      .catch(function () {
+        var ds = document.getElementById("docs-status");
+        if (ds) { ds.hidden = false; ds.textContent = "Не удалось загрузить документы."; }
+      });
   } else if (PAGE === "article") {
     initArticle();
   }

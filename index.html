@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1001attacks | WRESTLING MEDIA</title>
-  <meta name="description" content="Глубокая аналитика борьбы, технические разборы и мировые новости. Длинные материалы о вольной, греко-римской и женской борьбе от 1001 ATTACKS — бесплатно, на любом языке.">
+  <meta name="description" content="1001 attacks — проект, созданный для популяризации спортивной борьбы. Статьи и аналитика, официальные документы United World Wrestling.">
   <meta name="theme-color" content="#0E2A47">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23B01327'/><text x='32' y='43' font-family='Georgia,serif' font-weight='700' font-size='24' fill='%23fff' text-anchor='middle'>1001</text></svg>">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="1001attacks | WRESTLING MEDIA">
   <meta property="og:title" content="1001attacks | WRESTLING MEDIA">
-  <meta property="og:description" content="Глубокая аналитика борьбы, технические разборы и мировые новости. Длинные материалы о вольной, греко-римской и женской борьбе — бесплатно, на любом языке.">
+  <meta property="og:description" content="1001 attacks — проект, созданный для популяризации спортивной борьбы.">
   <meta name="twitter:card" content="summary">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@600;700;800&display=swap">
-<link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="home">
   <a class="skip-link" href="#articles">Перейти к статьям</a>
@@ -27,38 +27,27 @@
       </a>
       <div class="header-actions">
         <div id="google_translate_element" class="gt-slot" role="group" aria-label="Перевести сайт"></div>
-        <a class="btn btn-accent" href="mailto:1001attacks@gmail.com" aria-label="Связаться / Предложить историю">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6L22 7"/></svg>
-          <span class="contact-label">Связаться</span><span class="contact-extra"> / Предложить историю</span>
-        </a>
       </div>
     </div>
     <nav class="container main-nav" aria-label="Основная навигация">
-      <a href="index.html#articles">Статьи</a>
-      <a href="index.html?cat=technical#articles" data-cat-link="technical">Техника</a>
-      <a href="index.html?cat=news#articles" data-cat-link="news">Новости</a>
-      <a href="index.html#about">О проекте</a>
+      <a href="index.html">Главная</a>
+      <a href="#articles">Статьи</a>
+      <a href="#documents">Документы</a>
+      <a href="#contacts">Контакты</a>
     </nav>
+    <div class="container search-row">
+      <input id="site-search" class="search-input" type="search" autocomplete="off"
+             placeholder="Поиск по статьям и документам" aria-label="Поиск по статьям и документам">
+    </div>
   </header>
 
   <main>
-    <!-- Hero -->
-    <section class="hero container">
-      <p class="kicker">Международное борцовское медиа</p>
-      <h1>Глубокая аналитика, технические разборы и мировые новости борьбы.</h1>
-      <p class="hero-mission">1001 ATTACKS — независимая редакция для мирового борцовского сообщества: спортсмены, тренеры и болельщики со всего мира. Мы публикуем то, что не вместит короткая подпись: длинные разборы вольной, греко-римской и женской борьбы — бесплатно, для всех, со встроенным переводом на любой язык одним щелчком.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#articles">Читать последние статьи</a>
-        <a class="btn btn-ghost" href="mailto:1001attacks@gmail.com">Связаться / Предложить историю</a>
-      </div>
-      <dl class="hero-stats">
-        <div><dt>Бесплатный доступ</dt><dd><span>100%</span></dd></div>
-        <div><dt>Стиля борьбы</dt><dd>3</dd></div>
-        <div><dt>Знаков в разборе</dt><dd>5K–15K</dd></div>
-      </dl>
+    <!-- Hero: one clean line -->
+    <section class="container hero">
+      <h1 class="hero-line">1001 attacks — проект, созданный для популяризации спортивной борьбы.</h1>
     </section>
 
-    <!-- Articles feed -->
+    <!-- Articles -->
     <section id="articles" class="container feed" aria-labelledby="feed-title">
       <div class="tr-note" id="tr-note" hidden>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15.2 15.2 0 0 1 0 18 15.2 15.2 0 0 1 0-18z"/></svg>
@@ -66,8 +55,7 @@
         <button type="button" class="tr-note__restore">Показать оригинал</button>
       </div>
       <div class="section-head">
-        <p class="kicker">Архив</p>
-        <h2 id="feed-title">Последние статьи</h2>
+        <h2 id="feed-title">Статьи</h2>
         <span class="rule" aria-hidden="true"></span>
       </div>
 
@@ -79,53 +67,26 @@
       </div>
     </section>
 
-    <!-- About -->
-    <section id="about" class="container about" aria-labelledby="about-title">
+    <!-- Documents -->
+    <section id="documents" class="container docs" aria-labelledby="docs-title">
       <div class="section-head">
-        <p class="kicker">О проекте</p>
-        <h2 id="about-title">Борьба, объяснённая по-настоящему</h2>
+        <h2 id="docs-title">Документы</h2>
         <span class="rule" aria-hidden="true"></span>
       </div>
-      <div class="about-grid">
-        <p>1001 ATTACKS — независимое информационно-образовательное борцовское медиа для всемирного сообщества болельщиков, действующих спортсменов и тренеров. Здесь выходят длинные технические разборы, аналитика турниров, интервью и история, которым просто не хватает места в короткой подписи к посту.</p>
-        <p>Каждая статья здесь бесплатна и открыта, а встроенный переводчик прочтёт весь сайт — статьи включительно — на десятках языков: мировая борьба говорит на куда большем числе языков, чем два. Тренеры и спортсмены, которые хотят предложить разбор, поделиться историей подготовки или темой, всегда приветствуются: самый быстрый путь до редакции — электронная почта.</p>
-        <a class="btn btn-accent" href="mailto:1001attacks@gmail.com">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6L22 7"/></svg>
-          <span>Связаться / Предложить историю</span>
-        </a>
-      </div>
+      <div class="status-box" id="docs-status" hidden></div>
+      <div class="docs-list" id="docs-list"></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <h3 class="footer-brand">1001attacks | WRESTLING MEDIA</h3>
-        <p>Информационно-образовательный борцовский ресурс для болельщиков, спортсменов и тренеров. Длинная аналитика, технические разборы и новости турниров — бесплатно, на любом языке, без лимита в 2 200 знаков.</p>
-        <a class="btn btn-accent" href="mailto:1001attacks@gmail.com">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6L22 7"/></svg>
-          <span>1001attacks@gmail.com</span>
-        </a>
-      </div>
-      <div>
-        <h3>Разделы архива</h3>
-        <ul>
-          <li><a href="index.html#articles">Все статьи</a></li>
-          <li><a href="index.html?cat=technical#articles">Технические разборы</a></li>
-          <li><a href="index.html?cat=news#articles">Новости турниров</a></li>
-          <li><a href="index.html?cat=story#articles">Интервью и истории</a></li>
-          <li><a href="index.html#about">About the project</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Контакты для тренеров и спортсменов</h3>
-        <p>Предложите разбор приёма, расскажите историю подготовки или задайте вопрос — редакция читает каждое письмо.</p>
-        <p><a href="mailto:1001attacks@gmail.com">Написать на 1001attacks@gmail.com →</a></p>
-      </div>
+  <!-- Contacts -->
+  <footer id="contacts" class="site-footer">
+    <div class="container contacts">
+      <p class="footer-brand">1001attacks | WRESTLING MEDIA</p>
+      <p class="contacts-line">1001 attacks — проект, созданный для популяризации спортивной борьбы.</p>
+      <a class="contacts-mail" href="mailto:1001attacks@gmail.com">1001attacks@gmail.com →</a>
     </div>
     <div class="container footer-bottom">
-      <p>© 2026 1001 ATTACKS · <span>Мировое борцовское медиа и технический архив</span></p>
-      <p>Лёгкий статический сайт · готов к GitHub Pages</p>
+      <p>© 2026 1001attacks · WRESTLING MEDIA</p>
     </div>
   </footer>
 

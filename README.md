@@ -1,30 +1,32 @@
-# 1001 ATTACKS — Global Wrestling Media & Technical Archive
+# 1001attacks | WRESTLING MEDIA
 
-A lightweight, framework-free editorial website for the international wrestling media project **1001 ATTACKS** — Global Wrestling Media & Technical Archive. Long-form articles that go far beyond a short post caption: technical breakdowns, tournament news, interviews & stories.
+Лёгкий статический сайт борцовского медиа-проекта **1001attacks**. Минималистичный, строгий, быстрый: статьи, официальные документы UWW, живой поиск.
 
-Contact / story submissions: **1001attacks@gmail.com**
+Контакты: **1001attacks@gmail.com**
 
-Built for GitHub Pages — pure HTML/CSS/JS, no build step, no dependencies, system fonts only.
+Built for GitHub Pages — pure HTML/CSS/JS, no build step, no framework. Brand font: League Spartan (Google Fonts).
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `index.html` | Homepage: masthead, hero, category-filtered article feed, about, footer |
+| `index.html` | Homepage: brand bar, nav (Главная / Статьи / Документы / Контакты), live search, article feed, documents, contacts footer |
 | `article.html` | Reader view (`article.html?id=<slug>`): distraction-free long-read typography, share, video embeds |
-| `style.css` | Mobile-first editorial design (#FAFAFA / #111111 / navy / crimson) |
-| `app.js` | Feed rendering, category filters, article loader, click-to-load video facades |
+| `style.css` | Mobile-first minimalist design (#FAFAFA / #111111 / navy / crimson) |
+| `app.js` | Feed rendering, category filters, live search over articles + documents, documents archive, article loader, click-to-load video facades |
 | `articles.json` | **All article content lives here — edit this file to publish** |
+| `documents.json` | Documents archive (PDF rules / circulars): title, description, source, date, file, size |
+| `docs/` | PDF files served from `documents.json` (downloaded locally so «Открыть» / «Скачать» work offline of the source site) |
 | `images/` | Optional folder for article cover photos (compressed `.webp` / `.jpg`) |
 
 ## Deploy to GitHub Pages
 
 1. Create a GitHub repository (e.g. `1001attacks-site`).
-2. Upload **all files (including `articles.json` and the `images/` folder) + this README** to the repository root (or to a `/docs` folder).
-3. Repository → **Settings → Pages** → Source: `Deploy from a branch` → Branch: `main` → Folder: `/ (root)` (or `/docs` if you used it) → Save.
+2. Upload **all files (including `articles.json`, `documents.json`, the `docs/` and `images/` folders) + this README** to the repository root (or to a `/docs` folder — note the folder name clash is harmless, but `/ (root)` is simpler).
+3. Repository → **Settings → Pages** → Source: `Deploy from a branch` → Branch: `main` → Folder: `/ (root)` → Save.
 4. Your site goes live in a minute or two at `https://<username>.github.io/<repo>/`.
 
-Update flow: edit `articles.json`, push. Done — no HTML to touch.
+Update flow: edit `articles.json` / `documents.json`, push. Done — no HTML to touch.
 
 > Note: `fetch()` does not work from `file://`. To preview locally, run `python3 -m http.server` in this folder and open `http://localhost:8000`.
 
@@ -63,14 +65,34 @@ Rules and options:
 
   `provider` is `youtube` or `rutube`. `caption` is a plain string in your language (a legacy `{ "en": "…", "ru": "…" }` object also still works). The reader shows a lightweight play facade and loads the player only when clicked. For RuTube, `id` is the UUID part of a `rutube.ru/video/<uuid>/` link. Leave `video: null` for text-only articles.
 
+## How to add a document (edit `documents.json` only)
+
+Append to the `documents` array:
+
+```json
+{
+  "id": "doc-slug",
+  "title": "Название документа",
+  "description": "Короткое описание для поиска и превью.",
+  "source": "United World Wrestling",
+  "date": "2026-01-01",
+  "lang": "en",
+  "file": "docs/my-document.pdf",
+  "size": "350 КБ"
+}
+```
+
+Put the PDF into the `docs/` folder. Each row gets «Открыть» (preview in a new tab) and «Скачать» buttons. Live search matches `title`, `description` and `source`.
+
 ## Features
 
-- **Mobile-first** — 95% of the audience reads on smartphones: single-column layout, horizontally scrollable filter tabs, readable 17–18px serif long-read typography, no fixed widths.
-- **Google Translate built in** — a compact selector in the header (on both pages) translates the entire site — UI, feed, full articles — into any Google Translate language (English, Persian, Turkish, Japanese, Georgian, French, Spanish…). The default top banner frame is suppressed via CSS so it never shifts the layout; the header stays put. The site's own UI language is **Russian**: write articles in Russian, visitors pick any other language in the selector (`pageLanguage: "ru"` in both HTML files).
-- **Category filters** — Все / Технические разборы / Новости турниров / Интервью и истории, driven entirely by `articles.json`; deep links like `index.html?cat=news#articles` work for sharing.
+- **Minimalist redesign** — no promo blocks, no stats, no extra CTAs: a one-line hero («1001 attacks — проект, созданный для популяризации спортивной борьбы.»), articles, documents, contacts.
+- **Live search** — one input in the header filters articles (title, excerpt, full text) and documents (title, description, source) in real time; on the article page it hands the query over to the homepage via `index.html?q=…`.
+- **Mobile-first** — everything fits 360px screens with zero horizontal scrolling, 44px touch targets, all four nav items on one line.
+- **Google Translate built in** — a compact selector in the header translates the entire site — UI, feed, full articles — into any Google Translate language (English, Persian, Turkish, Japanese, Georgian, French, Spanish…). The default top banner frame is suppressed via CSS so it never shifts the layout. The site's own UI language is **Russian** (`pageLanguage: "ru"`).
+- **Auto-translate notice** — while a translation is active, a subtle bar above the article list / article title says "Автоматический перевод Google Translate." with a «Показать оригинал» button that resets the site to the original Russian.
+- **Documents archive** — «Документы» section fed by `documents.json` with Preview («Открыть») and Download («Скачать») for each PDF.
+- **Brand & fonts** — League Spartan (600/700/800, Google Fonts) for the «1001attacks | WRESTLING MEDIA» masthead and footer (single line even on 360px phones next to the language selector).
 - **Share** — native share sheet on mobile, clipboard fallback on desktop.
 - **Cover photos** — optional `"image"` field per article: editorial cover on the feed card and at the top of the reader, cropped to a uniform 16:9, loaded lazily so off-screen covers never cost bandwidth.
-- **Auto-translate notice** — while a translation is active, a subtle bar above the article list / article title says "Автоматический перевод Google Translate." with a «Показать оригинал» button that resets the site to the original Russian.
-- **Brand & fonts** — League Spartan (600/700/800, Google Fonts) for the «1001attacks | WRESTLING MEDIA» masthead (single line even on 360px phones next to the language selector).
-- **Contact / Submit Story** — the header button, the hero and the footer, plus a "Contact / Submit Story" action under every article, all point to the editorial desk at `1001attacks@gmail.com` (plain `mailto:` links — no third-party widgets).
-- **Performance** — zero frameworks, zero web fonts; cover photos lazy-load (`loading="lazy"`), video players load on click only.
+- **Performance** — zero frameworks; the only web font is League Spartan; cover photos lazy-load (`loading="lazy"`), video players load on click only.
