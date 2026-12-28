@@ -361,47 +361,6 @@ body { top: 0 !important; }
   background: var(--crimson);
 }
 
-/* ---------- Filter tabs ---------- */
-
-.filter-tabs {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: .5rem;
-  /* bleed to the screen edges for a full-width swipeable row */
-  margin: 0 calc(-1 * var(--pad)) 1.3rem;
-  padding: .15rem var(--pad) .4rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.filter-tabs::-webkit-scrollbar { display: none; }
-
-.tab {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 1.05rem;
-  white-space: nowrap;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: .84rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background .15s ease, color .15s ease, border-color .15s ease;
-}
-.tab:hover { border-color: var(--ink); }
-.tab[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
-}
-.tab .count { color: var(--muted); font-weight: 500; }
-.tab[aria-pressed="true"] .count { color: rgba(255, 255, 255, .72); }
-
 /* ---------- Feed ---------- */
 
 .feed-grid {

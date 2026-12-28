@@ -1,6 +1,6 @@
 /* ============================================================
    1001attacks | WRESTLING MEDIA — app.js
-   Article feed, category filters, live search, documents archive,
+   Article feed, live search, documents archive,
    article reader. Vanilla JS, no dependencies. Video embeds are
    click-to-load facades so nothing streams until the reader asks for it.
    Site language: Russian UI + Google Translate widget for every
@@ -203,24 +203,17 @@
 
   /* ================= HOME PAGE ================= */
 
-  var activeCat = "all";
   var lastHomeError = false;
 
   function initHome() {
-    var params = new URLSearchParams(location.search);
-    var c = params.get("cat");
-    if (c) activeCat = c;
-
     var status = document.getElementById("feed-status");
     status.hidden = false;
     status.textContent = "Загружаем архив…";
 
     loadData()
       .then(function () {
-        if (!DATA.categories.some(function (x) { return x.id === activeCat; })) activeCat = "all";
         lastHomeError = false;
         status.hidden = true;
-        renderTabs();
         renderFeed();
         /* the feed grew after the browser's own hash jump — re-anchor
            so #articles / #about land below the sticky app bar */
@@ -247,75 +240,22 @@
         loadData().then(function () {
           lastHomeError = false;
           status.hidden = true;
-          renderTabs();
           renderFeed();
         }).catch(function () { lastHomeError = true; showHomeError(); });
       }
     });
   }
 
-  /* Mobile: keep the active category tab visible on the swipeable strip */
-  function centerActiveTab(smooth) {
-    var btn = document.querySelector('#filter-tabs .tab[aria-pressed="true"]');
-    if (!btn || !btn.scrollIntoView) return;
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    btn.scrollIntoView({
-      behavior: smooth && !reduce ? "smooth" : "auto",
-      block: "nearest",
-      inline: "center"
-    });
-  }
-
-  function renderTabs() {
-    var box = document.getElementById("filter-tabs");
-    box.textContent = "";
-    var list = [{ id: "all", label: "Все" }].concat(
-      DATA.categories.map(function (c) {
-        var lbl = c.label;
-        return { id: c.id, label: typeof lbl === "string" ? lbl : (lbl.en || c.id) };
-      })
-    );
-    list.forEach(function (c) {
-      var n = c.id === "all"
-        ? DATA.articles.length
-        : DATA.articles.filter(function (a) { return a.category === c.id; }).length;
-      var btn = el("button", "tab");
-      btn.type = "button";
-      btn.dataset.cat = c.id;
-      btn.setAttribute("aria-pressed", String(activeCat === c.id));
-      btn.appendChild(document.createTextNode(c.label + " "));
-      btn.appendChild(el("span", "count", String(n)));
-      btn.addEventListener("click", function () { setActiveCat(c.id, true); });
-      box.appendChild(btn);
-    });
-    centerActiveTab(false);
-  }
-
-  function setActiveCat(cat, fromClick) {
-    activeCat = cat;
-    document.querySelectorAll("#filter-tabs .tab").forEach(function (b) {
-      b.setAttribute("aria-pressed", String(b.dataset.cat === cat));
-    });
-    renderFeed();
-    centerActiveTab(true);
-    if (fromClick) {
-      var url = location.pathname + (cat === "all" ? "" : "?cat=" + encodeURIComponent(cat)) + "#articles";
-      try { history.replaceState(null, "", url); } catch (e) { /* file:// or restricted context — URL just stays */ }
-    }
-  }
-
   function renderFeed() {
     var grid = document.getElementById("feed-grid");
     grid.textContent = "";
 
-    var list = sortedArticles().filter(function (a) {
-      return (activeCat === "all" || a.category === activeCat) && matchesQuery(a);
-    });
+    var list = sortedArticles().filter(matchesQuery);
 
     if (!list.length) {
       grid.appendChild(el("p", "status-box", query
         ? "По запросу «" + query + "» статьи не найдены."
-        : "В этой категории пока нет статей."));
+        : "Статьи пока не добавлены."));
       return;
     }
 
