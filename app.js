@@ -510,7 +510,57 @@
     if (nav.childNodes.length) root.appendChild(nav);
   }
 
+  /* ---------------- auto-translate notice ----------------
+     Shown whenever Google Translate renders the page in a language other
+     than the original Russian; "Показать оригинал" resets to ru. */
+
+  function trNote() { return document.getElementById("tr-note"); }
+
+  function isTranslated() {
+    /* the combo is the ground truth: GT keeps the "translated" class even
+       after restoring ru (it re-applies ru→ru and rewrites the cookie) */
+    var combo = document.querySelector(".goog-te-combo");
+    if (combo) return Boolean(combo.value) && combo.value !== "ru";
+    return /translated-(ltr|rtl)/.test(document.documentElement.className);
+  }
+
+  function restoreOriginal() {
+    try { /* clear GT's language cookie so the choice survives a reload */
+      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+    } catch (e) { /* ignore */ }
+    var combo = document.querySelector(".goog-te-combo");
+    if (combo) { combo.value = "ru"; combo.dispatchEvent(new Event("change")); }
+    var note = trNote();
+    if (note) note.hidden = true;
+  }
+
+  function initTrNote() {
+    var note = trNote();
+    if (!note) return;
+    function sync() { note.hidden = !isTranslated(); }
+    if (isTranslated()) note.hidden = false;
+    /* GT signals (un)translation via a class on <html> — watch for it */
+    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    /* on a saved-language reload GT sets the combo value programmatically
+       (no event, no class change) — poll briefly after boot to stay in sync */
+    var tries = 0;
+    var iv = setInterval(function () {
+      sync();
+      if (++tries > 16) clearInterval(iv);
+    }, 500);
+    /* keep following the selector afterwards */
+    (function attach() {
+      var combo = document.querySelector(".goog-te-combo");
+      if (combo) combo.addEventListener("change", sync);
+      else if (tries < 16) setTimeout(attach, 300);
+    })();
+    var restore = note.querySelector(".tr-note__restore");
+    if (restore) restore.addEventListener("click", restoreOriginal);
+  }
+
   /* ================= boot ================= */
+
+  initTrNote();
 
   if (PAGE === "home") {
     initHome();

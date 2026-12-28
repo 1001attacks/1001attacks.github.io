@@ -70,5 +70,7 @@ Rules and options:
 - **Category filters** — Все / Технические разборы / Новости турниров / Интервью и истории, driven entirely by `articles.json`; deep links like `index.html?cat=news#articles` work for sharing.
 - **Share** — native share sheet on mobile, clipboard fallback on desktop.
 - **Cover photos** — optional `"image"` field per article: editorial cover on the feed card and at the top of the reader, cropped to a uniform 16:9, loaded lazily so off-screen covers never cost bandwidth.
+- **Auto-translate notice** — while a translation is active, a subtle bar above the article list / article title says "Автоматический перевод Google Translate." with a «Показать оригинал» button that resets the site to the original Russian.
+- **Brand & fonts** — League Spartan (600/700/800, Google Fonts) for the «1001attacks | WRESTLING MEDIA» masthead (single line even on 360px phones next to the language selector).
 - **Contact / Submit Story** — the header button, the hero and the footer, plus a "Contact / Submit Story" action under every article, all point to the editorial desk at `1001attacks@gmail.com` (plain `mailto:` links — no third-party widgets).
 - **Performance** — zero frameworks, zero web fonts; cover photos lazy-load (`loading="lazy"`), video players load on click only.

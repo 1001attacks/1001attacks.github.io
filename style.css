@@ -169,28 +169,57 @@ a, button, .video-facade { touch-action: manipulation; }
 
 .brand-title {
   display: block;
-  font-family: var(--serif);
-  font-weight: 700;
-  font-size: 1.42rem;
+  font-family: "League Spartan", var(--sans);
+  font-weight: 800;
+  font-size: 1.08rem;
   line-height: 1.1;
-  letter-spacing: .02em;
+  letter-spacing: .01em;
   white-space: nowrap;
 }
-.brand-title em {
-  font-style: normal;
+.brand-name { font-weight: 800; color: var(--ink); }
+.brand-sep {
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 .4em;
+}
+.brand-tag {
+  font-weight: 700;
+  font-size: .72em;
+  letter-spacing: .12em;
   color: var(--crimson);
 }
 
-.brand-sub {
-  display: block;
-  margin-top: .15rem;
-  font-size: .62rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.footer-brand {
+  font-family: "League Spartan", var(--sans);
+  font-weight: 700;
+}
+
+/* ---------- auto-translate notice bar ---------- */
+.tr-note {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem .5rem;
+  margin-bottom: 1.15rem;
+  padding: .6rem .85rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--crimson);
+  border-radius: 10px;
+  background: #fff;
+  font-size: .8rem;
+  color: var(--ink);
+}
+.tr-note > svg { flex: none; color: var(--muted); }
+.tr-note__restore {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--crimson);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
 }
 
 .header-actions {
@@ -819,8 +848,7 @@ body { top: 0 !important; }
   :root { --pad: 1rem; } /* exactly 16px side padding on phones */
 
   .masthead { gap: .55rem; padding-top: .55rem; padding-bottom: .55rem; }
-  .brand-title { font-size: 1.22rem; }
-  .brand-sub { font-size: .58rem; }
+  .brand-title { font-size: .95rem; }
   .lang-switch button { padding: 0 .6rem; }
   .btn-accent { padding: .55rem .7rem; }
   .contact-extra { display: none; }
@@ -836,6 +864,9 @@ body { top: 0 !important; }
   /* masthead gets tight: contact button collapses to the envelope icon */
   .contact-label { display: none; }
   .header-actions .btn-accent { padding: .55rem .8rem; }
+  .brand-title { font-size: .8rem; }
+  .brand-sep { margin: 0 .3em; }
+  .gt-slot .goog-te-combo { max-width: 92px; padding: 0 1.2rem 0 .7rem; }
 }
 
 @media (min-width: 768px) {
@@ -853,7 +884,7 @@ body { top: 0 !important; }
   .card--lead { grid-column: 1 / -1; }
   .main-nav { gap: 2rem; }
   .masthead { padding-top: 1.05rem; padding-bottom: 1.05rem; }
-  .brand-title { font-size: 1.6rem; }
+  .brand-title { font-size: 1.3rem; }
 }
 
 /* ---------- Motion & print ---------- */
