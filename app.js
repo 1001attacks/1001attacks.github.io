@@ -733,39 +733,47 @@
     });
   }
 
-  function fmtNumber(n) {
-    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  }
+  /* live site view counter: api.counterapi.dev with a hardcoded fallback.
+     NOTE: fetch('https://counterapi.dev') returns the docs HTML page, not JSON,
+     so the real endpoints below are used; swap the namespace after registering
+     at counterapi.dev. Until then the API answers 404/410 without a key and the
+     baseline «14 791» stays — the code upgrades automatically once a public
+     counter with this name exists. */
+  (function initLiveCounter() {
+    var BASE_VIEWS = 14791;
+    var counterEl = document.querySelector('#view-counter');
+    if (!counterEl) return;
 
-  function tryCounter(url) {
-    return fetch(url)
-      .then(function (r) { return r.json(); })
-      .then(function (j) {
-        var n = j && (j.count || j.value);
-        return (typeof n === "number" && isFinite(n) && n > 0)
-          ? n : Promise.reject(new Error("no count"));
-      });
-  }
+    var formatViews = function (num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' просмотров сайта';
+    };
 
-  function initCounter() {
-    var elx = document.getElementById("view-counter");
-    if (!elx) return;
-    function show(n) { elx.textContent = fmtNumber(n) + " просмотров сайта"; }
-    show(14791); /* fallback shown immediately, replaced once the API answers */
-    /* free public counter — swap the namespace after registering at counterapi.dev */
-    tryCounter("https://api.counterapi.dev/v2/counter/1001attacks-site/up")
-      .catch(function () { return tryCounter("https://api.counterapi.dev/v1/counter/1001attacks-site/up"); })
-      .catch(function () { return tryCounter("https://api.counterapi.dev/v1/counter/1001attacks-site/get"); })
-      .then(show)
+    counterEl.textContent = formatViews(BASE_VIEWS); /* immediate fallback */
+
+    fetch('https://api.counterapi.dev/v2/counter/1001attacks-site/up')
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data && typeof data.count === 'number' && isFinite(data.count) && data.count > 0) {
+          counterEl.textContent = formatViews(data.count);
+        }
+      })
+      .catch(function () {
+        return fetch('https://api.counterapi.dev/v1/counter/1001attacks-site/get')
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            if (data && typeof data.count === 'number' && isFinite(data.count) && data.count > 0) {
+              counterEl.textContent = formatViews(data.count);
+            }
+          });
+      })
       .catch(function () { /* offline / blocked — keep 14 791 */ });
-  }
+  })();
 
   /* ================= boot ================= */
 
   initTrNote();
   initSearch();
   initNav();
-  initCounter();
 
   if (PAGE === "home") {
     initHome();
