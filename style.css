@@ -30,7 +30,7 @@
 html {
   scroll-behavior: smooth;
   /* keep anchored sections clear of the sticky app bar (brand + nav + search) */
-  scroll-padding-top: 10.5rem;
+  scroll-padding-top: 8.5rem;
   /* No horizontal page scroll anywhere. `clip` never creates a scroll
      container, so position:sticky keeps working; `hidden` is the fallback. */
   overflow-x: hidden;
@@ -177,20 +177,43 @@ a, button, .video-facade { touch-action: manipulation; }
   flex: none;
 }
 
-.main-nav {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: .1rem;
-  /* bleed to the screen edges so the row starts flush */
-  margin: 0 calc(-1 * var(--pad));
-  padding: .15rem var(--pad) .3rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-}
-.main-nav::-webkit-scrollbar { display: none; }
-.main-nav a {
+/* ---------- Mobile nav (hamburger) ---------- */
+
+.nav-toggle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 44px;
+  height: 44px;
   flex: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  cursor: pointer;
+  padding: 0;
+}
+.nav-toggle__bar {
+  display: block;
+  width: 16px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--ink);
+  transition: transform .18s ease, opacity .18s ease;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.main-nav {
+  display: none; /* mobile: hidden until the hamburger opens it */
+  flex-direction: column;
+  gap: 0;
+  padding: 0 var(--pad) .5rem;
+}
+.main-nav.open { display: flex; }
+.main-nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -200,10 +223,9 @@ a, button, .video-facade { touch-action: manipulation; }
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
-  padding: 0 .75rem;
-  border-bottom: 2px solid transparent;
+  border-bottom: 1px solid var(--line);
 }
-.main-nav a:hover { color: var(--crimson); border-bottom-color: var(--crimson); }
+.main-nav a:hover { color: var(--crimson); }
 
 /* ---------- Live search ---------- */
 
@@ -522,6 +544,31 @@ body { top: 0 !important; }
 }
 .doc-row__actions .btn { padding: .55rem .95rem; font-size: .84rem; }
 
+/* ---------- Tournament regulations ---------- */
+
+.org-note {
+  margin: -.7rem 0 1.2rem;
+  font-size: .86rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.org-note a { color: var(--crimson); font-weight: 600; }
+
+.tour-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: .4rem 1.2rem;
+  margin-top: .7rem;
+}
+.tour-fact { display: flex; flex-direction: column; }
+.tour-fact__k {
+  font-size: .64rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tour-fact__v { font-size: .9rem; font-weight: 600; }
+
 /* ---------- Article page ---------- */
 
 .article-page { padding-top: 1.6rem; }
@@ -773,6 +820,10 @@ body { top: 0 !important; }
 .contacts-mail:hover { border-bottom-color: #fff; }
 
 .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .4rem 1rem;
   padding-top: 1.05rem; /* longhand: keeps .container side padding */
   padding-bottom: 1.05rem;
   border-top: 1px solid rgba(255, 255, 255, .12);
@@ -780,6 +831,33 @@ body { top: 0 !important; }
   color: #8B9BAD;
 }
 .footer-bottom p { margin: 0; }
+
+/* ---------- Editorial policy ---------- */
+
+.policy {
+  padding-top: 1.7rem; /* longhand: keeps .container side padding */
+  padding-bottom: .8rem;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+.policy__title {
+  margin: 0 0 .7rem;
+  font-family: var(--brand);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: #fff;
+}
+.policy p {
+  margin: 0 0 .7rem;
+  max-width: 74ch;
+  font-size: .85rem;
+  line-height: 1.62;
+  color: #A6B4C1;
+}
+.policy p b { color: #fff; }
+
+.view-counter {
+  font-variant-numeric: tabular-nums;
+}
 
 /* ---------- Toast ---------- */
 
@@ -819,18 +897,26 @@ body { top: 0 !important; }
   /* masthead gets tight */
   .brand-title { font-size: .8rem; }
   .brand-sep { margin: 0 .3em; }
-  .gt-slot .goog-te-combo { max-width: 92px; padding: 0 1.2rem 0 .7rem; }
-  /* keep all four nav items on one line at 360px */
-  .main-nav a { padding: 0 .55rem; letter-spacing: .05em; font-size: .76rem; }
+  .gt-slot .goog-te-combo { max-width: 88px; padding: 0 1.2rem 0 .7rem; }
+  .nav-toggle { width: 40px; }
 }
 
 @media (min-width: 768px) {
-  .main-nav { gap: 1.2rem; }
-  .main-nav a { min-height: 40px; padding: 0 .15rem; }
+  .nav-toggle { display: none; }
+  .main-nav {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 1.2rem;
+    padding: .15rem var(--pad) .3rem;
+  }
+  .main-nav a { min-height: 40px; padding: 0 .15rem; border-bottom: 2px solid transparent; }
+  .main-nav a:hover { border-bottom-color: var(--crimson); }
   .feed-grid { grid-template-columns: repeat(2, 1fr); }
   .card--lead { grid-column: 1 / -1; }
   .article-next { grid-template-columns: 1fr 1fr; }
   .hero { padding-top: 3rem; }
+  html { scroll-padding-top: 10.5rem; }
 }
 
 @media (min-width: 900px) {

@@ -23,15 +23,21 @@
   <header class="site-header">
     <div class="container masthead">
       <a class="brand" href="index.html" aria-label="1001attacks | WRESTLING MEDIA — на главную">
-        <span class="brand-title"><span class="brand-name">1001attacks</span><span class="brand-sep">|</span><span class="brand-tag">WRESTLING&nbsp;MEDIA</span></span>
+        <span class="brand-title notranslate"><span class="brand-name">1001attacks</span><span class="brand-sep">|</span><span class="brand-tag">WRESTLING&nbsp;MEDIA</span></span>
       </a>
       <div class="header-actions">
         <div id="google_translate_element" class="gt-slot" role="group" aria-label="Перевести сайт"></div>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Меню">
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
       </div>
     </div>
-    <nav class="container main-nav" aria-label="Основная навигация">
+    <nav class="container main-nav" id="main-nav" aria-label="Основная навигация">
       <a href="index.html">Главная</a>
       <a href="#articles">Статьи</a>
+      <a href="#tournaments">Турниры и положения</a>
       <a href="#documents">Документы</a>
       <a href="#contacts">Контакты</a>
     </nav>
@@ -67,6 +73,18 @@
       </div>
     </section>
 
+
+    <!-- Tournament regulations & invitations -->
+    <section id="tournaments" class="container tournaments" aria-labelledby="tour-title">
+      <div class="section-head">
+        <h2 id="tour-title">Положения о соревнованиях</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <p class="org-note">Организаторам: присылайте положения и приглашения на турниры для публикации на <a href="mailto:1001attacks@gmail.com">1001attacks@gmail.com</a></p>
+      <div class="status-box" id="tournaments-status" hidden></div>
+      <div class="tournaments-list" id="tournaments-list"></div>
+    </section>
+
     <!-- Documents -->
     <section id="documents" class="container docs" aria-labelledby="docs-title">
       <div class="section-head">
@@ -81,12 +99,19 @@
   <!-- Contacts -->
   <footer id="contacts" class="site-footer">
     <div class="container contacts">
-      <p class="footer-brand">1001attacks | WRESTLING MEDIA</p>
+      <p class="footer-brand notranslate">1001attacks | WRESTLING MEDIA</p>
       <p class="contacts-line">1001 attacks — проект, созданный для популяризации спортивной борьбы.</p>
       <a class="contacts-mail" href="mailto:1001attacks@gmail.com">1001attacks@gmail.com →</a>
     </div>
+    <div class="container policy">
+      <h2 class="policy__title">Редакционная политика</h2>
+      <p><b>Независимость и выбор тем:</b> 1001attacks | WRESTLING MEDIA — независимый медиапроект, посвящённый спортивной борьбе. Мы самостоятельно отбираем темы, готовим собственные обзоры, а также переводим и адаптируем наиболее интересные материалы из зарубежных спортивных СМИ. Ни одна федерация борьбы, клуб, спонсор или функционер не имеют права утверждать или цензурировать наши публикации.</p>
+      <p><b>Точность и уважение к источникам:</b> Мы опираемся на официальные регламенты, протоколы соревнований и открытые публикации мировой прессы, указывая первоисточники при адаптации материалов. Наша главная цель — популяризация спортивной борьбы, открытый обмен опытом и поддержка спортсменов, тренеров и болельщиков по всему миру.</p>
+      <p><b>Открытость для турниров:</b> Мы публикуем официальные положения и приглашения на соревнования, чтобы помочь организаторам, тренерам и командам находить друг друга. Ответственность за актуальность условий проведения турнира несут его организаторы.</p>
+    </div>
     <div class="container footer-bottom">
       <p>© 2026 1001attacks · WRESTLING MEDIA</p>
+      <p id="view-counter" class="view-counter notranslate">14 791 просмотров сайта</p>
     </div>
   </footer>
 

@@ -515,6 +515,9 @@
     if (combo) { combo.value = "ru"; combo.dispatchEvent(new Event("change")); }
     var note = trNote();
     if (note) note.hidden = true;
+    /* a plain "ru" pass can re-translate GT's own translated leftovers
+       (double-translation), so reload the pristine original page */
+    setTimeout(function () { location.reload(); }, 150);
   }
 
   function initTrNote() {
@@ -539,6 +542,74 @@
     })();
     var restore = note.querySelector(".tr-note__restore");
     if (restore) restore.addEventListener("click", restoreOriginal);
+  }
+
+  /* ================= TOURNAMENT REGULATIONS ================= */
+
+  var REGS = null;
+
+  function loadRegs() {
+    return fetch("regulations.json")
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (json) {
+        if (!json || !Array.isArray(json.regulations)) throw new Error("Bad JSON shape");
+        REGS = json.regulations;
+      });
+  }
+
+  function regMatches(r) {
+    if (!query) return true;
+    var hay = ((r.title || "") + " " + (r.description || "") + " " + (r.city || "") + " " +
+      (r.country || "") + " " + (r.dates || "") + " " + (r.style || "") + " " +
+      (r.age || "")).toLowerCase();
+    return hay.indexOf(query) !== -1;
+  }
+
+  function renderTournaments() {
+    var list = document.getElementById("tournaments-list");
+    if (!list) return;
+    document.getElementById("tournaments-status").hidden = true;
+    list.textContent = "";
+    var items = REGS.filter(regMatches);
+    if (!items.length) {
+      list.appendChild(el("p", "status-box", query
+        ? "По запросу «" + query + "» положения не найдены."
+        : "Положения пока не добавлены."));
+      return;
+    }
+    items.forEach(function (r) {
+      var row = el("article", "doc-row tour-row");
+      var body = el("div", "doc-row__body");
+      var meta = el("div", "card-meta");
+      meta.appendChild(el("span", "chip", r.style || "Борьба"));
+      body.appendChild(meta);
+      body.appendChild(el("h3", "doc-row__title", r.title));
+      if (r.description) body.appendChild(el("p", "doc-row__desc", r.description));
+      var facts = el("div", "tour-facts");
+      [["Даты", r.dates], ["Город", r.city], ["Страна", r.country], ["Возраст", r.age]]
+        .forEach(function (kv) {
+          if (!kv[1]) return;
+          var fact = el("div", "tour-fact");
+          fact.appendChild(el("span", "tour-fact__k", kv[0]));
+          fact.appendChild(el("span", "tour-fact__v", kv[1]));
+          facts.appendChild(fact);
+        });
+      body.appendChild(facts);
+      row.appendChild(body);
+
+      var act = el("div", "doc-row__actions");
+      var open = el("a", "btn", "Открыть положение");
+      open.href = r.file;
+      open.target = "_blank";
+      open.rel = "noopener";
+      act.appendChild(open);
+      var dl = el("a", "btn btn-primary", "Скачать PDF");
+      dl.href = r.file;
+      dl.setAttribute("download", "");
+      act.appendChild(dl);
+      row.appendChild(act);
+      list.appendChild(row);
+    });
   }
 
   /* ================= DOCUMENTS ================= */
@@ -617,6 +688,7 @@
   function setQuery(raw) {
     query = raw.trim().toLowerCase();
     if (DATA) renderFeed();
+    if (REGS) renderTournaments();
     if (DOCS) renderDocs();
   }
 
@@ -641,10 +713,59 @@
     }
   }
 
+  /* ================= mobile nav (hamburger) + view counter ================= */
+
+  function initNav() {
+    var btn = document.getElementById("nav-toggle");
+    var nav = document.getElementById("main-nav");
+    if (!btn || !nav) return;
+    btn.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+      btn.setAttribute("aria-label", open ? "Закрыть меню" : "Меню");
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) {
+        nav.classList.remove("open");
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-label", "Меню");
+      }
+    });
+  }
+
+  function fmtNumber(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+
+  function tryCounter(url) {
+    return fetch(url)
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var n = j && (j.count || j.value);
+        return (typeof n === "number" && isFinite(n) && n > 0)
+          ? n : Promise.reject(new Error("no count"));
+      });
+  }
+
+  function initCounter() {
+    var elx = document.getElementById("view-counter");
+    if (!elx) return;
+    function show(n) { elx.textContent = fmtNumber(n) + " просмотров сайта"; }
+    show(14791); /* fallback shown immediately, replaced once the API answers */
+    /* free public counter — swap the namespace after registering at counterapi.dev */
+    tryCounter("https://api.counterapi.dev/v2/counter/1001attacks-site/up")
+      .catch(function () { return tryCounter("https://api.counterapi.dev/v1/counter/1001attacks-site/up"); })
+      .catch(function () { return tryCounter("https://api.counterapi.dev/v1/counter/1001attacks-site/get"); })
+      .then(show)
+      .catch(function () { /* offline / blocked — keep 14 791 */ });
+  }
+
   /* ================= boot ================= */
 
   initTrNote();
   initSearch();
+  initNav();
+  initCounter();
 
   if (PAGE === "home") {
     initHome();
@@ -653,6 +774,12 @@
       .catch(function () {
         var ds = document.getElementById("docs-status");
         if (ds) { ds.hidden = false; ds.textContent = "Не удалось загрузить документы."; }
+      });
+    loadRegs()
+      .then(renderTournaments)
+      .catch(function () {
+        var ts = document.getElementById("tournaments-status");
+        if (ts) { ts.hidden = false; ts.textContent = "Не удалось загрузить положения."; }
       });
   } else if (PAGE === "article") {
     initArticle();
