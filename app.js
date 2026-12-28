@@ -733,40 +733,63 @@
     });
   }
 
-  /* live site view counter: api.counterapi.dev with a hardcoded fallback.
-     NOTE: fetch('https://counterapi.dev') returns the docs HTML page, not JSON,
-     so the real endpoints below are used; swap the namespace after registering
-     at counterapi.dev. Until then the API answers 404/410 without a key and the
-     baseline «14 791» stays — the code upgrades automatically once a public
-     counter with this name exists. */
+  /* ================= live site view counter ================= */
+
   (function initLiveCounter() {
     var BASE_VIEWS = 14791;
-    var counterEl = document.querySelector('#view-counter');
+
+    /* exact element used in index.html and article.html:
+       <p id="view-counter" class="view-counter notranslate">14 791 просмотров сайта</p> */
+    var counterEl = document.getElementById('view-counter')
+      || document.querySelector('.view-counter');
+
+    /* text-based fallback: any footer paragraph that already shows «… просмотров сайта» */
+    if (!counterEl) {
+      var candidates = document.querySelectorAll('.site-footer p, footer p');
+      for (var i = 0; i < candidates.length; i++) {
+        if (candidates[i].textContent.indexOf('просмотров сайта') !== -1) {
+          counterEl = candidates[i];
+          break;
+        }
+      }
+    }
     if (!counterEl) return;
 
     var formatViews = function (num) {
       return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' просмотров сайта';
     };
 
-    counterEl.textContent = formatViews(BASE_VIEWS); /* immediate fallback */
+    counterEl.textContent = formatViews(BASE_VIEWS); /* immediate fallback: «14 791» */
 
-    fetch('https://api.counterapi.dev/v2/counter/1001attacks-site/up')
+    var applyDelta = function (n) {
+      if (typeof n === 'number' && isFinite(n) && n >= 0) {
+        counterEl.textContent = formatViews(BASE_VIEWS + n);
+        return true;
+      }
+      return false;
+    };
+
+    /* primary endpoint — shows 14791 + N when it answers { "count": N } */
+    fetch('https://counterapi.dev')
       .then(function (res) { return res.json(); })
-      .then(function (data) {
-        if (data && typeof data.count === 'number' && isFinite(data.count) && data.count > 0) {
-          counterEl.textContent = formatViews(data.count);
-        }
-      })
+      .then(function (data) { applyDelta(data && data.count); })
       .catch(function () {
-        return fetch('https://api.counterapi.dev/v1/counter/1001attacks-site/get')
+        /* counterapi.dev root currently serves its documentation HTML page, so
+           res.json() rejects above; api.counterapi.dev/v2/... is the only URL
+           that can return { "count": N } today (needs a registered namespace).
+           When it starts answering, the counter upgrades automatically. */
+        return fetch('https://api.counterapi.dev/v2/counter/1001attacks-site/up')
           .then(function (res) { return res.json(); })
           .then(function (data) {
-            if (data && typeof data.count === 'number' && isFinite(data.count) && data.count > 0) {
-              counterEl.textContent = formatViews(data.count);
+            if (!applyDelta(data && data.count)) {
+              var n = data && (data.count || data.value);
+              if (typeof n === 'number' && isFinite(n) && n > 0) {
+                counterEl.textContent = formatViews(n); /* absolute counter value */
+              }
             }
           });
       })
-      .catch(function () { /* offline / blocked — keep 14 791 */ });
+      .catch(function () { /* offline / blocked — keep «14 791 просмотров сайта» */ });
   })();
 
   /* ================= boot ================= */
