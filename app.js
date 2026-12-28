@@ -508,6 +508,9 @@
   }
 
   function restoreOriginal() {
+    try { /* remember the explicit choice for the whole session */
+      sessionStorage.setItem("original", "1");
+    } catch (e) { /* storage unavailable — ignore */ }
     try { /* clear GT's language cookie so the choice survives a reload */
       document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
     } catch (e) { /* ignore */ }
@@ -534,14 +537,50 @@
       sync();
       if (++tries > 16) clearInterval(iv);
     }, 500);
-    /* keep following the selector afterwards */
+    /* keep following the selector afterwards; a manual pick cancels the
+       "show original" choice for the rest of the session */
     (function attach() {
       var combo = document.querySelector(".goog-te-combo");
-      if (combo) combo.addEventListener("change", sync);
-      else if (tries < 16) setTimeout(attach, 300);
+      if (combo) {
+        combo.addEventListener("change", function () {
+          if (combo.value && combo.value !== "ru") {
+            try { sessionStorage.removeItem("original"); } catch (e) { /* ignore */ }
+          }
+          sync();
+        });
+      } else if (tries < 16) setTimeout(attach, 300);
     })();
     var restore = note.querySelector(".tr-note__restore");
     if (restore) restore.addEventListener("click", restoreOriginal);
+  }
+
+  /* ---------------- visitor-language auto-detection ----------------
+     On the first visit of a session: if the browser language is not
+     Russian, trigger Google Translate automatically. Skipped when the
+     visitor has clicked "Показать оригинал" (sessionStorage "original"). */
+  function initAutoTranslate() {
+    var note = trNote();
+    if (!note) return;
+    try { if (sessionStorage.getItem("original") === "1") return; } catch (e) { /* ignore */ }
+    /* already translated via GT's own cookie (visitor chose a language before)? */
+    if (/googtrans=\/ru\/(?!ru\b)/i.test(document.cookie)) return;
+    var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || "ru")
+      .slice(0, 2).toLowerCase();
+    if (!lang || lang === "ru") return;
+    /* the GT widget loads asynchronously — poll until the <select> exists */
+    var tries = 0;
+    var iv = setInterval(function () {
+      var combo = document.querySelector(".goog-te-combo");
+      if (combo) {
+        clearInterval(iv);
+        try { if (sessionStorage.getItem("original") === "1") return; } catch (e) { /* ignore */ }
+        if (isTranslated()) return;
+        combo.value = lang; /* "en", "fa", "tr", "ja"… GT translates + sets /ru/<lang> */
+        combo.dispatchEvent(new Event("change"));
+      } else if (++tries > 60) { /* ~18 s: widget unavailable (offline) — give up quietly */
+        clearInterval(iv);
+      }
+    }, 300);
   }
 
   /* ================= TOURNAMENT REGULATIONS ================= */
@@ -795,6 +834,7 @@
   /* ================= boot ================= */
 
   initTrNote();
+  initAutoTranslate();
   initSearch();
   initNav();
 
