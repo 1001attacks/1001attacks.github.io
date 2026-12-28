@@ -740,35 +740,25 @@
 
     counterEl.textContent = formatViews(BASE_VIEWS); /* immediate fallback: «14 791» */
 
-    var applyDelta = function (n) {
-      if (typeof n === 'number' && isFinite(n) && n >= 0) {
-        counterEl.textContent = formatViews(BASE_VIEWS + n);
-        return true;
-      }
-      return false;
-    };
-
-    /* primary endpoint — shows 14791 + N when it answers { "count": N } */
-    fetch('https://counterapi.dev')
+    /* VerCount — free, CORS-friendly counter (access-control-allow-origin: *).
+       POST increments the counter and returns the updated totals:
+       { "status": "success", "data": { "site_pv": N, "page_pv": …, "site_uv": … } }.
+       The url is the site origin, so all pages share one site-wide counter. */
+    fetch('https://events.vercount.one/api/v2/log', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: window.location.origin })
+    })
       .then(function (res) { return res.json(); })
-      .then(function (data) { applyDelta(data && data.count); })
-      .catch(function () {
-        /* counterapi.dev root currently serves its documentation HTML page, so
-           res.json() rejects above; api.counterapi.dev/v2/... is the only URL
-           that can return { "count": N } today (needs a registered namespace).
-           When it starts answering, the counter upgrades automatically. */
-        return fetch('https://api.counterapi.dev/v2/counter/1001attacks-site/up')
-          .then(function (res) { return res.json(); })
-          .then(function (data) {
-            if (!applyDelta(data && data.count)) {
-              var n = data && (data.count || data.value);
-              if (typeof n === 'number' && isFinite(n) && n > 0) {
-                counterEl.textContent = formatViews(n); /* absolute counter value */
-              }
-            }
-          });
+      .then(function (data) {
+        if (data && data.status === 'success' && data.data) {
+          var pv = Number(data.data.site_pv);
+          if (isFinite(pv) && pv >= 0) {
+            counterEl.textContent = formatViews(BASE_VIEWS + pv);
+          }
+        }
       })
-      .catch(function () { /* offline / blocked — keep «14 791 просмотров сайта» */ });
+      .catch(function () { /* network failure — keep «14 791 просмотров сайта» */ });
   })();
 
   /* ================= boot ================= */
