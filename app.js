@@ -304,6 +304,7 @@
 
       grid.appendChild(card);
     });
+    observeReveals(grid);
   }
 
   /* ================= ARTICLE PAGE ================= */
@@ -466,6 +467,47 @@
     setTimeout(function () { location.reload(); }, 150);
   }
 
+  /* ---------------- reading progress bar (article page) ----------------
+     Crimson → gold bar pinned to the very top of the viewport. */
+  function initReadProgress() {
+    var bar = document.getElementById("read-progress");
+    if (!bar) return;
+    var update = function () {
+      var doc = document.documentElement;
+      var total = doc.scrollHeight - window.innerHeight;
+      var pct = total > 0 ? Math.min(1, Math.max(0, (window.scrollY || doc.scrollTop) / total)) : 0;
+      bar.style.width = (pct * 100).toFixed(2) + "%";
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  /* ---------------- reveal-on-scroll (progressive enhancement) ---------------- */
+  var revealObserver = ("IntersectionObserver" in window)
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+            revealObserver.unobserve(en.target);
+          }
+        });
+      }, { rootMargin: "0px 0px -8% 0px" })
+    : null;
+
+  function observeReveals(container) {
+    if (!container) return;
+    var nodes = container.querySelectorAll(".card, .doc-row");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.add("reveal");
+      if (revealObserver) {
+        revealObserver.observe(nodes[i]);
+      } else {
+        nodes[i].classList.add("is-visible");
+      }
+    }
+  }
+
   function initTrNote() {
     var note = trNote();
     if (!note) return;
@@ -601,6 +643,7 @@
       row.appendChild(act);
       list.appendChild(row);
     });
+    observeReveals(list);
   }
 
   /* ================= DOCUMENTS ================= */
@@ -658,6 +701,7 @@
       row.appendChild(act);
       list.appendChild(row);
     });
+    observeReveals(list);
   }
 
   /* ---------------- live search (articles + documents) ---------------- */
@@ -832,6 +876,7 @@
   initSearch();
   initNav();
   initMailCopy();
+  initReadProgress();
 
   if (PAGE === "home") {
     initHome();
