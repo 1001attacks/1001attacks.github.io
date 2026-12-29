@@ -42,8 +42,12 @@
       <a href="#contacts">Контакты</a>
     </nav>
     <div class="container search-row">
-      <input id="site-search" class="search-input" type="search" autocomplete="off"
-             placeholder="Поиск по статьям и документам" aria-label="Поиск по статьям и документам">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="site-search" class="search-input" type="search" autocomplete="off"
+               placeholder="Поиск по статьям и документам" aria-label="Поиск по статьям и документам">
+        <button type="button" class="search-clear" id="search-clear" aria-label="Очистить поиск" hidden>×</button>
+      </div>
     </div>
   </header>
 
@@ -99,7 +103,13 @@
     <div class="container contacts">
       <p class="footer-brand notranslate">1001attacks | WRESTLING MEDIA</p>
       <p class="contacts-line">1001 attacks — проект, созданный для популяризации спортивной борьбы.</p>
-      <a class="contacts-mail" href="mailto:1001attacks@gmail.com">1001attacks@gmail.com →</a>
+      <div class="contacts-mail-row">
+        <a class="contacts-mail" href="mailto:1001attacks@gmail.com">1001attacks@gmail.com →</a>
+        <button type="button" class="mail-copy" id="mail-copy" aria-label="Скопировать адрес почты">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          Копировать
+        </button>
+      </div>
     </div>
     <div class="container policy">
       <h2 class="policy__title">Редакционная политика</h2>

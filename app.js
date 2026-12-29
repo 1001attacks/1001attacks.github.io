@@ -208,6 +208,7 @@
   function initHome() {
     var status = document.getElementById("feed-status");
     status.hidden = false;
+    status.classList.add("is-loading");
     status.textContent = "Загружаем архив…";
 
     loadData()
@@ -235,6 +236,7 @@
         DATA_PROMISE = null;
         var status = document.getElementById("feed-status");
         status.hidden = true;
+        status.classList.add("is-loading");
         status.textContent = "Загружаем архив…";
         status.hidden = false;
         loadData().then(function () {
@@ -315,6 +317,7 @@
 
     var status = document.getElementById("article-status");
     status.hidden = false;
+    status.classList.add("is-loading");
     status.textContent = "Загружаем архив…";
 
     loadData()
@@ -558,6 +561,15 @@
     }
     items.forEach(function (r) {
       var row = el("article", "doc-row tour-row");
+
+      /* poster block: big date + city on the left */
+      if (r.dates || r.city) {
+        var when = el("div", "tour-when");
+        if (r.dates) when.appendChild(el("span", "tour-when__date", r.dates));
+        if (r.city) when.appendChild(el("span", "tour-when__city", r.city));
+        row.appendChild(when);
+      }
+
       var body = el("div", "doc-row__body");
       var meta = el("div", "card-meta");
       meta.appendChild(el("span", "chip", r.style || "Борьба"));
@@ -565,7 +577,7 @@
       body.appendChild(el("h3", "doc-row__title", r.title));
       if (r.description) body.appendChild(el("p", "doc-row__desc", r.description));
       var facts = el("div", "tour-facts");
-      [["Даты", r.dates], ["Город", r.city], ["Страна", r.country], ["Возраст", r.age]]
+      [["Страна", r.country], ["Возраст", r.age]]
         .forEach(function (kv) {
           if (!kv[1]) return;
           var fact = el("div", "tour-fact");
@@ -573,7 +585,7 @@
           fact.appendChild(el("span", "tour-fact__v", kv[1]));
           facts.appendChild(fact);
         });
-      body.appendChild(facts);
+      if (facts.childNodes.length) body.appendChild(facts);
       row.appendChild(body);
 
       var act = el("div", "doc-row__actions");
@@ -674,10 +686,29 @@
   function initSearch() {
     var input = document.getElementById("site-search");
     if (!input) return;
+
+    /* custom clear button ("×") beside the magnifier icon */
+    var clearBtn = document.getElementById("search-clear");
+    if (clearBtn) {
+      var syncClear = function () {
+        clearBtn.hidden = !input.value;
+        clearBtn.classList.toggle("is-visible", Boolean(input.value));
+      };
+      input.addEventListener("input", syncClear);
+      clearBtn.addEventListener("click", function () {
+        input.value = "";
+        input.focus();
+        syncClear();
+        if (PAGE === "home") setQuery("");
+      });
+      syncClear();
+    }
+
     if (PAGE === "home") {
       var q0 = new URLSearchParams(location.search).get("q");
       if (q0) input.value = q0;
       query = (q0 || "").trim().toLowerCase();
+      if (clearBtn) clearBtn.classList.toggle("is-visible", Boolean(input.value));
       input.addEventListener("input", function () { setQuery(input.value); });
     } else {
       /* article page: hand the query over to the home page search */
@@ -708,6 +739,39 @@
         nav.classList.remove("open");
         btn.setAttribute("aria-expanded", "false");
         btn.setAttribute("aria-label", "Меню");
+      }
+    });
+
+    /* active section indicator: the current page / hash gets the crimson state */
+    var here = location.pathname.split("/").pop() || "index.html";
+    var hash = location.hash;
+    var links = nav.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute("href") || "";
+      var target = href.split("#")[0] || "index.html";
+      var anchor = href.indexOf("#") !== -1 ? "#" + href.split("#")[1] : "";
+      var current = hash
+        ? (target === here.split("#")[0] && anchor === hash) /* page + same anchor */
+        : (anchor === "" && target === here);                /* plain page match */
+      /* the article page is part of the «Статьи» section */
+      if (PAGE === "article" && anchor === "#articles") current = true;
+      if (current) links[i].classList.add("is-active");
+    }
+  }
+
+  /* ================= footer: copy e-mail ================= */
+
+  function initMailCopy() {
+    var btn = document.getElementById("mail-copy");
+    if (!btn) return;
+    var EMAIL = "1001attacks@gmail.com";
+    btn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(EMAIL).then(function () {
+          toast("Адрес скопирован: " + EMAIL);
+        }, function () { copyText(EMAIL, function () { toast("Адрес скопирован: " + EMAIL); }); });
+      } else {
+        copyText(EMAIL, function () { toast("Адрес скопирован: " + EMAIL); });
       }
     });
   }
@@ -767,6 +831,7 @@
   initAutoTranslate();
   initSearch();
   initNav();
+  initMailCopy();
 
   if (PAGE === "home") {
     initHome();
