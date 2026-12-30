@@ -1,29 +1,29 @@
 /* ============================================================
-   1001attacks | WRESTLING MEDIA — premium dark editorial
-   Concept: cinematic mat-black + ivory type + crimson/gold,
-   The Players' Tribune × The Athletic. No frameworks.
-   Palette: ink #0B0D12 · surface #14171E · ivory #F2F0EA
-   · crimson #B91C1C · muted gold #D4AF37.
+   1001attacks | WRESTLING MEDIA — premium light editorial
+   Concept: warm paper + ink type + crimson/gold accents,
+   The Players' Tribune × The Athletic, daylight edition.
+   Palette: paper #F7F5F0 · surface #FFFFFF · ink #17181C
+   · crimson #B91C1C · deep gold #A9821F.
    ============================================================ */
 
 :root {
-  --bg: #0B0D12;
-  --surface: #14171E;
-  --surface-2: #1A1E26;
-  --ink: #F2F0EA;         /* ivory text */
-  --muted: #9AA0AC;
-  --line: rgba(255, 255, 255, .09);
-  --line-strong: rgba(255, 255, 255, .16);
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface-2: #EFECE4;
+  --ink: #17181C;         /* near-black ink */
+  --muted: #6B6F78;
+  --line: rgba(23, 24, 28, .10);
+  --line-strong: rgba(23, 24, 28, .20);
   --crimson: #B91C1C;
   --crimson-dark: #8F1414;
-  --gold: #D4AF37;
-  --gold-dim: rgba(212, 175, 55, .55);
-  --glass: rgba(11, 13, 18, .72);
+  --gold: #A9821F;        /* deep enough for text on paper */
+  --gold-dim: rgba(169, 130, 31, .55);
+  --glass: rgba(247, 245, 240, .80);
   --serif: Georgia, "Times New Roman", "Noto Serif", serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --brand: "League Spartan", var(--sans);
   --radius: 4px;
-  --shadow: 0 2px 4px rgba(0, 0, 0, .4), 0 14px 34px rgba(0, 0, 0, .5);
+  --shadow: 0 2px 4px rgba(23, 24, 28, .06), 0 14px 34px rgba(23, 24, 28, .10);
   --max-w: 1120px;
   --pad: clamp(1rem, 4vw, 1.5rem); /* container side padding; exactly 16px on phones */
 }
@@ -80,7 +80,7 @@ a, button, .video-facade { touch-action: manipulation; }
   left: -9999px;
   top: 0;
   background: var(--gold);
-  color: #0B0D12;
+  color: #17181C;
   padding: .6rem 1rem;
   z-index: 200;
 }
@@ -130,7 +130,7 @@ a, button, .video-facade { touch-action: manipulation; }
   cursor: pointer;
   transition: background .15s ease, color .15s ease, border-color .15s ease, transform .15s ease;
 }
-.btn:hover { background: var(--ink); color: #0B0D12; border-color: var(--ink); }
+.btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .btn:active { transform: translateY(1px); }
 .btn svg { flex: none; }
 
@@ -156,13 +156,13 @@ a, button, .video-facade { touch-action: manipulation; }
   text-transform: uppercase;
 }
 .chip[data-cat="technical"] { border-color: rgba(154, 160, 172, .5); color: var(--muted); }
-.chip[data-cat="news"]      { border-color: var(--crimson); color: #E07A7A; }
+.chip[data-cat="news"]      { border-color: var(--crimson); color: var(--crimson); }
 .chip[data-cat="story"]     { border-color: var(--gold-dim); color: var(--gold); }
 
 /* PDF format badge — official registry stamp */
 .chip[data-format="pdf"] {
   border: 1px solid var(--crimson);
-  color: #E07A7A;
+  color: var(--crimson);
 }
 
 /* ---------- Header: one thin glass line ---------- */
@@ -437,7 +437,7 @@ body { top: 0 !important; }
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 28% 40%, rgba(11, 13, 18, .92) 0%, rgba(11, 13, 18, .55) 55%, rgba(11, 13, 18, .1) 100%);
+  background: radial-gradient(ellipse at 28% 40%, rgba(247, 245, 240, .88) 0%, rgba(247, 245, 240, .5) 55%, rgba(247, 245, 240, .05) 100%);
   pointer-events: none;
 }
 
@@ -615,7 +615,7 @@ body { top: 0 !important; }
   line-height: 1.28;
   transition: color .2s ease;
 }
-.card:hover .card-title { color: #fff; }
+.card:hover .card-title { color: var(--crimson); }
 .card--lead .card-title { font-size: clamp(1.55rem, 5.6vw, 2.1rem); }
 
 .card-title a { display: inline-block; padding: .5rem 0; margin: -.15rem 0; color: inherit; text-decoration: none; }
@@ -647,7 +647,7 @@ body { top: 0 !important; }
   color: var(--gold);
   text-decoration: none;
 }
-.card-link:hover { color: #fff; }
+.card-link:hover { color: var(--crimson); }
 .card-link .arrow { transition: transform .2s ease; display: inline-block; }
 .card-link:hover .arrow { transform: translateX(4px); }
 
@@ -756,7 +756,7 @@ body { top: 0 !important; }
   font-weight: 800;
   font-size: 1.25rem;
   line-height: 1.15;
-  color: #fff;
+  color: var(--ink);
 }
 .tour-when__city {
   margin-top: .3rem;
@@ -821,7 +821,7 @@ body { top: 0 !important; }
   font-family: var(--serif);
   font-size: clamp(1.8rem, 5.6vw, 2.8rem);
   line-height: 1.14;
-  color: #fff;
+  color: var(--ink);
 }
 
 .article-meta {
@@ -871,7 +871,7 @@ body { top: 0 !important; }
   font-family: var(--serif);
   font-size: 1.4rem;
   line-height: 1.3;
-  color: #fff;
+  color: var(--ink);
 }
 .article-body h2::before {
   content: "";
@@ -932,7 +932,7 @@ body { top: 0 !important; }
   border-radius: var(--radius);
   overflow: hidden;
   cursor: pointer;
-  background: linear-gradient(140deg, #1A1E26 0%, #0B0D12 100%);
+  background: linear-gradient(140deg, #2A2E38 0%, #101218 100%);
 }
 
 .video-facade__provider {
@@ -1043,8 +1043,8 @@ body { top: 0 !important; }
 
 .site-footer {
   margin-top: 3.5rem;
-  background: #090A0E;
-  color: #A8AFBB;
+  background: #F1EEE6;
+  color: #5C6067;
   border-top: 1px solid var(--line);
 }
 
@@ -1056,7 +1056,7 @@ body { top: 0 !important; }
   font-weight: 700;
   font-size: 1.12rem;
   letter-spacing: .01em;
-  color: #fff;
+  color: var(--ink);
 }
 
 .contacts-line {
@@ -1064,7 +1064,7 @@ body { top: 0 !important; }
   max-width: 52ch;
   font-size: .95rem;
   line-height: 1.65;
-  color: #A8AFBB;
+  color: #5C6067;
 }
 
 /* email row: link + copy button with instant feedback */
@@ -1082,11 +1082,11 @@ body { top: 0 !important; }
   font-family: var(--sans);
   font-weight: 700;
   font-size: 1rem;
-  color: #fff;
+  color: var(--ink);
   text-decoration: none;
   border-bottom: 2px solid var(--gold);
 }
-.contacts-mail:hover { border-bottom-color: #fff; }
+.contacts-mail:hover { border-bottom-color: var(--crimson); }
 
 .mail-copy {
   display: inline-flex;
@@ -1104,7 +1104,7 @@ body { top: 0 !important; }
   cursor: pointer;
   transition: color .15s ease, border-color .15s ease, background .15s ease;
 }
-.mail-copy:hover { color: #0B0D12; background: var(--gold); border-color: var(--gold); }
+.mail-copy:hover { color: var(--bg); background: var(--ink); border-color: var(--ink); }
 .mail-copy svg { flex: none; }
 
 /* ---------- Editorial policy: three columns with dividers ---------- */
@@ -1123,7 +1123,7 @@ body { top: 0 !important; }
   font-family: var(--brand);
   font-weight: 700;
   font-size: 1.02rem;
-  color: #fff;
+  color: var(--ink);
 }
 .policy p {
   margin: 0;
@@ -1131,9 +1131,9 @@ body { top: 0 !important; }
   border-top: 1px solid var(--line);
   font-size: .85rem;
   line-height: 1.62;
-  color: #A8AFBB;
+  color: #5C6067;
 }
-.policy p b { color: #fff; }
+.policy p b { color: var(--ink); }
 
 .footer-bottom {
   display: flex;
@@ -1144,13 +1144,13 @@ body { top: 0 !important; }
   padding-bottom: 1.05rem;
   border-top: 1px solid var(--line);
   font-size: .78rem;
-  color: #79808D;
+  color: #80858D;
 }
 .footer-bottom p { margin: 0; }
 
 .view-counter {
   font-variant-numeric: tabular-nums;
-  color: var(--gold-dim);
+  color: var(--gold);
 }
 
 /* ---------- Toast ---------- */
@@ -1165,7 +1165,7 @@ body { top: 0 !important; }
   padding: .65rem 1.15rem;
   border-radius: 999px;
   background: var(--gold);
-  color: #0B0D12;
+  color: #17181C;
   font-size: .85rem;
   font-weight: 600;
   box-shadow: var(--shadow);
