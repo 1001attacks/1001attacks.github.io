@@ -201,16 +201,14 @@
     }
   }
 
-  /* ---------------- brand posters ----------------
-     Generated covers for articles without a photo ("image" field):
-     navy 16:9 block with the mat pattern (per rubric), a giant issue
-     number and the diagonal orange ribbon. Data comes only from JSON. */
-  function buildPoster(a, num, cls) {
-    var p = el("div", cls);
-    p.dataset.cat = a.category;
-    p.appendChild(el("span", cls + "__num", (num < 10 ? "0" : "") + num));
-    p.appendChild(el("span", cls + "__tag", catLabel(a.category)));
-    return p;
+  /* ---------------- article cover helpers ----------------
+     Articles may carry an optional "image" field. When it is missing,
+     empty or null we render NO placeholder block at all — the card /
+     article text simply starts right away (see style.css rules for
+     .card--no-cover / .article--no-cover). A broken image path also
+     collapses cleanly via the onerror handler below. */
+  function hasCover(a) {
+    return typeof a.image === "string" && a.image.trim() !== "";
   }
 
   /* ================= HOME PAGE ================= */
@@ -277,8 +275,9 @@
       var card = el("article", "card" + (i === 0 ? " card--lead" : ""));
       card.dataset.cat = a.category;
 
-      /* optional cover photo ("image" field) — decorative here, the title link follows */
-      if (a.image) {
+      /* optional cover photo ("image" field) — decorative here, the title link follows.
+         No image in JSON → no placeholder block, the card starts with the text. */
+      if (hasCover(a)) {
         var cover = el("a", "card-img-link");
         cover.href = articleUrl(a.id);
         var img = document.createElement("img");
@@ -288,12 +287,13 @@
         img.alt = "";
         img.addEventListener("error", function () {
           if (cover.parentNode) cover.parentNode.removeChild(cover); /* missing file → clean card */
+          card.classList.add("card--no-cover");
         });
         img.src = a.image;
         cover.appendChild(img);
         card.appendChild(cover);
       } else {
-        card.appendChild(buildPoster(a, i + 1, "card-poster"));
+        card.classList.add("card--no-cover");
       }
 
       var meta = el("div", "card-meta");
@@ -376,6 +376,7 @@
     var root = document.getElementById("article-root");
     var status = document.getElementById("article-status");
     root.textContent = "";
+    root.classList.remove("article--no-cover"); /* fresh state on every render */
     root.hidden = false;
     status.hidden = true;
 
@@ -387,11 +388,13 @@
     back.href = "index.html#articles";
     root.appendChild(back);
 
-    /* optional cover photo ("image" field) or the generated brand poster */
+    /* optional cover photo ("image" field). When it is empty / null / missing,
+       no placeholder block is rendered — the head (chip, title, text) starts
+       right away with no empty space left behind. */
     var list = sortedArticles();
     var idx = -1;
     for (var i = 0; i < list.length; i++) { if (list[i].id === a.id) { idx = i; break; } }
-    if (a.image) {
+    if (hasCover(a)) {
       var cover = el("figure", "article-cover");
       var img = document.createElement("img");
       img.src = a.image;
@@ -399,11 +402,12 @@
       img.decoding = "async";
       img.addEventListener("error", function () {
         if (cover.parentNode) cover.parentNode.removeChild(cover); /* missing file → text-only view */
+        root.classList.add("article--no-cover");
       });
       cover.appendChild(img);
       root.appendChild(cover);
     } else {
-      root.appendChild(buildPoster(a, (idx < 0 ? 0 : idx) + 1, "article-poster"));
+      root.classList.add("article--no-cover");
     }
 
     var head = el("div", "article-head");
