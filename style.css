@@ -1038,6 +1038,15 @@ body { top: 0 !important; }
   border-radius: 1px;
 }
 
+.article-body h3 {
+  margin: 1.6em 0 .5em;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.35;
+  letter-spacing: .02em;
+  color: var(--navy);
+}
+
 /* h2 row: heading + «copy link» affordance */
 .h2-row { display: flex; align-items: baseline; gap: .5rem; }
 .h2-row h2 { flex: 1; }
