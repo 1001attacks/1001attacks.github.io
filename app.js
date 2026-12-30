@@ -201,6 +201,18 @@
     }
   }
 
+  /* ---------------- brand posters ----------------
+     Generated covers for articles without a photo ("image" field):
+     navy 16:9 block with the mat pattern (per rubric), a giant issue
+     number and the diagonal orange ribbon. Data comes only from JSON. */
+  function buildPoster(a, num, cls) {
+    var p = el("div", cls);
+    p.dataset.cat = a.category;
+    p.appendChild(el("span", cls + "__num", (num < 10 ? "0" : "") + num));
+    p.appendChild(el("span", cls + "__tag", catLabel(a.category)));
+    return p;
+  }
+
   /* ================= HOME PAGE ================= */
 
   var lastHomeError = false;
@@ -280,6 +292,8 @@
         img.src = a.image;
         cover.appendChild(img);
         card.appendChild(cover);
+      } else {
+        card.appendChild(buildPoster(a, i + 1, "card-poster"));
       }
 
       var meta = el("div", "card-meta");
@@ -373,7 +387,10 @@
     back.href = "index.html#articles";
     root.appendChild(back);
 
-    /* optional cover photo ("image" field) */
+    /* optional cover photo ("image" field) or the generated brand poster */
+    var list = sortedArticles();
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === a.id) { idx = i; break; } }
     if (a.image) {
       var cover = el("figure", "article-cover");
       var img = document.createElement("img");
@@ -385,6 +402,8 @@
       });
       cover.appendChild(img);
       root.appendChild(cover);
+    } else {
+      root.appendChild(buildPoster(a, (idx < 0 ? 0 : idx) + 1, "article-poster"));
     }
 
     var head = el("div", "article-head");
@@ -410,7 +429,12 @@
 
     var body = el("div", "article-body");
     body.innerHTML = txt.body.join("\n"); // trusted content from our own articles.json
-    root.appendChild(body);
+    /* body + sticky table of contents (two columns on wide screens) */
+    var layout = el("div", "article-layout");
+    layout.appendChild(body);
+    var toc = buildToc(body);
+    if (toc) layout.appendChild(toc);
+    root.appendChild(layout);
 
     var actions = el("div", "article-actions");
     var shareBtn = el("button", "btn btn-ghost", "Поделиться");
@@ -420,12 +444,10 @@
     root.appendChild(actions);
 
     /* prev / next by date */
-    var list = sortedArticles();
-    var idx = -1;
-    for (var i = 0; i < list.length; i++) { if (list[i].id === a.id) { idx = i; break; } }
+    var idx2 = idx;
     var nav = el("nav", "article-next");
-    var newer = idx > 0 ? list[idx - 1] : null;
-    var older = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
+    var newer = idx2 > 0 ? list[idx2 - 1] : null;
+    var older = idx2 >= 0 && idx2 < list.length - 1 ? list[idx2 + 1] : null;
     [newer, older].forEach(function (nb, k) {
       if (!nb) return;
       var card = el("a", "next-card");
@@ -435,6 +457,119 @@
       nav.appendChild(card);
     });
     if (nav.childNodes.length) root.appendChild(nav);
+
+    /* «Читайте также» — related by rubric + shared title words */
+    var related = relatedArticles(a, list, idx);
+    if (related.length) {
+      var rel = el("section", "related");
+      rel.appendChild(el("h2", "related__title", "Читайте также"));
+      var relGrid = el("div", "related-grid");
+      related.forEach(function (rb) {
+        var rc = el("a", "next-card");
+        rc.href = articleUrl(rb.id);
+        rc.appendChild(el("span", "dir", catLabel(rb.category)));
+        rc.appendChild(el("span", "ntitle", tr(rb).title));
+        relGrid.appendChild(rc);
+      });
+      rel.appendChild(relGrid);
+      root.appendChild(rel);
+    }
+  }
+
+  /* related: same rubric + shared significant title words, top 2 */
+  function relatedArticles(a, list, idx) {
+    var words = tr(a).title.toLowerCase().match(/[а-яёa-z0-9]{4,}/g) || [];
+    var scored = [];
+    for (var i = 0; i < list.length; i++) {
+      var x = list[i];
+      if (x.id === a.id) continue;
+      var score = (x.category === a.category ? 2 : 0);
+      var t = tr(x).title.toLowerCase();
+      for (var w = 0; w < words.length; w++) { if (t.indexOf(words[w]) !== -1) score += 1; }
+      scored.push({ a: x, s: score, i: i });
+    }
+    scored.sort(function (p, q) { return q.s - p.s || p.i - q.i; });
+    var out = [];
+    for (var k = 0; k < scored.length && out.length < 2; k++) {
+      if (scored[k].s >= 2) out.push(scored[k].a);
+    }
+    /* fallback: fill with the nearest by date so the block never dies */
+    for (var n = 0; n < list.length && out.length < 2; n++) {
+      var base = idx < 0 ? 0 : idx;
+      var cand = list[base + 1 + n] || list[base - 1 - n];
+      if (cand && cand.id !== a.id && out.indexOf(cand) === -1) out.push(cand);
+    }
+    return out;
+  }
+
+  /* ---------------- sticky table of contents + «copy link» anchors ---------------- */
+
+  function buildToc(body) {
+    var heads = body.querySelectorAll("h2");
+    if (heads.length < 2) return null;
+    var aside = el("aside", "toc");
+    aside.appendChild(el("p", "toc__title", "Содержание"));
+    var nav = el("nav");
+    for (var i = 0; i < heads.length; i++) addHeading(heads[i], i, nav);
+    aside.appendChild(nav);
+
+    /* highlight the section currently on screen */
+    if ("IntersectionObserver" in window) {
+      var links = nav.querySelectorAll("a");
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          for (var k = 0; k < links.length; k++) {
+            links[k].classList.toggle("is-active", links[k].getAttribute("href") === "#" + en.target.id);
+          }
+        });
+      }, { rootMargin: "-15% 0px -70% 0px" });
+      for (var j = 0; j < heads.length; j++) io.observe(heads[j]);
+    }
+    return aside;
+  }
+
+  function addHeading(h, i, nav) {
+    var id = "sec-" + (i + 1);
+    h.id = id;
+    /* wrap the heading so the anchor button rides the same row */
+    var row = el("div", "h2-row");
+    h.parentNode.insertBefore(row, h);
+    row.appendChild(h);
+    var btn = el("button", "h-anchor");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Скопировать ссылку на раздел");
+    btn.textContent = "#";
+    btn.addEventListener("click", function () {
+      var url = location.origin + location.pathname +
+        (currentArticle ? "?id=" + currentArticle.id : "") + "#" + id;
+      history.replaceState(null, "", "#" + id);
+      copyText(url, function () { toast("Ссылка на раздел скопирована"); });
+    });
+    row.appendChild(btn);
+    var link = el("a", null, h.textContent);
+    link.href = "#" + id;
+    nav.appendChild(link);
+  }
+
+  /* ---------------- floating «remaining reading time» pill ---------------- */
+
+  function initReadRemain() {
+    var pill = document.getElementById("read-remain");
+    if (!pill || PAGE !== "article") return;
+    var update = function () {
+      var doc = document.documentElement;
+      var total = doc.scrollHeight - window.innerHeight;
+      var pct = total > 0 ? Math.min(1, Math.max(0, (window.scrollY || doc.scrollTop) / total)) : 0;
+      if (pct < 0.05 || pct > 0.97) { pill.hidden = true; return; }
+      var mins = (currentArticle && currentArticle.readTime) || 5;
+      var left = Math.max(1, Math.round(mins * (1 - pct)));
+      pill.hidden = false;
+      pill.textContent = "~" + left + " мин чтения";
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   /* ---------------- auto-translate notice ----------------
@@ -468,7 +603,7 @@
   }
 
   /* ---------------- reading progress bar (article page) ----------------
-     Crimson → gold bar pinned to the very top of the viewport. */
+     Orange bar pinned to the very top of the viewport. */
   function initReadProgress() {
     var bar = document.getElementById("read-progress");
     if (!bar) return;
@@ -568,7 +703,35 @@
     }, 300);
   }
 
-  /* ================= TOURNAMENT REGULATIONS ================= */
+  /* ---------------- deadline parsing for tournament badges ----------------
+     regulations.json stores human dates («14–15 марта 2026»); we derive
+     the end-date deadline client-side and sort the nearest first. */
+
+  var MONTH_KEYS = [["янв",0],["фев",1],["мар",2],["апр",3],["ма",4],["июн",5],["июл",6],["авг",7],["сен",8],["окт",9],["ноя",10],["дек",11]];
+
+  function parseRegDate(s) {
+    if (!s) return null;
+    var m = s.match(/(\d{1,2})(?:\s*[–—-]\s*(\d{1,2}))?\s+([а-яё]+)\s+(\d{4})/i);
+    if (!m) return null;
+    var low = m[3].toLowerCase();
+    var mon = -1;
+    for (var i = 0; i < MONTH_KEYS.length; i++) {
+      if (low.indexOf(MONTH_KEYS[i][0]) === 0) { mon = MONTH_KEYS[i][1]; break; }
+    }
+    if (mon < 0) return null;
+    return new Date(Number(m[4]), mon, Number(m[2] || m[1]), 23, 59, 59); /* end day = deadline */
+  }
+
+  function regBadge(d) {
+    if (!d) return null;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var days = Math.round((d - today) / 86400000);
+    if (days < 0) return { cls: "is-done", text: "Завершён" };
+    if (days === 0) return { cls: "is-soon", text: "Сегодня" };
+    if (days === 1) return { cls: "is-soon", text: "Завтра" };
+    if (days <= 14) return { cls: "is-soon", text: "Через " + days + " дн." };
+    return null;
+  }
 
   var REGS = null;
 
@@ -594,7 +757,18 @@
     if (!list) return;
     document.getElementById("tournaments-status").hidden = true;
     list.textContent = "";
-    var items = REGS.filter(regMatches);
+    var items = REGS.filter(regMatches).slice().sort(function (x, y) {
+      var dx = parseRegDate(x.dates), dy = parseRegDate(y.dates);
+      var now = Date.now();
+      var ux = dx && dx.getTime() >= now, uy = dy && dy.getTime() >= now;
+      if (ux && uy) return dx - dy;   /* upcoming: nearest deadline first */
+      if (ux) return -1;              /* any upcoming above any finished */
+      if (uy) return 1;
+      if (dx && dy) return dy - dx;   /* finished: most recent first */
+      if (dx) return -1;
+      if (dy) return 1;
+      return 0;                       /* no parseable dates keep JSON order */
+    });
     if (!items.length) {
       list.appendChild(el("p", "status-box", query
         ? "По запросу «" + query + "» положения не найдены."
@@ -609,6 +783,8 @@
         var when = el("div", "tour-when");
         if (r.dates) when.appendChild(el("span", "tour-when__date", r.dates));
         if (r.city) when.appendChild(el("span", "tour-when__city", r.city));
+        var badge = regBadge(parseRegDate(r.dates));
+        if (badge) when.appendChild(el("span", "tour-when__badge " + badge.cls, badge.text));
         row.appendChild(when);
       }
 
@@ -877,6 +1053,7 @@
   initNav();
   initMailCopy();
   initReadProgress();
+  initReadRemain();
 
   if (PAGE === "home") {
     initHome();

@@ -12,8 +12,8 @@ Built for GitHub Pages — pure HTML/CSS/JS, no build step, no framework. Brand 
 |---|---|
 | `index.html` | Homepage: brand bar, nav (Главная / Статьи / Документы / Контакты), live search, article feed, documents, contacts footer |
 | `article.html` | Reader view (`article.html?id=<slug>`): distraction-free long-read typography, share, video embeds |
-| `style.css` | Mobile-first minimalist design (#FAFAFA / #111111 / navy / crimson) |
-| `app.js` | Feed rendering, category filters, live search over articles + documents, documents archive, article loader, click-to-load video facades |
+| `style.css` | Mobile-first light sport design (#F4F6FB mist / #04003F navy monoliths / #F58220 orange accent; League Spartan + Inter) |
+| `app.js` | Feed rendering, generated brand posters, live search over articles + documents, documents archive, article loader (sticky ToC, copy-heading links, related articles, reading-time pill), tournament deadline badges, click-to-load video facades |
 | `articles.json` | **All article content lives here — edit this file to publish** |
 | `documents.json` | Documents archive (PDF rules / circulars): title, description, source, date, file, size |
 | `regulations.json` | Tournament regulations & invitations: title, dates, city, country, style, age group, PDF file |
@@ -52,7 +52,7 @@ Append an object to the `articles` array:
 Rules and options:
 
 - `id` — URL slug, lowercase letters/numbers/hyphens; must be unique. The article URL becomes `article.html?id=my-new-article-slug`.
-- `category` — `technical` | `news` | `story`. Tabs and their labels come from the `categories` array at the top of the file (rename labels freely, or add a new category and it appears as a new tab automatically).
+- `category` — `technical` | `news` | `story`. The label on the rubric chip comes from the `categories` array at the top of the file (rename labels freely; there are no category filters — the feed is a single editorial stream, only the header search narrows it).
 - `date` — `YYYY-MM-DD`; the feed sorts by date, newest first. The first card in the list is rendered as the large "lead" card.
 - `readTime` — integer minutes, shown in the meta line.
 - `title` / `excerpt` / `body` — **write in ONE language, any language** (Russian, English, Persian, Georgian — whichever you drafted in). No translation pairs needed: the built-in Google Translate selector translates the whole site, these texts included, for every visitor. `body` is an array of HTML block strings (`<p>`, `<h2>`, `<h3>`, `<ul>/<li>`, `<ol>`, `<blockquote>`, `<strong>`, `<em>`, `<a href>`). Rendered as-is, so keep it to these tags. Long reads of 5,000–15,000 characters are what the reader view is designed for.
@@ -96,7 +96,8 @@ Put the PDF into the `docs/` folder. Each row gets «Открыть» (preview i
 - **Google Translate built in** — a compact selector in the header translates the entire site — UI, feed, full articles — into any Google Translate language (English, Persian, Turkish, Japanese, Georgian, French, Spanish…). The default top banner frame is suppressed via CSS so it never shifts the layout. The site's own UI language is **Russian** (`pageLanguage: "ru"`).
 - **Auto-translate notice** — while a translation is active, a subtle bar above the article list / article title says "Автоматический перевод Google Translate." with a «Показать оригинал» button that resets the site to the original Russian.
 - **Documents archive** — «Документы» section fed by `documents.json` with Preview («Открыть») and Download («Скачать») for each PDF.
-- **Brand & fonts** — League Spartan (600/700/800, Google Fonts) for the «1001attacks | WRESTLING MEDIA» masthead and footer (single line even on 360px phones next to the language selector).
+- **Brand & fonts** — League Spartan (600/700/800, Google Fonts) for the masthead, headings and display elements; Inter (400/600/700) for body text and UI.
+- **Reading experience** — the reader view adds a sticky table of contents built from the article's `<h2>` (desktop sidebar, highlight follows the scroll), «#» copy-link buttons on every section heading, a «Читайте также» block (related by rubric + title words) after prev/next navigation, an orange reading-progress bar and a floating «~N мин чтения» pill while scrolling on mobile.
 - **Share** — native share sheet on mobile, clipboard fallback on desktop.
-- **Cover photos** — optional `"image"` field per article: editorial cover on the feed card and at the top of the reader, cropped to a uniform 16:9, loaded lazily so off-screen covers never cost bandwidth.
-- **Performance** — zero frameworks; the only web font is League Spartan; cover photos lazy-load (`loading="lazy"`), video players load on click only.
+- **Cover photos** — optional `"image"` field per article: editorial cover on the feed card and at the top of the reader, cropped to a uniform 16:9, loaded lazily so off-screen covers never cost bandwidth. Articles without a photo get a generated brand poster (navy 16:9 block with a mat pattern that varies by rubric, a giant issue number and the diagonal orange ribbon) — add your own photo to the article at any time via the same `"image"` field.
+- **Performance** — zero frameworks; the only web fonts are League Spartan + Inter; cover photos lazy-load (`loading="lazy"`), video players load on click only.
