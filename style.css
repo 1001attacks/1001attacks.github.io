@@ -566,102 +566,23 @@ body { top: 0 !important; }
   background: linear-gradient(to right, var(--orange) 0 44px, var(--line) 44px);
 }
 
-/* ---------- Brand posters (generated covers for articles without photos) ---------- */
+/* ---------- Covers & placeholder-free layout ----------
+   Articles.json may carry an optional "image" field. When it is empty,
+   null or missing we render NO grey/dark placeholder block at all: the
+   card / article simply starts with the chip, title and text, with no
+   empty gap left where a cover would have been. */
 
-.card-poster,
-.article-poster {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(140deg, #090B4A 0%, var(--navy) 70%);
-  color: #fff;
+/* Card without a cover photo: tighten the top so meta/title sit flush */
+.card--no-cover .card-meta {
+  margin-top: .1rem;
 }
-/* cards bleed to the edges; the article poster sits inside the white sheet */
-.card-poster {
-  display: flex;
-  align-items: flex-end;
-  aspect-ratio: 16 / 9;
-  margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) 0;
-  padding: var(--card-pad);
-  border-radius: 13px 13px 0 0;
-  border-bottom: 1px solid var(--line);
-}
-.article-poster {
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius);
-  margin: 0 0 1.6rem;
-  padding: 1.25rem 1.35rem; /* keep the rubric tag off the poster edges */
+.card--no-cover .card-title {
+  margin-top: .15rem;
 }
 
-/* the mat: pattern of the passive zone, varies by rubric */
-.card-poster::before,
-.article-poster::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .9;
-}
-/* technical — dot grid of training drills + one ring */
-.card[data-cat="technical"] .card-poster::before,
-.article-poster[data-cat="technical"]::before {
-  background:
-    radial-gradient(rgba(255, 255, 255, .14) 1.5px, transparent 1.6px) 0 0 / 24px 24px,
-    radial-gradient(circle at 78% 30%, transparent 0 26%, rgba(255, 255, 255, .12) 26.5% 27.5%, transparent 28%);
-}
-/* story — one huge ring, one athlete's journey */
-.card[data-cat="story"] .card-poster::before,
-.article-poster[data-cat="story"]::before {
-  background:
-    radial-gradient(circle at 72% 42%, transparent 0 18%, rgba(255, 255, 255, .13) 18.5% 20%, transparent 20.5% 30%, rgba(255, 255, 255, .08) 30.5% 31.5%, transparent 32%);
-}
-/* news — horizontal sports marking lines */
-.card[data-cat="news"] .card-poster::before,
-.article-poster[data-cat="news"]::before {
-  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .07) 0 2px, transparent 2px 28px);
-}
-
-/* diagonal orange ribbon — the attack line */
-.card-poster::after,
-.article-poster::after {
-  content: "";
-  position: absolute;
-  top: -18%;
-  right: -8%;
-  width: 24%;
-  height: 150%;
-  transform: rotate(45deg);
-  background: linear-gradient(to bottom, rgba(245, 130, 32, .55), rgba(245, 130, 32, .22));
-  pointer-events: none;
-}
-
-/* giant issue number, like the number on the mat */
-.card-poster__num,
-.article-poster__num {
-  position: absolute;
-  top: -.08em;
-  right: .12em;
-  font-family: var(--brand);
-  font-weight: 800;
-  font-size: 5.6rem;
-  line-height: 1;
-  letter-spacing: -.02em;
-  color: rgba(255, 255, 255, .08);
-  pointer-events: none;
-  user-select: none;
-}
-.article-poster__num { font-size: 7.2rem; }
-
-/* rubric tag on the poster */
-.card-poster__tag,
-.article-poster__tag {
-  position: relative;
-  z-index: 1;
-  font-family: var(--brand);
-  font-size: .62rem;
-  font-weight: 700;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, .85);
+/* Article page without a cover photo: head starts right under the back link */
+#article-root.article--no-cover .article-head {
+  margin-top: .4rem;
 }
 
 /* ---------- Feed: lead feature + editorial grid ---------- */
@@ -723,9 +644,7 @@ body { top: 0 !important; }
   transition: transform .5s var(--ease);
 }
 .card:hover .card-img { transform: scale(1.04); }
-.card:hover .card-poster::before,
-.card:hover .article-poster::before { opacity: 1; }
-@media (hover: none) { .card:hover .card-img, .card:hover .card-poster::before { transform: none; opacity: .9; } } /* no sticky zoom on touch */
+@media (hover: none) { .card:hover .card-img { transform: none; } } /* no sticky zoom on touch */
 
 .card-meta {
   display: flex;
