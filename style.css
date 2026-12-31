@@ -13,6 +13,12 @@
      Body ink      #141518
    Fonts: Montserrat (display, 700/800) + Inter (text).
    No frameworks, no build step.
+
+   Extras shipped in this revision:
+   - dark theme toggle ([data-theme="dark"], persisted in localStorage)
+   - print stylesheet for articles (@media print)
+   - bookmark buttons (.bm-btn) + «Сохранённое» rail on the home page
+   - related-articles grid (.related-grid) under each article
    ============================================================ */
 
 :root {
@@ -43,6 +49,29 @@
   --max-w: 1120px;
   --pad: clamp(1rem, 4vw, 1.5rem); /* container side padding; exactly 16px on phones */
 }
+
+/* ---------- Dark theme ("night mat") ----------
+   Toggled by the header button via [data-theme] on <html>;
+   the choice persists in localStorage (see app.js initTheme).
+   Monoliths stay ink-black; only the paper turns night-blue-gray. */
+
+[data-theme="dark"] {
+  --bg: #101216;
+  --surface: #1A1D23;
+  --ink: #ECEDEF;
+  --muted: #9AA1B0;
+  --line: rgba(255, 255, 255, .10);
+  --line-strong: rgba(255, 255, 255, .20);
+  --navy: #0A0B0D;
+  --navy-2: #16181D;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .40), 0 10px 28px rgba(0, 0, 0, .45);
+  --shadow-deep: 0 2px 4px rgba(0, 0, 0, .50), 0 18px 44px rgba(0, 0, 0, .55);
+  --shadow-navy: 0 12px 40px rgba(0, 0, 0, .55);
+  color-scheme: dark;
+}
+
+[data-theme="dark"] body { background: var(--bg); }
+[data-theme="dark"] ::selection { background: var(--orange); color: #fff; }
 
 /* ---------- Base ---------- */
 
@@ -1464,4 +1493,77 @@ body { top: 0 !important; }
   body { background: #fff; color: #111; }
   .article-page { box-shadow: none; background: #fff; padding: 0; }
   .article-body { max-width: none; }
+}
+
+/* ---------- Theme toggle (night mat) ---------- */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--line-navy);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background .2s var(--ease), border-color .2s var(--ease);
+}
+.theme-toggle:hover { background: rgba(255, 255, 255, .10); border-color: var(--orange); }
+.theme-toggle svg { width: 17px; height: 17px; display: block; }
+.theme-toggle .icon-moon { display: none; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
+[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
+
+/* ---------- Bookmarks («Сохранённое») ---------- */
+
+.bm-btn {
+  position: absolute;
+  top: .65rem;
+  right: .65rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+}
+.card:hover .bm-btn, .bm-btn:focus-visible, .bm-btn.is-on { opacity: 1; transform: none; }
+.bm-btn svg { width: 15px; height: 15px; display: block; }
+.bm-btn:hover { color: var(--orange); border-color: var(--orange); }
+.bm-btn.is-on { color: var(--orange); border-color: var(--orange); }
+.bm-btn.is-on svg { fill: currentColor; }
+@media (hover: none) { .bm-btn { opacity: 1; transform: none; } }
+
+/* article page: bookmark sits in the actions row next to «Поделиться» */
+.article-actions .bm-btn {
+  position: static;
+  opacity: 1;
+  transform: none;
+  width: auto;
+  height: auto;
+  padding: .55rem .95rem;
+  border-radius: var(--radius-s);
+  font-family: var(--sans);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.saved-rail { margin-top: 1.4rem; }
+.saved-rail .feed-grid { margin-top: .9rem; }
+
+/* print: hide interactive chrome that makes no sense on paper */
+@media print {
+  .no-print, .theme-toggle, .bm-btn { display: none !important; }
 }
