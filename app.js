@@ -729,7 +729,7 @@
     else if (typeof summary === "string" && summary.trim()) items = [summary];
     if (!items.length) return null;
     var box = el("aside", "summary-box");
-    box.appendChild(el("p", "summary-box__title", "Коротко / Суть"));
+    box.appendChild(el("p", "summary-box__title", "Главное за 10 секунд"));
     var ul = document.createElement("ul");
     items.forEach(function (t) { ul.appendChild(el("li", null, t.trim())); });
     box.appendChild(ul);
