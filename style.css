@@ -79,8 +79,9 @@
 
 html {
   scroll-behavior: smooth;
-  /* keep anchored sections clear of the sticky navy bar */
-  scroll-padding-top: 8.5rem;
+  /* keep anchored sections clear of the sticky navy bar
+     (mobile: masthead line + wrapped search row ≈ 112px) */
+  scroll-padding-top: 7.2rem;
   /* No horizontal page scroll anywhere. `clip` never creates a scroll
      container, so position:sticky keeps working; `hidden` is the fallback. */
   overflow-x: hidden;
@@ -264,6 +265,28 @@ a, button, .video-facade { touch-action: manipulation; }
   flex: none;
 }
 
+/* ---------- Compact search docked into the masthead line ---------- */
+
+.header-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  order: 2;                /* brand → search → actions, one neat line */
+  flex: 0 1 260px;         /* 240–280px comfortable width */
+  min-width: 240px;         /* shrinks no further — wraps only below 768px */
+  max-width: 280px;
+  margin-left: auto;       /* hugs the action buttons on wide screens */
+}
+.header-search .search-icon {
+  position: absolute;
+  left: .8rem;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  pointer-events: none;
+  flex: none;
+}
+
 /* ---------- Mobile nav (hamburger) ---------- */
 
 .nav-toggle {
@@ -318,19 +341,18 @@ a, button, .video-facade { touch-action: manipulation; }
 /* active section indicator (set by app.js via .is-active) */
 .main-nav a.is-active { color: var(--orange); }
 
-/* ---------- Live search: icon + clear button ---------- */
-
-.search-row { padding-bottom: .55rem; }
+/* ---------- Live search: icon + clear button (inside .header-search) ---------- */
 
 @media (min-width: 768px) {
-  /* Compact two-line masthead: brand + inline menu on line 1, slim search on line 2 */
+  /* desktop header collapses to one line → anchors sit right under it */
+  html { scroll-padding-top: 4.2rem; }
+  /* Compact masthead: brand + inline menu on line 1, docked search alongside */
   .main-nav {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
     gap: 1.25rem;
-    margin-left: auto;
     padding: 0 var(--pad) 0 0;
     border-top: 0;
   }
@@ -345,40 +367,29 @@ a, button, .video-facade { touch-action: manipulation; }
   .main-nav a.is-active { border-bottom-color: var(--orange); }
   .nav-toggle { display: none; }
   .masthead { padding-top: .5rem; padding-bottom: .5rem; }
-  .search-row { padding-bottom: .5rem; }
+  .header-search {
+    order: 2;               /* brand → search → actions, one neat line */
+    flex: 0 1 260px;        /* 240–280px comfortable width */
+    margin-left: auto;
+  }
   .search-input {
+    height: 38px;
     min-height: 38px;
-    padding: .35rem 2.6rem .35rem 2.3rem;
+    padding: .35rem 2.4rem .35rem 2.2rem;
     font-size: .86rem;
   }
   .search-clear { width: 28px; height: 28px; right: .3rem; }
 }
 
-.search-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.search-wrap .search-icon {
-  position: absolute;
-  left: .95rem;
-  width: 16px;
-  height: 16px;
-  color: var(--muted);
-  pointer-events: none;
-  flex: none;
-}
-
 .search-input {
   width: 100%;
-  min-height: 44px;
-  padding: .55rem 2.9rem .55rem 2.55rem;
+  min-height: 38px;
+  padding: .4rem 2.4rem .4rem 2.2rem;
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--surface);
   font-family: var(--sans);
-  font-size: .92rem;
+  font-size: .88rem;
   color: var(--ink);
   box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
 }
@@ -1014,7 +1025,7 @@ body { top: 0 !important; }
   font-size: 1.4rem;
   line-height: 1.3;
   color: var(--ink);
-  scroll-margin-top: 9rem;
+  scroll-margin-top: 4.2rem; /* h2 anchors land right below the compact header */
 }
 .article-body h2::before {
   content: "";
@@ -1421,6 +1432,22 @@ body { top: 0 !important; }
 
 /* ---------- Breakpoints ---------- */
 
+@media (max-width: 767px) {
+  /* Mobile: the search drops below the brand/actions line and spans full width,
+     so the masthead never stretches horizontally. */
+  .masthead { flex-wrap: wrap; }
+  .header-search {
+    order: 3;
+    flex: 1 1 100%;
+    min-width: 0;
+    max-width: none;
+    margin-left: 0;
+    padding-bottom: .5rem;
+  }
+  /* mobile menu (hamburger) overlays the content — keep a generous anchor offset */
+  html { scroll-padding-top: 8.5rem; }
+}
+
 @media (max-width: 480px) {
   :root { --pad: 1rem; } /* exactly 16px side padding on phones */
 
@@ -1458,7 +1485,6 @@ body { top: 0 !important; }
 }
 
 @media (min-width: 768px) {
-  html { scroll-padding-top: 7rem; }
   /* expressive two-column editorial grid; lead card spans both columns */
   .feed-grid { grid-template-columns: repeat(2, 1fr); }
   .card--lead { grid-column: 1 / -1; }
@@ -1489,7 +1515,7 @@ body { top: 0 !important; }
 }
 
 @media print {
-  .site-header, .site-footer, .article-actions, .article-next, .video-facade, .toast, .skip-link, .tr-note, .search-row, .read-progress, .hero-band, .toc, .read-remain, .related, .h-anchor { display: none !important; }
+  .site-header, .site-footer, .article-actions, .article-next, .video-facade, .toast, .skip-link, .tr-note, .header-search, .read-progress, .hero-band, .toc, .read-remain, .related, .h-anchor { display: none !important; }
   body { background: #fff; color: #111; }
   .article-page { box-shadow: none; background: #fff; padding: 0; }
   .article-body { max-width: none; }
