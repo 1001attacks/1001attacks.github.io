@@ -726,7 +726,7 @@ body { top: 0 !important; }
 
 .card--lead { --card-pad: 1.5rem; }
 
-/* Lead card without a cover photo: typographic feature with ISSUE numbering */
+/* Lead card without a cover photo: clean typographic feature */
 .card--lead:not(:has(.card-img-link)) {
   border-top: 3px solid var(--orange);
 }
@@ -740,7 +740,7 @@ body { top: 0 !important; }
   font-size: 1.02rem;
 }
 
-/* Optional cover photo (articles.json "image" field) — 16:9 cover with zoom */
+/* Cover photo (articles.json "image" field only — no posters) — 16:9 with zoom */
 .card-img-link {
   display: block;
   overflow: hidden;
@@ -753,6 +753,7 @@ body { top: 0 !important; }
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  background: none; /* never show a colored rectangle if the photo is missing */
   transition: transform .5s var(--ease);
 }
 .card:hover .card-img { transform: scale(1.04); }
@@ -991,13 +992,14 @@ body { top: 0 !important; }
 }
 .back-link:hover { color: var(--orange-dark); }
 
-/* Optional cover photo (articles.json "image" field) */
+/* Cover photo (articles.json "image" field only — no generated posters) */
 .article-cover { margin: 0 0 1.6rem; }
 .article-cover img {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  background: none; /* no colored rectangle if the photo file is missing */
   border-radius: var(--radius-s);
 }
 

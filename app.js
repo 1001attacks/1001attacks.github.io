@@ -313,76 +313,14 @@
   }
 
   /* ---------------- article cover helpers ----------------
-     Articles may carry an optional "image" field. When it is present we
-     use the photo; when it is missing / empty / null we generate a calm
-     vector poster (deep navy #0B192C + amber #F59E0B, wrestling-mat
-     geometry + issue number) so every card and article header looks
-     intentionally designed — see buildPoster() below. A broken image
-     path also collapses cleanly via the onerror handlers. */
+     Articles may carry an optional "image" field pointing to a real photo
+     file. We show a cover ONLY when that field contains a non-empty path —
+     no generated SVG/CSS placeholder posters are rendered anywhere (feed
+     cards or article headers). If the referenced photo fails to load, the
+     whole cover block is removed via the onerror handler, so the layout
+     collapses gracefully to pure typography. */
   function hasCover(a) {
     return typeof a.image === "string" && a.image.trim() !== "";
-  }
-
-  /* deterministic pseudo-random from the article id → stable posters */
-  function hashCode(s) {
-    var h = 0;
-    for (var i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
-    return Math.abs(h);
-  }
-
-  /* Generated SVG poster: navy mat with concentric circles, amber passivity
-     arc, diagonal ribbon and the issue number derived from the archive order. */
-  function buildPoster(a, opts) {
-    var list = sortedArticles();
-    var idx = -1;
-    for (var i = 0; i < list.length; i++) { if (list[i].id === a.id) { idx = i; break; } }
-    var no = idx >= 0 ? idx + 1 : hashCode(a.id) % 64 + 1;
-    var rot = hashCode(a.id) % 360;
-    var W = 1200, H = (opts && opts.wide) ? 500 : 640;
-    var cx = W * 0.78, cy = H * 0.52;
-    var svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="">' +
-      '<defs>' +
-        '<linearGradient id="pgNavy" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0" stop-color="#12263F"/><stop offset=".62" stop-color="#0B192C"/><stop offset="1" stop-color="#081120"/>' +
-        '</linearGradient>' +
-      '</defs>' +
-      '<rect width="' + W + '" height="' + H + '" fill="url(#pgNavy)"/>' +
-      /* faint mat grid */
-      '<g stroke="#F59E0B" stroke-opacity=".07">' +
-        Array.from({ length: 9 }, function (_, k) {
-          return '<line x1="' + ((k + 1) * W / 10) + '" y1="0" x2="' + ((k + 1) * W / 10) + '" y2="' + H + '"/>';
-        }).join("") +
-      '</g>' +
-      /* wrestling mat: concentric circles, cropped at the right edge */
-      '<g transform="rotate(' + (rot % 40 - 20) + ' ' + cx + ' ' + cy + ')">' +
-        '<circle cx="' + cx + '" cy="' + cy + '" r="' + (H * .46) + '" fill="none" stroke="#F59E0B" stroke-opacity=".5" stroke-width="5"/>' +
-        '<circle cx="' + cx + '" cy="' + cy + '" r="' + (H * .46) + '" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="26"/>' +
-        '<circle cx="' + cx + '" cy="' + cy + '" r="' + (H * .30) + '" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="3"/>' +
-        '<circle cx="' + cx + '" cy="' + cy + '" r="' + (H * .16) + '" fill="none" stroke="#F59E0B" stroke-opacity=".35" stroke-width="3" stroke-dasharray="14 10"/>' +
-        '<path d="M ' + (cx - H * .46) + ' ' + cy + ' A ' + (H * .46) + ' ' + (H * .46) + ' 0 0 1 ' + cx + ' ' + (cy - H * .46) + '" fill="none" stroke="#F59E0B" stroke-width="10"/>' +
-        '<line x1="' + (cx - H * .46) + '" y1="' + cy + '" x2="' + (cx + H * .46) + '" y2="' + cy + '" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="2"/>' +
-        '<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#F59E0B"/>' +
-      '</g>' +
-      /* editorial corner: brand + issue number */
-      '<text x="56" y="72" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" letter-spacing="6" fill="#F59E0B">1001ATTACKS</text>' +
-      '<text x="56" y="100" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="15" letter-spacing="4" fill="#FFFFFF" fill-opacity=".55">WRESTLING MEDIA</text>' +
-      '<rect x="56" y="124" width="52" height="4" fill="#F59E0B"/>' +
-      '<text x="56" y="' + (H - 118) + '" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="' + (H * .16) + '" fill="#FFFFFF" fill-opacity=".14">№' + no + '</text>' +
-      '<text x="56" y="' + (H - 64) + '" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" letter-spacing="5" fill="#FFFFFF" fill-opacity=".5">ISSUE ' + ('00' + no).slice(-3) + '</text>' +
-      '</svg>';
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  }
-
-  /* figure element with the generated poster, used as article cover fallback */
-  function posterFigure(a, wide) {
-    var fig = el("figure", "article-cover article-cover--poster");
-    var img = document.createElement("img");
-    img.src = buildPoster(a, { wide: wide });
-    img.alt = "";
-    img.setAttribute("aria-hidden", "true");
-    fig.appendChild(img);
-    return fig;
   }
 
   /* ================= HOME PAGE ================= */
@@ -451,8 +389,9 @@
       card.dataset.cat = a.category;
       card.appendChild(makeBookmarkBtn(a)); /* «Сохранённое» bookmark */
 
-      /* cover: real photo when the article ships an "image" field,
-         otherwise a generated navy/amber mat poster (Artesh-style) */
+      /* cover: only a real photo from the "image" field is rendered; when
+         the field is empty/null (or the file 404s) no cover block appears
+         at all — the card stays purely typographic */
       if (hasCover(a)) {
         var cover = el("a", "card-img-link");
         cover.href = articleUrl(a.id);
@@ -462,26 +401,12 @@
         img.decoding = "async";
         img.alt = "";
         img.addEventListener("error", function () {
-          /* broken path → fall back to the generated poster, card stays whole */
-          var ph = document.createElement("img");
-          ph.className = "card-img";
-          ph.alt = "";
-          ph.src = buildPoster(a);
-          if (cover.contains(img)) { cover.replaceChild(ph, img); }
+          /* broken path → drop the whole cover, no placeholder */
+          if (cover.parentNode) cover.parentNode.removeChild(cover);
         });
         img.src = a.image;
         cover.appendChild(img);
         card.appendChild(cover);
-      } else {
-        var pLink = el("a", "card-img-link");
-        pLink.href = articleUrl(a.id);
-        var pImg = document.createElement("img");
-        pImg.className = "card-img";
-        pImg.alt = "";
-        pImg.setAttribute("aria-hidden", "true");
-        pImg.src = buildPoster(a);
-        pLink.appendChild(pImg);
-        card.appendChild(pLink);
       }
 
       var meta = el("div", "card-meta");
@@ -597,12 +522,9 @@
     back.href = "index.html#articles";
     root.appendChild(back);
 
-    /* cover photo ("image" field) — when it is missing / null we render the
-       generated navy/amber mat poster so the article header always looks
-       designed. A broken image path falls back to the same poster. */
-    var list = sortedArticles();
-    var idx = -1;
-    for (var i = 0; i < list.length; i++) { if (list[i].id === a.id) { idx = i; break; } }
+    /* cover photo — rendered only when "image" holds a real path; if the
+       file fails to load we remove the whole figure (no poster fallback),
+       so the article starts straight with rubric badge, title and text. */
     if (hasCover(a)) {
       var cover = el("figure", "article-cover");
       var img = document.createElement("img");
@@ -610,12 +532,10 @@
       img.alt = txt.title;
       img.decoding = "async";
       img.addEventListener("error", function () {
-        if (cover.parentNode) cover.parentNode.replaceChild(posterFigure(a, true), cover);
+        if (cover.parentNode) cover.parentNode.removeChild(cover);
       });
       cover.appendChild(img);
       root.appendChild(cover);
-    } else {
-      root.appendChild(posterFigure(a, true));
     }
 
     var head = el("div", "article-head");
