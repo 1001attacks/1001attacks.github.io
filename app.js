@@ -79,7 +79,7 @@
       btn.setAttribute("aria-label", dark ? "Светлая тема" : "Тёмная тема");
       btn.setAttribute("title", dark ? "Светлая тема" : "Тёмная тема");
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", dark ? "#0A0B0D" : "#0E0F11");
+      if (meta) meta.setAttribute("content", dark ? "#08111E" : "#0B192C");
     };
     sync();
     btn.addEventListener("click", function () {
@@ -313,13 +313,76 @@
   }
 
   /* ---------------- article cover helpers ----------------
-     Articles may carry an optional "image" field. When it is missing,
-     empty or null we render NO placeholder block at all — the card /
-     article text simply starts right away (see style.css rules for
-     .card--no-cover / .article--no-cover). A broken image path also
-     collapses cleanly via the onerror handler below. */
+     Articles may carry an optional "image" field. When it is present we
+     use the photo; when it is missing / empty / null we generate a calm
+     vector poster (deep navy #0B192C + amber #F59E0B, wrestling-mat
+     geometry + issue number) so every card and article header looks
+     intentionally designed — see buildPoster() below. A broken image
+     path also collapses cleanly via the onerror handlers. */
   function hasCover(a) {
     return typeof a.image === "string" && a.image.trim() !== "";
+  }
+
+  /* deterministic pseudo-random from the article id → stable posters */
+  function hashCode(s) {
+    var h = 0;
+    for (var i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+    return Math.abs(h);
+  }
+
+  /* Generated SVG poster: navy mat with concentric circles, amber passivity
+     arc, diagonal ribbon and the issue number derived from the archive order. */
+  function buildPoster(a, opts) {
+    var list = sortedArticles();
+    var idx = -1;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === a.id) { idx = i; break; } }
+    var no = idx >= 0 ? idx + 1 : hashCode(a.id) % 64 + 1;
+    var rot = hashCode(a.id) % 360;
+    var W = 1200, H = (opts && opts.wide) ? 500 : 640;
+    var cx = W * 0.78, cy = H * 0.52;
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="">' +
+      '<defs>' +
+        '<linearGradient id="pgNavy" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0" stop-color="#12263F"/><stop offset=".62" stop-color="#0B192C"/><stop offset="1" stop-color="#081120"/>' +
+        '</linearGradient>' +
+      '</defs>' +
+      '<rect width="' + W + '" height="' + H + '" fill="url(#pgNavy)"/>' +
+      /* faint mat grid */
+      '<g stroke="#F59E0B" stroke-opacity=".07">' +
+        Array.from({ length: 9 }, function (_, k) {
+          return '<line x1="' + ((k + 1) * W / 10) + '" y1="0" x2="' + ((k + 1) * W / 10) + '" y2="' + H + '"/>';
+        }).join("") +
+      '</g>' +
+      /* wrestling mat: concentric circles, cropped at the right edge */
+      '<g transform="rotate(' + (rot % 40 - 20) + ' ' + cx + ' ' + cy + ')">' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + (H * .46) + '" fill="none" stroke="#F59E0B" stroke-opacity=".5" stroke-width="5"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + (H * .46) + '" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="26"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + (H * .30) + '" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="3"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + (H * .16) + '" fill="none" stroke="#F59E0B" stroke-opacity=".35" stroke-width="3" stroke-dasharray="14 10"/>' +
+        '<path d="M ' + (cx - H * .46) + ' ' + cy + ' A ' + (H * .46) + ' ' + (H * .46) + ' 0 0 1 ' + cx + ' ' + (cy - H * .46) + '" fill="none" stroke="#F59E0B" stroke-width="10"/>' +
+        '<line x1="' + (cx - H * .46) + '" y1="' + cy + '" x2="' + (cx + H * .46) + '" y2="' + cy + '" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="2"/>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#F59E0B"/>' +
+      '</g>' +
+      /* editorial corner: brand + issue number */
+      '<text x="56" y="72" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="22" letter-spacing="6" fill="#F59E0B">1001ATTACKS</text>' +
+      '<text x="56" y="100" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="15" letter-spacing="4" fill="#FFFFFF" fill-opacity=".55">WRESTLING MEDIA</text>' +
+      '<rect x="56" y="124" width="52" height="4" fill="#F59E0B"/>' +
+      '<text x="56" y="' + (H - 118) + '" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="' + (H * .16) + '" fill="#FFFFFF" fill-opacity=".14">№' + no + '</text>' +
+      '<text x="56" y="' + (H - 64) + '" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" letter-spacing="5" fill="#FFFFFF" fill-opacity=".5">ISSUE ' + ('00' + no).slice(-3) + '</text>' +
+      '</svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  /* figure element with the generated poster, used as article cover fallback */
+  function posterFigure(a, wide) {
+    var fig = el("figure", "article-cover article-cover--poster");
+    var img = document.createElement("img");
+    img.src = buildPoster(a, { wide: wide });
+    img.alt = "";
+    img.setAttribute("aria-hidden", "true");
+    fig.appendChild(img);
+    return fig;
   }
 
   /* ================= HOME PAGE ================= */
@@ -388,8 +451,8 @@
       card.dataset.cat = a.category;
       card.appendChild(makeBookmarkBtn(a)); /* «Сохранённое» bookmark */
 
-      /* optional cover photo ("image" field) — decorative here, the title link follows.
-         No image in JSON → no placeholder block, the card starts with the text. */
+      /* cover: real photo when the article ships an "image" field,
+         otherwise a generated navy/amber mat poster (Artesh-style) */
       if (hasCover(a)) {
         var cover = el("a", "card-img-link");
         cover.href = articleUrl(a.id);
@@ -399,14 +462,26 @@
         img.decoding = "async";
         img.alt = "";
         img.addEventListener("error", function () {
-          if (cover.parentNode) cover.parentNode.removeChild(cover); /* missing file → clean card */
-          card.classList.add("card--no-cover");
+          /* broken path → fall back to the generated poster, card stays whole */
+          var ph = document.createElement("img");
+          ph.className = "card-img";
+          ph.alt = "";
+          ph.src = buildPoster(a);
+          if (cover.contains(img)) { cover.replaceChild(ph, img); }
         });
         img.src = a.image;
         cover.appendChild(img);
         card.appendChild(cover);
       } else {
-        card.classList.add("card--no-cover");
+        var pLink = el("a", "card-img-link");
+        pLink.href = articleUrl(a.id);
+        var pImg = document.createElement("img");
+        pImg.className = "card-img";
+        pImg.alt = "";
+        pImg.setAttribute("aria-hidden", "true");
+        pImg.src = buildPoster(a);
+        pLink.appendChild(pImg);
+        card.appendChild(pLink);
       }
 
       var meta = el("div", "card-meta");
@@ -522,9 +597,9 @@
     back.href = "index.html#articles";
     root.appendChild(back);
 
-    /* optional cover photo ("image" field). When it is empty / null / missing,
-       no placeholder block is rendered — the head (chip, title, text) starts
-       right away with no empty space left behind. */
+    /* cover photo ("image" field) — when it is missing / null we render the
+       generated navy/amber mat poster so the article header always looks
+       designed. A broken image path falls back to the same poster. */
     var list = sortedArticles();
     var idx = -1;
     for (var i = 0; i < list.length; i++) { if (list[i].id === a.id) { idx = i; break; } }
@@ -535,13 +610,12 @@
       img.alt = txt.title;
       img.decoding = "async";
       img.addEventListener("error", function () {
-        if (cover.parentNode) cover.parentNode.removeChild(cover); /* missing file → text-only view */
-        root.classList.add("article--no-cover");
+        if (cover.parentNode) cover.parentNode.replaceChild(posterFigure(a, true), cover);
       });
       cover.appendChild(img);
       root.appendChild(cover);
     } else {
-      root.classList.add("article--no-cover");
+      root.appendChild(posterFigure(a, true));
     }
 
     var head = el("div", "article-head");
@@ -557,9 +631,19 @@
     var meta = el("div", "article-meta");
     meta.appendChild(document.createTextNode(fmtDate(a.date)));
     meta.appendChild(document.createTextNode(" · " + a.readTime + " мин чтения"));
+    /* optional source badge: "Источник: ... · Перевод редакции" */
+    if (typeof a.source === "string" && a.source.trim()) {
+      var srcBadge = el("span", "source-badge");
+      srcBadge.appendChild(document.createTextNode("Источник: " + a.source.trim() + " · Перевод редакции"));
+      meta.appendChild(srcBadge);
+    }
     root.appendChild(meta);
 
     root.appendChild(el("p", "standfirst", txt.excerpt));
+
+    /* optional "summary" block («Коротко / Суть») — array of theses */
+    var sumBlock = buildSummary(a.summary);
+    if (sumBlock) root.appendChild(sumBlock);
 
     if (a.video) {
       root.appendChild(buildVideo(a.video, caption(a.video.caption)));
@@ -573,6 +657,15 @@
     var toc = buildToc(body);
     if (toc) layout.appendChild(toc);
     root.appendChild(layout);
+
+    /* optional «Два взгляда на событие» comparison card ("perspectives") */
+    var perspBlock = buildPerspectives(a.perspectives);
+    if (perspBlock) root.appendChild(perspBlock);
+
+    /* optional entity tags («Ключевые фигуры / турниры / страны») —
+       each tag opens the home page with a live search for that term */
+    var entBlock = buildEntities(a.entities);
+    if (entBlock) root.appendChild(entBlock);
 
     var actions = el("div", "article-actions");
     var shareBtn = el("button", "btn btn-ghost", "Поделиться");
@@ -627,6 +720,78 @@
       rel.appendChild(relGrid);
       root.appendChild(rel);
     }
+  }
+
+  /* optional "summary" field → «Коротко / Суть» theses plate */
+  function buildSummary(summary) {
+    var items = [];
+    if (Array.isArray(summary)) items = summary.filter(function (s) { return typeof s === "string" && s.trim(); });
+    else if (typeof summary === "string" && summary.trim()) items = [summary];
+    if (!items.length) return null;
+    var box = el("aside", "summary-box");
+    box.appendChild(el("p", "summary-box__title", "Коротко / Суть"));
+    var ul = document.createElement("ul");
+    items.forEach(function (t) { ul.appendChild(el("li", null, t.trim())); });
+    box.appendChild(ul);
+    return box;
+  }
+
+  /* optional "perspectives" object → «Два взгляда на событие» card:
+     navy header plate + teal left column (white text) + ivory right one.
+     Missing / incomplete object → nothing is rendered (full back-compat). */
+  function buildPerspectives(p) {
+    if (!p || typeof p !== "object") return null;
+    var lt = typeof p.leftText === "string" ? p.leftText.trim() : "";
+    var rt = typeof p.rightText === "string" ? p.rightText.trim() : "";
+    if (!lt && !rt) return null;
+    var wrap = el("section", "perspectives");
+    var top = el("div", "perspectives__head");
+    top.appendChild(el("p", "perspectives__kicker", "Два взгляда на событие"));
+    top.appendChild(el("h2", "perspectives__title",
+      (typeof p.title === "string" && p.title.trim()) ? p.title.trim() : "Две версии одной истории"));
+    wrap.appendChild(top);
+
+    var grid = el("div", "perspectives__grid");
+    var left = el("div", "perspectives__col perspectives__col--left");
+    left.appendChild(el("h3", null,
+      (typeof p.leftTitle === "string" && p.leftTitle.trim()) ? p.leftTitle.trim() : "Первая точка зрения"));
+    left.appendChild(el("p", null, lt || "—"));
+    grid.appendChild(left);
+
+    var right = el("div", "perspectives__col perspectives__col--right");
+    right.appendChild(el("h3", null,
+      (typeof p.rightTitle === "string" && p.rightTitle.trim()) ? p.rightTitle.trim() : "Вторая точка зрения"));
+    right.appendChild(el("p", null, rt || "—"));
+    grid.appendChild(right);
+
+    wrap.appendChild(grid);
+    return wrap;
+  }
+
+  /* optional "entities" array → clickable tag plates that jump to the
+     home page live search (?q=...). Accepts strings or {type,label} pairs. */
+  function buildEntities(entities) {
+    if (!Array.isArray(entities) || !entities.length) return null;
+    var ICONS = { country: "📍", person: "👤", athlete: "👤", tournament: "🏆", org: "🏢", organization: "🏢" };
+    var tags = [];
+    entities.forEach(function (e) {
+      if (typeof e === "string" && e.trim()) tags.push({ type: "", label: e.trim() });
+      else if (e && typeof e.label === "string" && e.label.trim()) {
+        tags.push({ type: String(e.type || "").toLowerCase(), label: e.label.trim() });
+      }
+    });
+    if (!tags.length) return null;
+    var sec = el("section", "entities");
+    sec.appendChild(el("h2", "entities__title", "Ключевые фигуры и события"));
+    var row = el("div", "entities__row");
+    tags.forEach(function (t) {
+      var aTag = el("a", "entity-tag");
+      aTag.href = "index.html?q=" + encodeURIComponent(t.label);
+      aTag.appendChild(document.createTextNode((ICONS[t.type] || "🔎") + " " + t.label));
+      row.appendChild(aTag);
+    });
+    sec.appendChild(row);
+    return sec;
   }
 
   /* related: same rubric + shared significant title words, top 2 */
@@ -1060,12 +1225,24 @@
     var input = document.getElementById("site-search");
     if (!input) return;
 
+    /* amber submit button docked inside the field → jumps to the feed */
+    var form = document.getElementById("header-search");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = input.value.trim();
+        if (PAGE === "home") { setQuery(v); }
+        else { location.href = "index.html" + (v ? "?q=" + encodeURIComponent(v) : ""); }
+      });
+    }
+
     /* custom clear button ("×") beside the magnifier icon */
     var clearBtn = document.getElementById("search-clear");
     if (clearBtn) {
       var syncClear = function () {
         clearBtn.hidden = !input.value;
         clearBtn.classList.toggle("is-visible", Boolean(input.value));
+        if (form) form.classList.toggle("has-value", Boolean(input.value));
       };
       input.addEventListener("input", syncClear);
       clearBtn.addEventListener("click", function () {
@@ -1081,7 +1258,10 @@
       var q0 = new URLSearchParams(location.search).get("q");
       if (q0) input.value = q0;
       query = (q0 || "").trim().toLowerCase();
-      if (clearBtn) clearBtn.classList.toggle("is-visible", Boolean(input.value));
+      if (clearBtn) {
+        clearBtn.classList.toggle("is-visible", Boolean(input.value));
+        if (form) form.classList.toggle("has-value", Boolean(input.value));
+      }
       input.addEventListener("input", function () { setQuery(input.value); });
     } else {
       /* article page: hand the query over to the home page search */
