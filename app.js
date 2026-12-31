@@ -336,7 +336,7 @@
     loadData()
       .then(function () {
         lastHomeError = false;
-        status.hidden = true;
+        status.hidden = true; /* spinner off as soon as data is in */
         renderFeed();
         renderSaved();
         /* the feed grew after the browser's own hash jump — re-anchor
@@ -346,7 +346,8 @@
           if (target) target.scrollIntoView({ behavior: "instant", block: "start" });
         }
       })
-      .catch(function () {
+      .catch(function (err) {
+        if (window.console) console.error("loadData failed:", err);
         lastHomeError = true;
         showHomeError();
       });
@@ -373,6 +374,7 @@
 
   function renderFeed() {
     var grid = document.getElementById("feed-grid");
+    if (!grid) return; /* article page has no feed */
     grid.textContent = "";
 
     var list = sortedArticles().filter(matchesQuery);
@@ -463,10 +465,19 @@
         }
         lastArticleError = null;
         currentArticle = a;
-        renderArticle(a);
+        /* any unexpected renderer exception must still hide the spinner —
+           otherwise the page hangs on «Загружаем архив…» forever */
+        try {
+          renderArticle(a);
+        } catch (err) {
+          if (window.console) console.error("renderArticle failed:", err);
+          lastArticleError = { notFound: false, cause: err };
+          showArticleError(false);
+        }
       })
-      .catch(function () {
-        lastArticleError = { notFound: false };
+      .catch(function (err) {
+        if (window.console) console.error("loadData failed:", err);
+        lastArticleError = { notFound: false, cause: err };
         showArticleError(false);
       });
   }
@@ -609,11 +620,18 @@
     actions.appendChild(printBtn);
     root.appendChild(actions);
 
-    /* prev / next by date */
-    var idx2 = idx;
+    /* prev / next by date — recompute the ordered list and this article's
+       position locally (the old globals `idx`/`list` were removed together
+       with the poster code; referencing them threw ReferenceError and left
+       the reader stuck on the loading spinner) */
+    var ordered = sortedArticles();
+    var idx2 = -1;
+    for (var oi = 0; oi < ordered.length; oi++) {
+      if (ordered[oi].id === a.id) { idx2 = oi; break; }
+    }
     var nav = el("nav", "article-next");
-    var newer = idx2 > 0 ? list[idx2 - 1] : null;
-    var older = idx2 >= 0 && idx2 < list.length - 1 ? list[idx2 + 1] : null;
+    var newer = idx2 > 0 ? ordered[idx2 - 1] : null;
+    var older = idx2 >= 0 && idx2 < ordered.length - 1 ? ordered[idx2 + 1] : null;
     [newer, older].forEach(function (nb, k) {
       if (!nb) return;
       var card = el("a", "next-card");
@@ -625,7 +643,7 @@
     if (nav.childNodes.length) root.appendChild(nav);
 
     /* «Читайте также» — related by rubric + shared title words */
-    var related = relatedArticles(a, list, idx);
+    var related = relatedArticles(a, ordered, idx2);
     if (related.length) {
       var rel = el("section", "related");
       rel.appendChild(el("h2", "related__title", "Читайте также"));
