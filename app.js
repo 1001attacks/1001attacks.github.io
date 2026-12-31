@@ -65,6 +65,117 @@
     return "article.html?id=" + encodeURIComponent(id);
   }
 
+  /* ================= theme toggle ("night mat") =================
+     Choice persists in localStorage; the inline <head> script in
+     index.html / article.html applies it before first paint. */
+
+  function initTheme() {
+    var btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    var rootEl = document.documentElement;
+    var sync = function () {
+      var dark = rootEl.getAttribute("data-theme") === "dark";
+      btn.setAttribute("aria-pressed", String(dark));
+      btn.setAttribute("aria-label", dark ? "Светлая тема" : "Тёмная тема");
+      btn.setAttribute("title", dark ? "Светлая тема" : "Тёмная тема");
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#0A0B0D" : "#0E0F11");
+    };
+    sync();
+    btn.addEventListener("click", function () {
+      var dark = rootEl.getAttribute("data-theme") === "dark";
+      if (dark) rootEl.removeAttribute("data-theme");
+      else rootEl.setAttribute("data-theme", "dark");
+      try { localStorage.setItem("theme", dark ? "light" : "dark"); } catch (e) {}
+      sync();
+    });
+  }
+
+  /* ================= bookmarks («Сохранённое», localStorage) ================= */
+
+  var BM_KEY = "bm";
+
+  function getBookmarks() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(BM_KEY) || "[]");
+      return Array.isArray(raw) ? raw.filter(function (x) { return typeof x === "string"; }) : [];
+    } catch (e) { return []; }
+  }
+
+  function setBookmarks(list) {
+    try { localStorage.setItem(BM_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
+  function isBookmarked(id) { return getBookmarks().indexOf(id) !== -1; }
+
+  function toggleBookmark(id) {
+    var list = getBookmarks();
+    var i = list.indexOf(id);
+    if (i === -1) list.unshift(id); else list.splice(i, 1);
+    setBookmarks(list);
+    return i === -1;
+  }
+
+  var BM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+
+  function makeBookmarkBtn(a) {
+    var btn = el("button", "bm-btn");
+    btn.type = "button";
+    btn.dataset.id = a.id;
+    btn.innerHTML = BM_SVG;
+    var syncBtn = function () {
+      var on = isBookmarked(a.id);
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute("aria-label", on ? "Убрать из сохранённого" : "Сохранить статью");
+      btn.title = btn.getAttribute("aria-label");
+    };
+    btn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      var added = toggleBookmark(a.id);
+      toast(added ? "Статья сохранена" : "Убрано из сохранённого");
+      syncBtn();
+      if (PAGE === "home") renderSaved();
+    });
+    syncBtn();
+    return btn;
+  }
+
+  /* minimal card for the «Сохранённое» rail (text only, links to the article) */
+  function savedCard(a) {
+    var card = el("article", "card card--no-cover card--saved");
+    var bm = makeBookmarkBtn(a);
+    card.appendChild(bm);
+    var h3 = el("h3", "card-title");
+    var link = el("a", null, tr(a).title);
+    link.href = articleUrl(a.id);
+    h3.appendChild(link);
+    card.appendChild(h3);
+    var meta = el("div", "card-meta");
+    meta.appendChild(el("span", "chip", catLabel(a.category)));
+    meta.appendChild(document.createTextNode(fmtDate(a.date)));
+    card.appendChild(meta);
+    return card;
+  }
+
+  function renderSaved() {
+    var rail = document.getElementById("saved");
+    var grid = document.getElementById("saved-grid");
+    if (!rail || !grid || !DATA) return;
+    grid.textContent = "";
+    var ids = getBookmarks();
+    var found = [];
+    ids.forEach(function (id) {
+      for (var i = 0; i < DATA.articles.length; i++) {
+        if (DATA.articles[i].id === id) { found.push(DATA.articles[i]); break; }
+      }
+    });
+    if (!found.length) { rail.hidden = true; return; }
+    found.forEach(function (a) { grid.appendChild(savedCard(a)); });
+    rail.hidden = false;
+  }
+
   function sortedArticles() {
     return DATA.articles.slice().sort(function (a, b) {
       return (b.date || "").localeCompare(a.date || "");
@@ -226,6 +337,7 @@
         lastHomeError = false;
         status.hidden = true;
         renderFeed();
+        renderSaved();
         /* the feed grew after the browser's own hash jump — re-anchor
            so #articles / #about land below the sticky app bar */
         if (location.hash) {
@@ -274,6 +386,7 @@
     list.forEach(function (a, i) {
       var card = el("article", "card" + (i === 0 ? " card--lead" : ""));
       card.dataset.cat = a.category;
+      card.appendChild(makeBookmarkBtn(a)); /* «Сохранённое» bookmark */
 
       /* optional cover photo ("image" field) — decorative here, the title link follows.
          No image in JSON → no placeholder block, the card starts with the text. */
@@ -384,6 +497,27 @@
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute("content", txt.excerpt);
 
+    /* dynamic canonical + Open Graph / Twitter meta for link previews */
+    var canon = document.querySelector('link[rel="canonical"]');
+    var pageUrl = location.origin + location.pathname;
+    if (canon) canon.setAttribute("href", pageUrl + "?id=" + encodeURIComponent(a.id));
+    function setMeta(attr, key, content) {
+      var sel = 'meta[' + attr + '="' + key + '"]';
+      var m = document.querySelector(sel);
+      if (!m) {
+        m = document.createElement("meta");
+        m.setAttribute(attr, key);
+        document.head.appendChild(m);
+      }
+      m.setAttribute("content", content);
+    }
+    setMeta("property", "og:title", txt.title + " — 1001attacks | WRESTLING MEDIA");
+    setMeta("property", "og:description", txt.excerpt);
+    setMeta("property", "og:url", pageUrl + "?id=" + encodeURIComponent(a.id));
+    setMeta("name", "twitter:title", txt.title + " — 1001attacks | WRESTLING MEDIA");
+    setMeta("name", "twitter:description", txt.excerpt);
+    if (hasCover(a)) setMeta("property", "og:image", new URL(a.image, location.href).href);
+
     var back = el("a", "back-link", "← Ко всем статьям");
     back.href = "index.html#articles";
     root.appendChild(back);
@@ -445,6 +579,21 @@
     shareBtn.type = "button";
     shareBtn.addEventListener("click", function () { shareArticle(a, txt.title); });
     actions.appendChild(shareBtn);
+    /* bookmark button (same localStorage store as the home feed) */
+    var bmBtn = makeBookmarkBtn(a);
+    bmBtn.appendChild(document.createTextNode(isBookmarked(a.id) ? "В сохранённом" : "Сохранить"));
+    var syncLabel = function () {
+      var on = isBookmarked(a.id);
+      while (bmBtn.lastChild && bmBtn.lastChild.nodeName === "#text") bmBtn.removeChild(bmBtn.lastChild);
+      bmBtn.appendChild(document.createTextNode(on ? "В сохранённом" : "Сохранить"));
+    };
+    bmBtn.addEventListener("click", syncLabel);
+    actions.appendChild(bmBtn);
+    /* print-friendly link — see @media print rules in style.css */
+    var printBtn = el("a", "btn btn-ghost no-print", "Печать / PDF");
+    printBtn.href = "#";
+    printBtn.addEventListener("click", function (ev) { ev.preventDefault(); window.print(); });
+    actions.appendChild(printBtn);
     root.appendChild(actions);
 
     /* prev / next by date */
@@ -1053,6 +1202,7 @@
 
   initTrNote();
   initAutoTranslate();
+  initTheme();
   initSearch();
   initNav();
   initMailCopy();
