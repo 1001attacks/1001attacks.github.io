@@ -1,17 +1,18 @@
 /* ============================================================
-   1001attacks | WRESTLING MEDIA — "Dojo Ink" brand system
-   Concept: warm washi-paper canvas + white floating cards +
-   sumi-ink monoliths (header / hero / footer) with a bold
-   hinomaru-red accent (5% rule) and gold medal highlights.
-   Merch-friendly: every core color prints cleanly on fabric
-   and stays legible in one-color (monochrome) applications.
+   1001attacks | WRESTLING MEDIA — "Artesh journal" brand system
+   Concept: deep navy monoliths (header / hero / footer) over a
+   calm parchment page (#F3F0E8), ivory cards (#FAF8F3) with hairline
+   borders + soft shadows, warm amber accents (#F59E0B).
+   Editorial magazine layout tuned for long-form reading.
    Brand palette:
-     Dojo Red      #D7263D  (hover #B01E31)
-     Sumi Ink      #0E0F11  (gradient partner #1A1C20)
-     Washi Paper   #F4F1EA  (card #FFFFFF)
-     Medal Gold    #C9A227  (rare highlight: awards, records)
-     Body ink      #141518
-   Fonts: Montserrat (display, 700/800) + Inter (text).
+     Deep Navy     #0B192C  (gradient partner #12263F)
+     Amber         #F59E0B  (hover #D98A04)
+     Parchment     #F3F0E8  (page canvas)
+     Ivory         #FAF8F3  (cards)
+     Teal-Deep     #0E3A53  (left column of «Два взгляда»)
+     Body ink      #1E293B
+   Fonts: League Spartan (logo / badges) + Montserrat (headlines)
+          + Inter (body text).
    No frameworks, no build step.
 
    Extras shipped in this revision:
@@ -22,30 +23,32 @@
    ============================================================ */
 
 :root {
-  --bg: #F4F1EA;             /* washi-paper canvas, comfortable reading */
-  --surface: #FFFFFF;        /* floating cards */
-  --navy: #0E0F11;           /* sumi-ink monolith */
-  --navy-2: #1A1C20;         /* ink gradient partner */
-  --orange: #D7263D;         /* dojo red — primary brand accent */
-  --orange-dark: #B01E31;    /* hover state */
-  --gold: #C9A227;           /* medal gold — rare highlight only */
-  --ink: #141518;            /* headline / body ink */
-  --muted: #5D6373;
-  --line: rgba(20, 21, 24, .10);
-  --line-strong: rgba(20, 21, 24, .20);
-  --line-navy: rgba(255, 255, 255, .14);   /* hairlines on graphite */
+  --bg: #F3F0E8;             /* parchment page canvas — never bright white */
+  --surface: #FAF8F3;        /* ivory cards */
+  --navy: #0B192C;           /* deep navy monolith (header / hero / footer) */
+  --navy-2: #12263F;         /* navy gradient partner */
+  --teal: #0E3A53;           /* deep blue-teal — «Два взгляда» left column */
+  --orange: #F59E0B;         /* warm amber — primary brand accent */
+  --orange-dark: #D98A04;    /* hover state */
+  --gold: #F59E0B;           /* amber doubles as the podium highlight */
+  --ink: #1E293B;            /* headline / body ink (slate, not pure black) */
+  --muted: #5B6472;
+  --line: rgba(11, 25, 44, .12);      /* delicate card border */
+  --line-strong: rgba(11, 25, 44, .22);
+  --line-navy: rgba(255, 255, 255, .14);   /* hairlines on navy */
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --brand: "Montserrat", var(--sans);
+  --brand: "League Spartan", "Montserrat", var(--sans); /* logo + badges */
+  --display: "Montserrat", var(--sans);                 /* article headlines */
   /* legacy aliases kept so older rules keep resolving to the brand palette */
-  --serif: var(--brand);
+  --serif: var(--display);
   --accent: var(--orange);
   --accent-dark: var(--orange-dark);
   --radius: 14px;            /* cards */
   --radius-s: 10px;          /* small elements */
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --shadow: 0 1px 2px rgba(14, 15, 17, .06), 0 10px 28px rgba(14, 15, 17, .10);
-  --shadow-deep: 0 2px 4px rgba(14, 15, 17, .08), 0 18px 44px rgba(14, 15, 17, .16);
-  --shadow-navy: 0 12px 40px rgba(14, 15, 17, .25);
+  --shadow: 0 1px 2px rgba(11, 25, 44, .05), 0 4px 14px rgba(11, 25, 44, .06);
+  --shadow-deep: 0 2px 4px rgba(11, 25, 44, .06), 0 14px 34px rgba(11, 25, 44, .12);
+  --shadow-navy: 0 12px 40px rgba(11, 25, 44, .28);
   --max-w: 1120px;
   --pad: clamp(1rem, 4vw, 1.5rem); /* container side padding; exactly 16px on phones */
 }
@@ -56,14 +59,15 @@
    Monoliths stay ink-black; only the paper turns night-blue-gray. */
 
 [data-theme="dark"] {
-  --bg: #101216;
-  --surface: #1A1D23;
-  --ink: #ECEDEF;
-  --muted: #9AA1B0;
+  --bg: #0D1420;             /* night parchment — navy-tinted */
+  --surface: #16202F;        /* night ivory cards */
+  --ink: #E9EDF3;
+  --muted: #98A3B5;
   --line: rgba(255, 255, 255, .10);
   --line-strong: rgba(255, 255, 255, .20);
-  --navy: #0A0B0D;
-  --navy-2: #16181D;
+  --navy: #08111E;           /* header / hero / footer stay deep navy */
+  --navy-2: #12263F;
+  --teal: #0E3A53;
   --shadow: 0 1px 2px rgba(0, 0, 0, .40), 0 10px 28px rgba(0, 0, 0, .45);
   --shadow-deep: 0 2px 4px rgba(0, 0, 0, .50), 0 18px 44px rgba(0, 0, 0, .55);
   --shadow-navy: 0 12px 40px rgba(0, 0, 0, .55);
@@ -71,7 +75,8 @@
 }
 
 [data-theme="dark"] body { background: var(--bg); }
-[data-theme="dark"] ::selection { background: var(--orange); color: #fff; }
+/* amber on dark reads best with ink text — keep it consistent */
+[data-theme="dark"] ::selection { background: var(--orange); color: #0B192C; }
 
 /* ---------- Base ---------- */
 
@@ -272,8 +277,8 @@ a, button, .video-facade { touch-action: manipulation; }
   display: flex;
   align-items: center;
   order: 2;                /* brand → search → actions, one neat line */
-  flex: 0 1 260px;         /* 240–280px comfortable width */
-  min-width: 240px;         /* shrinks no further — wraps only below 768px */
+  flex: 0 1 260px;         /* 230–280px comfortable width */
+  min-width: 230px;        /* shrinks no further — wraps only below 768px */
   max-width: 280px;
   margin-left: auto;       /* hugs the action buttons on wide screens */
 }
@@ -286,6 +291,29 @@ a, button, .video-facade { touch-action: manipulation; }
   pointer-events: none;
   flex: none;
 }
+/* amber submit button docked to the right end of the field (Artesh-style) */
+.search-go {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--navy);
+  cursor: pointer;
+  transition: background .15s var(--ease);
+}
+.search-go:hover { background: var(--orange-dark); }
+.search-go svg { width: 15px; height: 15px; }
+/* when the clear "×" is visible, slide the amber button aside */
+.header-search.has-value .search-go { right: 34px; }
 
 /* ---------- Mobile nav (hamburger) ---------- */
 
@@ -503,7 +531,7 @@ body { top: 0 !important; }
 
 .hero-band {
   position: relative;
-  background: linear-gradient(150deg, var(--navy-2) 0%, var(--navy) 62%, #08090B 100%);
+  background: linear-gradient(150deg, var(--navy-2) 0%, var(--navy) 62%, #081120 100%);
   color: #fff;
   /* diagonal cut into the mist below — the "start line" */
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 0 100%);
@@ -516,7 +544,7 @@ body { top: 0 !important; }
   position: absolute;
   inset: 0 0 auto 0;
   height: 3px;
-  background: linear-gradient(to right, var(--orange) 0 30%, rgba(230, 57, 70, .25) 30% 55%, transparent 55%);
+  background: linear-gradient(to right, var(--orange) 0 30%, rgba(245, 158, 11, .25) 30% 55%, transparent 55%);
   pointer-events: none;
 }
 
@@ -553,8 +581,8 @@ body { top: 0 !important; }
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 2px solid rgba(230, 57, 70, .55);
-  box-shadow: 0 0 34px rgba(230, 57, 70, .25);
+  border: 2px solid rgba(245, 158, 11, .55);
+  box-shadow: 0 0 34px rgba(245, 158, 11, .25);
   pointer-events: none;
 }
 
@@ -566,7 +594,7 @@ body { top: 0 !important; }
   margin: 0 0 .55rem;
   padding: .35rem .8rem;
   border-radius: 999px;
-  border: 1px solid rgba(230, 57, 70, .5);
+  border: 1px solid rgba(245, 158, 11, .5);
   font-family: var(--brand);
   font-weight: 700;
   font-size: .68rem;
@@ -613,10 +641,10 @@ body { top: 0 !important; }
   letter-spacing: .12em;
   text-transform: uppercase;
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(230, 57, 70, .35);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, .35);
   transition: background .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
 }
-.hero-cta:hover { background: #F04B57; box-shadow: 0 10px 30px rgba(230, 57, 70, .5); }
+.hero-cta:hover { background: var(--orange-dark); box-shadow: 0 10px 30px rgba(245, 158, 11, .5); }
 .hero-cta:active { transform: translateY(1px); }
 .hero-cta .arrow { transition: transform .15s var(--ease); display: inline-block; }
 .hero-cta:hover .arrow { transform: translateX(3px); }
@@ -685,11 +713,12 @@ body { top: 0 !important; }
   gap: .55rem;
   padding: var(--card-pad);
   background: var(--surface);
-  border: 1px solid transparent;
+  border: 1px solid var(--line);          /* delicate hairline frame */
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: 0 4px 14px rgba(11, 25, 44, .06); /* soft parchment shadow */
   transition: box-shadow .25s var(--ease), transform .25s var(--ease);
 }
+[data-theme="dark"] .card { border-color: var(--line); }
 .card:hover {
   box-shadow: var(--shadow-deep);
   transform: translateY(-4px);
@@ -1020,7 +1049,7 @@ body { top: 0 !important; }
 
 .article-body h2 {
   margin: 2em 0 .7em;
-  font-family: var(--brand); /* Montserrat — фирменные заголовки */
+  font-family: var(--display); /* Montserrat — журнальные заголовки статей */
   font-weight: 700;
   font-size: 1.4rem;
   line-height: 1.3;
@@ -1039,7 +1068,7 @@ body { top: 0 !important; }
 
 .article-body h3 {
   margin: 1.6em 0 .5em;
-  font-family: var(--brand); /* Montserrat — фирменные заголовки */
+  font-family: var(--display); /* Montserrat — журнальные заголовки статей */
   font-weight: 700;
   font-size: 1rem;
   line-height: 1.35;
@@ -1175,7 +1204,7 @@ body { top: 0 !important; }
   border-radius: var(--radius-s);
   overflow: hidden;
   cursor: pointer;
-  background: linear-gradient(140deg, #1A1C20 0%, #0E0F11 100%);
+  background: linear-gradient(140deg, var(--navy-2) 0%, var(--navy) 100%);
 }
 
 .video-facade__provider {
@@ -1216,7 +1245,7 @@ body { top: 0 !important; }
   border-width: 11px 0 11px 18px;
   border-color: transparent transparent transparent var(--navy);
 }
-.video-facade:hover .video-facade__play { background: #F04B57; transform: translate(-50%, -50%) scale(1.06); }
+.video-facade:hover .video-facade__play { background: var(--orange-dark); transform: translate(-50%, -50%) scale(1.06); }
 
 .video-facade iframe {
   position: absolute;
@@ -1349,7 +1378,7 @@ body { top: 0 !important; }
   gap: .4rem;
   min-height: 44px;
   padding: .5rem .85rem;
-  border: 1px solid rgba(230, 57, 70, .6);
+  border: 1px solid rgba(245, 158, 11, .6);
   border-radius: 999px;
   background: transparent;
   color: var(--orange);
