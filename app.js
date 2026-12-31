@@ -197,16 +197,45 @@
   var DATA = null;
   var DATA_PROMISE = null;
 
+  /* Every DOM id the renderers rely on. A single missing element used to
+     throw a raw TypeError deep inside the render path, which the promise
+     .catch() then surfaced as «Не удалось загрузить ленту статей» even
+     though articles.json itself loaded fine. We validate once up front
+     and fail with an explicit, console-logged message instead. */
+  var REQUIRED_IDS = {
+    home: ["feed-status", "feed-grid"],
+    article: ["article-status", "article-root"]
+  };
+
+  function missingRequiredIds() {
+    var ids = REQUIRED_IDS[PAGE] || [];
+    var missing = [];
+    for (var i = 0; i < ids.length; i++) {
+      if (!document.getElementById(ids[i])) missing.push("#" + ids[i]);
+    }
+    return missing;
+  }
+
+  /* Shared loader: validates the response shape AND that the page has the
+     containers the renderers need, so failures are always explainable. */
   function loadData() {
     if (!DATA_PROMISE) {
-      DATA_PROMISE = fetch("articles.json")
+      DATA_PROMISE = fetch("articles.json", { cache: "no-cache" })
         .then(function (r) {
-          if (!r.ok) throw new Error("HTTP " + r.status);
+          if (!r.ok) throw new Error("articles.json HTTP " + r.status);
           return r.json();
         })
         .then(function (json) {
-          if (!json || !Array.isArray(json.articles)) throw new Error("Bad JSON shape");
+          if (!json || !Array.isArray(json.articles)) throw new Error("Bad JSON shape in articles.json");
           DATA = json;
+          var missing = missingRequiredIds();
+          if (missing.length) {
+            throw new Error("Missing DOM containers on this page: " + missing.join(", "));
+          }
+        })
+        .catch(function (err) {
+          DATA_PROMISE = null; /* allow a retry button to re-fetch */
+          throw err;
         });
     }
     return DATA_PROMISE;
@@ -329,6 +358,7 @@
 
   function initHome() {
     var status = document.getElementById("feed-status");
+    if (!status) return; /* nothing to render into — bail out quietly */
     status.hidden = false;
     status.classList.add("is-loading");
     status.textContent = "Загружаем архив…";
@@ -336,9 +366,16 @@
     loadData()
       .then(function () {
         lastHomeError = false;
-        status.hidden = true; /* spinner off as soon as data is in */
-        renderFeed();
-        renderSaved();
+        try {
+          renderFeed();
+          renderSaved();
+        } catch (err) {
+          /* a renderer exception must never leave the spinner spinning */
+          if (window.console) console.error("renderFeed failed:", err);
+          throw err;
+        }
+        status.classList.remove("is-loading");
+        status.hidden = true; /* spinner off as soon as content is on screen */
         /* the feed grew after the browser's own hash jump — re-anchor
            so #articles / #about land below the sticky app bar */
         if (location.hash) {
@@ -354,27 +391,36 @@
   }
 
   function showHomeError() {
-    statusBox(document.getElementById("feed-status"), "Не удалось загрузить ленту статей.", {
-      hint: "Если страница открыта как локальный файл, запустите папку через любой статический сервер (например python3 -m http.server) и попробуйте снова.",
+    var status = document.getElementById("feed-status");
+    if (!status) return;
+    status.classList.remove("is-loading"); /* stop the spinner in every case */
+    statusBox(status, "Не удалось загрузить ленту статей.", {
+      hint: "Если страница открыта как локальный файл, запустите папку через любой статический сервер (например python3 -m http.server) и попробуйте снова. Подробности — в консоли браузера (F12).",
       retry: function () {
         DATA_PROMISE = null;
-        var status = document.getElementById("feed-status");
-        status.hidden = true;
-        status.classList.add("is-loading");
-        status.textContent = "Загружаем архив…";
-        status.hidden = false;
+        var st = document.getElementById("feed-status");
+        if (!st) return;
+        st.hidden = false;
+        st.classList.add("is-loading");
+        st.textContent = "Загружаем архив…";
         loadData().then(function () {
           lastHomeError = false;
-          status.hidden = true;
           renderFeed();
-        }).catch(function () { lastHomeError = true; showHomeError(); });
+          renderSaved();
+          st.classList.remove("is-loading");
+          st.hidden = true;
+        }).catch(function (err) {
+          if (window.console) console.error("retry failed:", err);
+          lastHomeError = true;
+          showHomeError();
+        });
       }
     });
   }
 
   function renderFeed() {
     var grid = document.getElementById("feed-grid");
-    if (!grid) return; /* article page has no feed */
+    if (!grid || !DATA) return; /* article page has no feed */
     grid.textContent = "";
 
     var list = sortedArticles().filter(matchesQuery);
@@ -446,6 +492,7 @@
     var id = params.get("id");
 
     var status = document.getElementById("article-status");
+    if (!status) return; /* page skeleton missing — nothing we can render */
     status.hidden = false;
     status.classList.add("is-loading");
     status.textContent = "Загружаем архив…";
@@ -465,11 +512,11 @@
         }
         lastArticleError = null;
         currentArticle = a;
-        /* any unexpected renderer exception must still hide the spinner —
-           otherwise the page hangs on «Загружаем архив…» forever */
         try {
           renderArticle(a);
         } catch (err) {
+          /* any unexpected renderer exception must still hide the spinner —
+             otherwise the page hangs on «Загружаем архив…» forever */
           if (window.console) console.error("renderArticle failed:", err);
           lastArticleError = { notFound: false, cause: err };
           showArticleError(false);
@@ -485,7 +532,9 @@
   function showArticleError(notFound) {
     var root = document.getElementById("article-root");
     var status = document.getElementById("article-status");
-    root.hidden = true;
+    if (root) { root.hidden = true; }
+    if (!status) return;
+    status.classList.remove("is-loading"); /* spinner off in every case */
     status.hidden = false;
     status.textContent = "";
     status.appendChild(el("p", null, notFound ? "Статья не найдена." : "Не удалось загрузить ленту статей."));
@@ -499,10 +548,14 @@
     var txt = tr(a);
     var root = document.getElementById("article-root");
     var status = document.getElementById("article-status");
+    if (!root) throw new Error("renderArticle: #article-root is missing on this page");
     root.textContent = "";
     root.classList.remove("article--no-cover"); /* fresh state on every render */
     root.hidden = false;
-    status.hidden = true;
+    if (status) {
+      status.classList.remove("is-loading");
+      status.hidden = true;
+    }
 
     document.title = txt.title + " — 1001attacks | WRESTLING MEDIA";
     var md = document.querySelector('meta[name="description"]');
