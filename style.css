@@ -9,7 +9,7 @@
      Amber         #F59E0B  (hover #D98A04)
      Parchment     #F3F0E8  (page canvas)
      Ivory         #FAF8F3  (cards)
-     Teal-Deep     #0E3A53  (left column of «Два взгляда»)
+     Teal-Emerald  #0F5C5C  («Коротко / Суть» + left column of «Два взгляда»)
      Body ink      #1E293B
    Fonts: League Spartan (logo / badges) + Montserrat (headlines)
           + Inter (body text).
@@ -27,7 +27,7 @@
   --surface: #FAF8F3;        /* ivory cards */
   --navy: #0B192C;           /* deep navy monolith (header / hero / footer) */
   --navy-2: #12263F;         /* navy gradient partner */
-  --teal: #0E3A53;           /* deep blue-teal — «Два взгляда» left column */
+  --teal: #0F5C5C;           /* deep emerald-teal — «Коротко / Суть» + «Два взгляда» left column */
   --orange: #F59E0B;         /* warm amber — primary brand accent */
   --orange-dark: #D98A04;    /* hover state */
   --gold: #F59E0B;           /* amber doubles as the podium highlight */
@@ -67,7 +67,7 @@
   --line-strong: rgba(255, 255, 255, .20);
   --navy: #08111E;           /* header / hero / footer stay deep navy */
   --navy-2: #12263F;
-  --teal: #0E3A53;
+  --teal: #0F5C5C;
   --shadow: 0 1px 2px rgba(0, 0, 0, .40), 0 10px 28px rgba(0, 0, 0, .45);
   --shadow-deep: 0 2px 4px rgba(0, 0, 0, .50), 0 18px 44px rgba(0, 0, 0, .55);
   --shadow-navy: 0 12px 40px rgba(0, 0, 0, .55);
@@ -191,7 +191,7 @@ a, button, .video-facade { touch-action: manipulation; }
   color: var(--navy);
   font-weight: 700;
 }
-.btn-primary:hover { background: var(--orange-dark); border-color: var(--orange-dark); color: #fff; box-shadow: 0 6px 18px rgba(194, 38, 51, .35); }
+.btn-primary:hover { background: var(--orange-dark); border-color: var(--orange-dark); color: #fff; box-shadow: 0 6px 18px rgba(245, 158, 11, .35); }
 
 .btn-ghost { background: transparent; }
 
@@ -412,7 +412,7 @@ a, button, .video-facade { touch-action: manipulation; }
 .search-input {
   width: 100%;
   min-height: 38px;
-  padding: .4rem 2.4rem .4rem 2.2rem;
+  padding: .4rem 2.9rem .4rem 2.2rem; /* right room for the docked amber button */
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--surface);
@@ -1621,4 +1621,139 @@ body { top: 0 !important; }
 /* print: hide interactive chrome that makes no sense on paper */
 @media print {
   .no-print, .theme-toggle, .bm-btn { display: none !important; }
+}
+
+/* ==========================================================================
+   4-color semantic system blocks: emerald «Главное за 10 секунд» plate,
+   «Два взгляда на событие» comparison card, entity tags, source badge.
+   All optional — articles without these fields render exactly as before.
+   ========================================================================== */
+
+/* «Главное за 10 секунд» — emerald theses plate (#0F5C5C, white text) */
+.summary-box {
+  margin: 1.4rem 0 1.8rem;
+  padding: 1.2rem 1.4rem;
+  background: var(--teal);
+  color: #fff;
+  border-radius: var(--radius-s);
+  box-shadow: var(--shadow);
+}
+.summary-box__title {
+  margin: 0 0 .6rem;
+  font-family: var(--brand);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.summary-box ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  list-style: none;
+}
+.summary-box li {
+  position: relative;
+  margin: 0 0 .5rem;
+  padding-left: .35rem;
+  color: #fff;
+  font-size: .95rem;
+  line-height: 1.55;
+}
+.summary-box li::before {
+  content: "";
+  position: absolute;
+  left: -.95rem;
+  top: .55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+.summary-box li:last-child { margin-bottom: 0; }
+
+/* «Два взгляда на событие» — navy head + emerald left / ivory right */
+.perspectives {
+  margin: 2.6rem 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--navy);
+  box-shadow: var(--shadow-deep);
+}
+.perspectives__head { padding: 1.4rem 1.6rem 1.2rem; }
+.perspectives__kicker {
+  margin: 0 0 .35rem;
+  font-family: var(--brand);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.perspectives__title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+}
+.perspectives__grid { display: grid; grid-template-columns: 1fr 1fr; }
+.perspectives__col { padding: 1.4rem 1.6rem 1.6rem; }
+.perspectives__col h3 {
+  margin: 0 0 .6rem;
+  font-family: var(--brand);
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.perspectives__col p { margin: 0; font-size: .95rem; line-height: 1.65; }
+.perspectives__col--left { background: var(--teal); color: #fff; }
+.perspectives__col--left h3 { color: var(--orange); }
+.perspectives__col--right { background: #FAF8F3; color: var(--ink); }
+.perspectives__col--right h3 { color: var(--navy); }
+@media (max-width: 767px) {
+  .perspectives__grid { grid-template-columns: 1fr; }
+  .perspectives__col--left { border-bottom: 3px solid var(--orange); }
+}
+
+/* entities — clickable tag plates jumping to index.html?q=... */
+.entities { margin: 2.4rem 0 1rem; }
+.entities__title {
+  margin: 0 0 .8rem;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+.entities__row { display: flex; flex-wrap: wrap; gap: .45rem; }
+.entity-tag {
+  display: inline-block;
+  padding: .42rem .85rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color .18s var(--ease), color .18s var(--ease), background .18s var(--ease);
+}
+.entity-tag:hover {
+  border-color: var(--orange);
+  color: var(--navy);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+/* source badge under article meta */
+.source-badge {
+  display: inline-block;
+  margin-top: .45rem;
+  padding: .25rem .7rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  font-size: .78rem;
+  color: var(--muted);
 }
