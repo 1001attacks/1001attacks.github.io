@@ -1,25 +1,32 @@
 /* ============================================================
-   1001attacks | WRESTLING MEDIA — light sport editorial
-   Concept: soft light-grey canvas #F8F9FA + white floating
-   cards + graphite monoliths (header / hero / footer) with a
-   bright racing-red accent (5% rule). Mat-tight graphics,
-   broadcast-board energy.
-   Palette: canvas #F8F9FA · card #FFFFFF · graphite #121316
-   · red #E63946 · ink #16171B. Fonts: Montserrat (display,
-   700/800) + Inter (text). No frameworks, no build step.
+   1001attacks | WRESTLING MEDIA — "Dojo Ink" brand system
+   Concept: warm washi-paper canvas + white floating cards +
+   sumi-ink monoliths (header / hero / footer) with a bold
+   hinomaru-red accent (5% rule) and gold medal highlights.
+   Merch-friendly: every core color prints cleanly on fabric
+   and stays legible in one-color (monochrome) applications.
+   Brand palette:
+     Dojo Red      #D7263D  (hover #B01E31)
+     Sumi Ink      #0E0F11  (gradient partner #1A1C20)
+     Washi Paper   #F4F1EA  (card #FFFFFF)
+     Medal Gold    #C9A227  (rare highlight: awards, records)
+     Body ink      #141518
+   Fonts: Montserrat (display, 700/800) + Inter (text).
+   No frameworks, no build step.
    ============================================================ */
 
 :root {
-  --bg: #F8F9FA;             /* light canvas, comfortable reading */
+  --bg: #F4F1EA;             /* washi-paper canvas, comfortable reading */
   --surface: #FFFFFF;        /* floating cards */
-  --navy: #121316;           /* deep graphite monolith */
-  --navy-2: #1C1E23;         /* graphite gradient partner */
-  --orange: #E63946;         /* bright racing-red accent */
-  --orange-dark: #C22633;    /* hover state */
-  --ink: #16171B;            /* headline / body ink */
+  --navy: #0E0F11;           /* sumi-ink monolith */
+  --navy-2: #1A1C20;         /* ink gradient partner */
+  --orange: #D7263D;         /* dojo red — primary brand accent */
+  --orange-dark: #B01E31;    /* hover state */
+  --gold: #C9A227;           /* medal gold — rare highlight only */
+  --ink: #141518;            /* headline / body ink */
   --muted: #5D6373;
-  --line: rgba(22, 23, 27, .10);
-  --line-strong: rgba(22, 23, 27, .20);
+  --line: rgba(20, 21, 24, .10);
+  --line-strong: rgba(20, 21, 24, .20);
   --line-navy: rgba(255, 255, 255, .14);   /* hairlines on graphite */
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --brand: "Montserrat", var(--sans);
@@ -30,9 +37,9 @@
   --radius: 14px;            /* cards */
   --radius-s: 10px;          /* small elements */
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --shadow: 0 1px 2px rgba(18, 19, 22, .06), 0 10px 28px rgba(18, 19, 22, .10);
-  --shadow-deep: 0 2px 4px rgba(18, 19, 22, .08), 0 18px 44px rgba(18, 19, 22, .16);
-  --shadow-navy: 0 12px 40px rgba(18, 19, 22, .25);
+  --shadow: 0 1px 2px rgba(14, 15, 17, .06), 0 10px 28px rgba(14, 15, 17, .10);
+  --shadow-deep: 0 2px 4px rgba(14, 15, 17, .08), 0 18px 44px rgba(14, 15, 17, .16);
+  --shadow-navy: 0 12px 40px rgba(14, 15, 17, .25);
   --max-w: 1120px;
   --pad: clamp(1rem, 4vw, 1.5rem); /* container side padding; exactly 16px on phones */
 }
@@ -1096,18 +1103,25 @@ body { top: 0 !important; }
   border-radius: var(--radius-s);
 }
 .article-body th {
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--navy);
+  color: #fff;
   text-align: left;
   padding: .55rem .8rem;
-  font-weight: 600;
-  letter-spacing: .04em;
+  font-family: var(--brand);
+  font-weight: 700;
+  font-size: .8rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  border-top: 3px solid var(--orange); /* brand red rule on results boards */
 }
 .article-body td {
   padding: .55rem .8rem;
   border-top: 1px solid var(--line);
 }
 .article-body tr:nth-child(even) td { background: var(--bg); } /* zebra rows */
+/* Podium highlight: gold / silver / bronze rows in results tables */
+.article-body tbody tr:first-child td,
+.article-body tr:first-child td { box-shadow: inset 3px 0 0 var(--gold); }
 
 .article-body a { text-underline-offset: 2px; color: var(--orange-dark); }
 
@@ -1121,7 +1135,7 @@ body { top: 0 !important; }
   border-radius: var(--radius-s);
   overflow: hidden;
   cursor: pointer;
-  background: linear-gradient(140deg, #0A0742 0%, var(--navy) 100%);
+  background: linear-gradient(140deg, #1A1C20 0%, #0E0F11 100%);
 }
 
 .video-facade__provider {
