@@ -611,129 +611,10 @@ body { top: 0 !important; }
   cursor: pointer;
 }
 
-/* ---------- Hero: navy monolith with the mat rings ---------- */
-
-.hero-band {
-  position: relative;
-  background: linear-gradient(150deg, var(--navy-2) 0%, var(--navy) 62%, #081120 100%);
-  color: #fff;
-  /* diagonal cut into the mist below — the "start line" */
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), 0 100%);
-  padding-bottom: 1.1rem;
-  overflow: hidden;
-}
-/* orange starter ribbon across the very top */
-.hero-band::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 3px;
-  background: linear-gradient(to right, var(--orange) 0 30%, rgba(245, 158, 11, .25) 30% 55%, transparent 55%);
-  pointer-events: none;
-}
-
-.hero {
-  position: relative;
-  padding-top: 1.7rem;
-  padding-bottom: 1.2rem;
-}
-/* the wrestling mat: faint concentric circles of the passive zone */
-.hero::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 64%;
-  width: min(46rem, 82vw);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, .10);
-  box-shadow:
-    0 0 0 6rem rgba(255, 255, 255, .025),
-    0 0 0 6rem 1px inset rgba(255, 255, 255, .08),
-    0 0 0 12rem rgba(255, 255, 255, .015),
-    0 0 0 12rem 1px inset rgba(255, 255, 255, .05);
-  pointer-events: none;
-}
-/* one electric ring — the only orange in the hero */
-.hero::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 64%;
-  width: min(15rem, 30vw);
-  aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 2px solid rgba(245, 158, 11, .55);
-  box-shadow: 0 0 34px rgba(245, 158, 11, .25);
-  pointer-events: none;
-}
-
-.hero > * { position: relative; z-index: 1; }
-
-/* gloss overline — печатный надзаголовок */
-.hero-over {
-  display: inline-block;
-  margin: 0 0 .55rem;
-  padding: .35rem .8rem;
-  border-radius: 999px;
-  border: 1px solid rgba(245, 158, 11, .5);
-  font-family: var(--brand);
-  font-weight: 700;
-  font-size: .68rem;
-  letter-spacing: .26em;
-  text-transform: uppercase;
-  color: var(--orange);
-}
-.hero-over::before {
-  content: "";
-  display: inline-block;
-  width: 26px;
-  height: 1px;
-  margin-right: .8rem;
-  vertical-align: middle;
-  background: var(--orange);
-}
-
-.hero-line {
-  margin: 0;
-  max-width: 24ch;
-  font-family: var(--brand);
-  font-weight: 800;
-  font-size: clamp(1.35rem, 4.2vw, 2.1rem);
-  line-height: 1.15;
-  letter-spacing: -.015em;
-  color: #fff;
-}
-
-/* single confident call to action */
-.hero-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  min-height: 46px;
-  margin-top: .8rem;
-  padding: .55rem 1.2rem;
-  border: 0;
-  border-radius: var(--radius-s);
-  background: var(--orange);
-  color: var(--navy);
-  font-family: var(--brand);
-  font-size: .82rem;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  text-decoration: none;
-  box-shadow: 0 8px 24px rgba(245, 158, 11, .35);
-  transition: background .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
-}
-.hero-cta:hover { background: var(--orange-dark); box-shadow: 0 10px 30px rgba(245, 158, 11, .5); }
-.hero-cta:active { transform: translateY(1px); }
-.hero-cta .arrow { transition: transform .15s var(--ease); display: inline-block; }
-.hero-cta:hover .arrow { transform: translateX(3px); }
-
 /* ---------- Sections: gradient hairline dividers ---------- */
+
+/* first section right under the site header: neat top spacing */
+#articles { margin-top: 1.5rem; }
 
 .section-head {
   display: flex;
@@ -1639,23 +1520,6 @@ body { top: 0 !important; }
   .lang-pick { padding: .45rem 0; }
   .lang-select { min-height: 44px; font-size: 16px; } /* 16px: no iOS zoom */
 
-  /* compact hero (~2× shorter): header + hero + first headline fit on a
-     phone's first screen */
-  .hero-band { padding-bottom: .6rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 0 100%); }
-  .hero { padding: 14px 0; font-size: 1.15rem; }
-  .hero-over { margin-bottom: .4rem; padding: .24rem .6rem; font-size: .58rem; letter-spacing: .2em; }
-  .hero-line {
-    font-size: 1.15rem;
-    line-height: 1.25;
-    max-width: none;
-  }
-  .hero-cta {
-    height: 34px;
-    min-height: 34px;
-    margin-top: 10px;
-    padding: 0 .85rem;
-    font-size: .72rem;
-  }
   /* tighten the lead-in to the «Статьи» section so the first card is visible */
   #articles > .section-head:first-of-type { margin-top: 1.5rem; }
   .section-head { margin: 1.5rem 0 1rem; }
@@ -1695,8 +1559,6 @@ body { top: 0 !important; }
   }
   .tour-when__badge { margin-top: 0; margin-left: auto; }
 
-  .hero::after { left: 70%; }
-
   .article-page { padding: 1.1rem; }
 }
 
@@ -1731,7 +1593,7 @@ body { top: 0 !important; }
 }
 
 @media print {
-  .site-header, .site-footer, .article-actions, .article-next, .video-facade, .toast, .skip-link, .tr-note, .header-search, .read-progress, .hero-band, .toc, .read-remain, .related, .h-anchor { display: none !important; }
+  .site-header, .site-footer, .article-actions, .article-next, .video-facade, .toast, .skip-link, .tr-note, .header-search, .read-progress, .toc, .read-remain, .related, .h-anchor { display: none !important; }
   body { background: #fff; color: #111; }
   .article-page { box-shadow: none; background: #fff; padding: 0; }
   .article-body { max-width: none; }
