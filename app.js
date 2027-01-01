@@ -1271,6 +1271,54 @@
 
   /* ================= mobile nav (hamburger) + view counter ================= */
 
+  /* ---------- mobile header search: magnifier button opens/closes .search-row ----------
+     ≤767px the search row is collapsed (see style.css); tapping the round
+     magnifier in .header-actions slides it open and focuses #site-search.
+     Closing: repeated tap, Esc, or a click/tap outside the header search. */
+
+  function initSearchToggle() {
+    var btn = document.getElementById("search-toggle");
+    var input = document.getElementById("site-search");
+    var form = document.getElementById("header-search");
+    if (!btn || !input || !form) return;
+    var row = form.closest(".search-row") || form;
+
+    var isOpen = function () { return row.classList.contains("is-open"); };
+
+    var open = function () {
+      row.classList.add("is-open");
+      btn.setAttribute("aria-expanded", "true");
+      input.focus(); /* focus lands straight in the field */
+    };
+
+    var close = function (refocus) {
+      if (!isOpen()) return;
+      row.classList.remove("is-open");
+      btn.setAttribute("aria-expanded", "false");
+      if (refocus) btn.focus();
+    };
+
+    btn.addEventListener("click", function () {
+      isOpen() ? close(true) : open();
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") close(false);
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!isOpen()) return;
+      if (row.contains(e.target) || btn.contains(e.target)) return;
+      close(false);
+    });
+
+    /* rotating to desktop: the docked search is always visible → reset state */
+    var mq = window.matchMedia("(min-width: 768px)");
+    var onMq = function (e) { if (e.matches) close(false); };
+    if (mq.addEventListener) mq.addEventListener("change", onMq);
+    else if (mq.addListener) mq.addListener(onMq);
+  }
+
   function initNav() {
     var btn = document.getElementById("nav-toggle");
     var nav = document.getElementById("main-nav");
@@ -1377,6 +1425,7 @@
   initAutoTranslate();
   initTheme();
   initSearch();
+  initSearchToggle();
   initNav();
   initMailCopy();
   initReadProgress();
