@@ -884,36 +884,6 @@
     update();
   }
 
-  /* ---------------- auto-translate notice ----------------
-     Shown whenever Google Translate renders the page in a language other
-     than the original Russian; "Показать оригинал" resets to ru. */
-
-  function trNote() { return document.getElementById("tr-note"); }
-
-  function isTranslated() {
-    /* the combo is the ground truth: GT keeps the "translated" class even
-       after restoring ru (it re-applies ru→ru and rewrites the cookie) */
-    var combo = document.querySelector(".goog-te-combo");
-    if (combo) return Boolean(combo.value) && combo.value !== "ru";
-    return /translated-(ltr|rtl)/.test(document.documentElement.className);
-  }
-
-  function restoreOriginal() {
-    try { /* remember the explicit choice for the whole session */
-      sessionStorage.setItem("original", "1");
-    } catch (e) { /* storage unavailable — ignore */ }
-    try { /* clear GT's language cookie so the choice survives a reload */
-      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-    } catch (e) { /* ignore */ }
-    var combo = document.querySelector(".goog-te-combo");
-    if (combo) { combo.value = "ru"; combo.dispatchEvent(new Event("change")); }
-    var note = trNote();
-    if (note) note.hidden = true;
-    /* a plain "ru" pass can re-translate GT's own translated leftovers
-       (double-translation), so reload the pristine original page */
-    setTimeout(function () { location.reload(); }, 150);
-  }
-
   /* ---------------- reading progress bar (article page) ----------------
      Orange bar pinned to the very top of the viewport. */
   function initReadProgress() {
@@ -953,66 +923,6 @@
         nodes[i].classList.add("is-visible");
       }
     }
-  }
-
-  function initTrNote() {
-    var note = trNote();
-    if (!note) return;
-    function sync() { note.hidden = !isTranslated(); }
-    if (isTranslated()) note.hidden = false;
-    /* GT signals (un)translation via a class on <html> — watch for it */
-    new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
-    /* on a saved-language reload GT sets the combo value programmatically
-       (no event, no class change) — poll briefly after boot to stay in sync */
-    var tries = 0;
-    var iv = setInterval(function () {
-      sync();
-      if (++tries > 16) clearInterval(iv);
-    }, 500);
-    /* keep following the selector afterwards; a manual pick cancels the
-       "show original" choice for the rest of the session */
-    (function attach() {
-      var combo = document.querySelector(".goog-te-combo");
-      if (combo) {
-        combo.addEventListener("change", function () {
-          if (combo.value && combo.value !== "ru") {
-            try { sessionStorage.removeItem("original"); } catch (e) { /* ignore */ }
-          }
-          sync();
-        });
-      } else if (tries < 16) setTimeout(attach, 300);
-    })();
-    var restore = note.querySelector(".tr-note__restore");
-    if (restore) restore.addEventListener("click", restoreOriginal);
-  }
-
-  /* ---------------- visitor-language auto-detection ----------------
-     On the first visit of a session: if the browser language is not
-     Russian, trigger Google Translate automatically. Skipped when the
-     visitor has clicked "Показать оригинал" (sessionStorage "original"). */
-  function initAutoTranslate() {
-    var note = trNote();
-    if (!note) return;
-    try { if (sessionStorage.getItem("original") === "1") return; } catch (e) { /* ignore */ }
-    /* already translated via GT's own cookie (visitor chose a language before)? */
-    if (/googtrans=\/ru\/(?!ru\b)/i.test(document.cookie)) return;
-    var lang = ((navigator.languages && navigator.languages[0]) || navigator.language || "ru")
-      .slice(0, 2).toLowerCase();
-    if (!lang || lang === "ru") return;
-    /* the GT widget loads asynchronously — poll until the <select> exists */
-    var tries = 0;
-    var iv = setInterval(function () {
-      var combo = document.querySelector(".goog-te-combo");
-      if (combo) {
-        clearInterval(iv);
-        try { if (sessionStorage.getItem("original") === "1") return; } catch (e) { /* ignore */ }
-        if (isTranslated()) return;
-        combo.value = lang; /* "en", "fa", "tr", "ja"… GT translates + sets /ru/<lang> */
-        combo.dispatchEvent(new Event("change"));
-      } else if (++tries > 60) { /* ~18 s: widget unavailable (offline) — give up quietly */
-        clearInterval(iv);
-      }
-    }, 300);
   }
 
   /* ---------------- deadline parsing for tournament badges ----------------
@@ -1382,63 +1292,42 @@
     else if (mq.addListener) mq.addListener(onMq);
   }
 
-  /* ---------- system language picker (#lang-select → Google Translate) ----------
+  /* ---------- system language picker (#lang-select → Yandex Translate) ----------
      The visible UI is a native <select> (first item of .main-nav): on phones the
-     OS opens its own styled list with radio circles instead of the truncated
-     Google gadget. Every choice is forwarded to the hidden .goog-te-combo, and
-     mirrored in the compact «RU ▾» header button (#lang-code). */
+     OS opens its own styled list with radio circles. Picking a foreign language
+     does NOT load any third-party script: the current page is simply opened in
+     Yandex Translate in a new browser tab, and the selector snaps back to "ru".
+     Nothing is persisted -- no cookies, no counters, no trackers (152-FZ). */
 
   var LANG_LIST = ["ru", "en", "es", "fr", "tr", "de", "ar", "it", "pt", "ja"];
 
-  function langFromCookie() {
-    /* GT stores the active pair as googtrans=/ru/<code> */
-    var m = /googtrans=[^;]*\/ru\/([^;/]+)(?:;|$)/i.exec(document.cookie);
-    var v = m && m[1] ? decodeURIComponent(m[1]) : "";
-    return (v && v !== "undefined" && v !== "original") ? v.toLowerCase() : "";
-  }
-
   function currentLang() {
-    var combo = document.querySelector(".goog-te-combo");
-    if (combo && combo.value) return combo.value.toLowerCase();
     var sel = document.getElementById("lang-select");
     if (sel && sel.value) return sel.value;
-    return langFromCookie() || "ru";
+    return "ru";
+  }
+
+  /* open the current page in Yandex Translate (new tab), then reset the
+     selector to Russian right away */
+  function openYandexTranslate(lang) {
+    window.open("https://yandex.ru" + encodeURIComponent(window.location.href) + "&lang=ru-" + lang, "_blank", "noopener");
+    var sel = document.getElementById("lang-select");
+    if (sel) sel.value = "ru";
+    try { sessionStorage.setItem("site-lang", "ru"); } catch (e) { /* ignore */ }
+    var badge = document.getElementById("lang-code");
+    if (badge) badge.textContent = "RU";
   }
 
   function applyLang(code) {
     code = (code || "ru").toLowerCase();
     if (LANG_LIST.indexOf(code) === -1) code = "ru";
     var sel = document.getElementById("lang-select");
+    if (code !== "ru") {
+      openYandexTranslate(code); /* translated externally; this page stays ru */
+      return;
+    }
     if (sel && sel.value !== code) sel.value = code;
-    try {
-      sessionStorage.setItem("site-lang", code);
-      if (code === "ru") sessionStorage.removeItem("original");
-    } catch (e) { /* storage unavailable — ignore */ }
-    driveCombo(code);
-  }
-
-  /* set the hidden Google combo as soon as it exists (widget loads async) */
-  function driveCombo(code) {
-    var tries = 0;
-    (function push() {
-      var combo = document.querySelector(".goog-te-combo");
-      if (combo) {
-        if (combo.value !== code) {
-          combo.value = code;            /* ru → original, else /ru/<code> */
-          combo.dispatchEvent(new Event("change"));
-        }
-        return;
-      }
-      /* widget blocked / offline: the googtrans cookie still asks GT to serve
-         the translated page on the next navigation */
-      try {
-        document.cookie = "googtrans=" + (code === "ru" ? "" : "/ru/" + code) +
-          "; expires=" + (code === "ru" ? "Thu, 01 Jan 1970 00:00:00 UTC" : "") +
-          "; path=/";
-      } catch (e) { /* ignore */ }
-      if (++tries > 40) return;          /* ~12 s: give up quietly */
-      setTimeout(push, 300);
-    })();
+    try { sessionStorage.setItem("site-lang", "ru"); } catch (e) { /* storage unavailable -- ignore */ }
   }
 
   function initLangPicker() {
@@ -1453,13 +1342,8 @@
     };
 
     if (sel) {
-      /* restore a previously chosen language (cookie or session) */
-      var saved = langFromCookie();
-      if (!saved) { try { saved = sessionStorage.getItem("site-lang"); } catch (e) {} }
-      if (saved && saved !== "ru" && LANG_LIST.indexOf(saved) !== -1) {
-        sel.value = saved;
-        driveCombo(saved);
-      }
+      /* the site itself is always served in Russian: reset any stale value */
+      sel.value = "ru";
       sel.addEventListener("change", function () {
         applyLang(sel.value);
         syncBadge();
@@ -1474,26 +1358,14 @@
         if (sel) {
           sel.focus({ preventScroll: true });
           /* iOS Safari only shows the system picker after a direct gesture */
-          try { sel.click(); } catch (e) { /* not supported — focus is enough */ }
+          try { sel.click(); } catch (e) { /* not supported -- focus is enough */ }
         }
       });
     }
 
-    /* keep the badge honest when GT changes state on its own */
     syncBadge();
-    var tries = 0;
-    var watch = setInterval(function () {
-      var combo = document.querySelector(".goog-te-combo");
-      if (combo) {
-        clearInterval(watch);
-        combo.addEventListener("change", function () {
-          if (sel && LANG_LIST.indexOf(combo.value) !== -1) sel.value = combo.value || "ru";
-          syncBadge();
-        });
-        syncBadge();
-      } else if (++tries > 60) clearInterval(watch); /* ~6 s offline — stop */
-    }, 100);
   }
+
 
   function initNav() {
     var btn = document.getElementById("nav-toggle");
@@ -1546,59 +1418,8 @@
     });
   }
 
-  /* ================= live site view counter ================= */
-
-  (function initLiveCounter() {
-    var BASE_VIEWS = 14791;
-
-    /* exact element used in index.html and article.html:
-       <p id="view-counter" class="view-counter notranslate">14 791 просмотров сайта</p> */
-    var counterEl = document.getElementById('view-counter')
-      || document.querySelector('.view-counter');
-
-    /* text-based fallback: any footer paragraph that already shows «… просмотров сайта» */
-    if (!counterEl) {
-      var candidates = document.querySelectorAll('.site-footer p, footer p');
-      for (var i = 0; i < candidates.length; i++) {
-        if (candidates[i].textContent.indexOf('просмотров сайта') !== -1) {
-          counterEl = candidates[i];
-          break;
-        }
-      }
-    }
-    if (!counterEl) return;
-
-    var formatViews = function (num) {
-      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' просмотров сайта';
-    };
-
-    counterEl.textContent = formatViews(BASE_VIEWS); /* immediate fallback: «14 791» */
-
-    /* VerCount — free, CORS-friendly counter (access-control-allow-origin: *).
-       POST increments the counter and returns the updated totals:
-       { "status": "success", "data": { "site_pv": N, "page_pv": …, "site_uv": … } }.
-       The url is the site origin, so all pages share one site-wide counter. */
-    fetch('https://events.vercount.one/api/v2/log', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: window.location.origin })
-    })
-      .then(function (res) { return res.json(); })
-      .then(function (data) {
-        if (data && data.status === 'success' && data.data) {
-          var pv = Number(data.data.site_pv);
-          if (isFinite(pv) && pv >= 0) {
-            counterEl.textContent = formatViews(BASE_VIEWS + pv);
-          }
-        }
-      })
-      .catch(function () { /* network failure — keep «14 791 просмотров сайта» */ });
-  })();
-
   /* ================= boot ================= */
 
-  initTrNote();
-  initAutoTranslate();
   initTheme();
   initSearch();
   initSearchToggle();
