@@ -1174,6 +1174,10 @@
      the relevant uww.org section and flag the record with needs_url:true. */
   function uwwSourceUrl(d) {
     if (d.url) return d.url;
+    if (d.id === "golden-belt-2026" || d.id === "volga-cup-2026") {
+      /* tournament regulations live in the competitions section */
+      return UWW_HOME + "/competitions"; /* needs_url */
+    }
     if (d.file && String(d.file).indexOf("conduct") !== -1) {
       return UWW_HOME + "/about-uww/statutes-and-regulations"; /* needs_url */
     }
