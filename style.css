@@ -236,8 +236,8 @@ a, button, .video-facade { touch-action: manipulation; }
   align-items: center;
   justify-content: space-between;
   gap: .9rem;
-  padding-top: .45rem;
-  padding-bottom: .45rem;
+  padding-top: 14px;        /* taller, more substantial brand bar (~68–72px) */
+  padding-bottom: 14px;
 }
 
 /* Search wrapper: on desktop it is an invisible pass-through so the form
@@ -247,10 +247,19 @@ a, button, .video-facade { touch-action: manipulation; }
   display: contents;
 }
 
-.brand { text-decoration: none; color: inherit; min-width: 0; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
 
 .brand-title {
-  display: block;
+  display: inline-flex;         /* keeps the brass badge vertically centred */
+  align-items: center;
+  gap: 10px;
   font-family: var(--brand);
   font-weight: 800;
   font-size: 1.08rem;
@@ -258,7 +267,30 @@ a, button, .video-facade { touch-action: manipulation; }
   letter-spacing: .01em;
   white-space: nowrap;
 }
-.brand-name { font-weight: 800; color: #fff; }
+/* square brass monogram badge in front of the wordmark */
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: #C9A227;          /* brass */
+  color: #0E0F11;               /* dark charcoal */
+  font-family: "Montserrat", "League Spartan", sans-serif;
+  font-weight: 800;
+  font-size: .72rem;
+  letter-spacing: .02em;
+  vertical-align: middle;
+  flex: none;
+}
+.brand-name {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 800;
+  color: #fff;
+  font-size: 1.32rem;           /* mobile: bigger, bolder wordmark */
+}
 .brand-sep {
   font-weight: 600;
   color: rgba(255, 255, 255, .45);
@@ -488,7 +520,7 @@ a, button, .video-facade { touch-action: manipulation; }
 
 @media (min-width: 768px) {
   /* desktop header collapses to one line → anchors sit right under it */
-  html { scroll-padding-top: 4.2rem; }
+  html { scroll-padding-top: 4.7rem; }
   /* Compact masthead: brand + inline menu on line 1, docked search alongside */
   .main-nav {
     display: flex;
@@ -509,7 +541,8 @@ a, button, .video-facade { touch-action: manipulation; }
   .main-nav a:hover,
   .main-nav a.is-active { border-bottom-color: var(--orange); }
   .nav-toggle { display: none; }
-  .masthead { padding-top: .5rem; padding-bottom: .5rem; }
+  .masthead { padding-top: 14px; padding-bottom: 14px; }
+  .brand-name { font-size: 1.5rem; }   /* desktop: large brand wordmark */
   .header-search {
     order: 2;               /* brand → search → actions, one neat line */
     flex: 0 1 260px;        /* 240–280px comfortable width */
@@ -1444,8 +1477,8 @@ body { top: 0 !important; }
     justify-content: space-between;
     align-items: center;
     gap: .5rem;
-    padding-top: .4rem;
-    padding-bottom: .4rem;
+    padding-top: 14px;
+    padding-bottom: 14px;
   }
   .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
   .header-actions {
@@ -1455,10 +1488,10 @@ body { top: 0 !important; }
     justify-content: flex-end;
     flex: none;
     margin-left: auto;
-    gap: 8px;               /* one neat row of three circles */
+    gap: 6px;               /* one neat row of circles, never wraps */
     flex-wrap: nowrap;
   }
-  /* every control in the actions cluster is a uniform 38×38 transparent
+  /* every control in the actions cluster is a uniform 40×40 transparent
      circle with a thin var(--line-navy) border — #search-toggle included
      (SVG magnifier only, never a white box) */
   .search-toggle {
@@ -1466,8 +1499,8 @@ body { top: 0 !important; }
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     padding: 0;
     border: 1px solid var(--line-navy);
     border-radius: 50%;
@@ -1475,9 +1508,9 @@ body { top: 0 !important; }
     color: #fff;
   }
   .search-toggle svg { width: 16px; height: 16px; }
-  .theme-toggle { width: 38px; height: 38px; background: transparent; }
-  .nav-toggle { width: 38px; height: 38px; background: transparent; }
-  .lang-btn { width: 38px; height: 38px; }
+  .theme-toggle { width: 40px; height: 40px; background: transparent; }
+  .nav-toggle { width: 40px; height: 40px; background: transparent; }
+  .lang-btn { width: 40px; height: 40px; }
 
   /* collapsible search row: fully hidden on mobile by default; it only
      appears below the masthead line once JS adds the .open class —
@@ -1525,21 +1558,23 @@ body { top: 0 !important; }
   .section-head { margin: 1.5rem 0 1rem; }
 
   /* single-line header + hamburger menu overlay — anchors sit right under it */
-  html { scroll-padding-top: 3.9rem; }
+  html { scroll-padding-top: 4.9rem; }
 }
 
 /* very narrow phones (≤430px): hide «| WRESTLING MEDIA», shrink the logo so
    the masthead line is guaranteed never to wrap */
 @media (max-width: 430px) {
   .brand-tag,
-  .brand-sep { display: none; }
+  .brand-sep,
+  .brand-mark { display: none; }
   .brand-title { font-size: 1rem; }
+  .brand-name { font-size: 1.12rem; }
 }
 
 @media (max-width: 480px) {
   :root { --pad: 1rem; } /* exactly 16px side padding on phones */
 
-  .masthead { gap: .5rem; padding-top: .4rem; padding-bottom: .4rem; }
+  .masthead { gap: .5rem; padding-top: 14px; padding-bottom: 14px; }
   .brand-title { font-size: 1rem; }
 
   /* documents & tickets: stack the row, buttons go full-width */
