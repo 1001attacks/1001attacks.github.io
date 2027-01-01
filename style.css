@@ -1471,25 +1471,74 @@ body { top: 0 !important; }
 /* ---------- Breakpoints ---------- */
 
 @media (max-width: 767px) {
-  /* Mobile: the search drops below the brand/actions line and spans full width,
-     so the masthead never stretches horizontally. */
-  .masthead { flex-wrap: wrap; }
+  /* Mobile: compact two-line header — line 1 = brand + actions (one row),
+     line 2 = full-width search. No third line, minimal vertical cost. */
+  .masthead {
+    flex-wrap: wrap;
+    gap: .45rem .55rem;
+    padding-top: .4rem;
+    padding-bottom: .4rem;
+  }
+  .header-actions { order: 2; margin-left: auto; gap: .45rem; }
   .header-search {
     order: 3;
     flex: 1 1 100%;
     min-width: 0;
     max-width: none;
     margin-left: 0;
-    padding-bottom: .5rem;
+    padding-bottom: 0;
   }
+  /* one tidy magnifier on the left only: drop the duplicate amber button,
+     keep just the clear "×" while typing */
+  .search-go { display: none; }
+  .search-input {
+    height: 38px;
+    min-height: 38px;
+    padding: .35rem 2.1rem .35rem 2.1rem; /* room for the clear "×" only */
+    font-size: .85rem;
+  }
+  .search-clear { right: .3rem; }
+  /* compact language selector — no ugly truncated "Выбра…" text */
+  .gt-slot .goog-te-combo {
+    width: 76px;
+    max-width: 76px;
+    min-height: 38px;
+    padding: 0 1.15rem 0 .6rem;
+    font-size: .72rem;
+  }
+  /* keep the native dropdown readable even while the closed box stays compact */
+  .gt-slot .goog-te-combo option { width: auto; }
+  .gt-slot::after { right: .4rem; }
+  .nav-toggle { width: 38px; height: 38px; }
+  .theme-toggle { width: 34px; height: 34px; }
+
+  /* compact hero: title fits above the fold, feed starts right below */
+  .hero-band { padding-bottom: .7rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 0 100%); }
+  .hero { padding-top: 1.1rem; padding-bottom: 1rem; }
+  .hero-over { margin-bottom: .45rem; padding: .28rem .65rem; font-size: .6rem; letter-spacing: .2em; }
+  .hero-line {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    max-width: none;
+  }
+  .hero-cta {
+    min-height: 38px;
+    margin-top: .6rem;
+    padding: .45rem 1rem;
+    font-size: .75rem;
+  }
+  /* tighten the lead-in to the «Статьи» section so the first card is visible */
+  #articles > .section-head:first-of-type { margin-top: 1.5rem; }
+  .section-head { margin: 1.5rem 0 1rem; }
+
   /* mobile menu (hamburger) overlays the content — keep a generous anchor offset */
-  html { scroll-padding-top: 8.5rem; }
+  html { scroll-padding-top: 7.5rem; }
 }
 
 @media (max-width: 480px) {
   :root { --pad: 1rem; } /* exactly 16px side padding on phones */
 
-  .masthead { gap: .55rem; padding-top: .5rem; padding-bottom: .5rem; }
+  .masthead { gap: .5rem; padding-top: .4rem; padding-bottom: .4rem; }
   .brand-title { font-size: .95rem; }
 
   /* documents & tickets: stack the row, buttons go full-width */
@@ -1509,17 +1558,22 @@ body { top: 0 !important; }
   }
   .tour-when__badge { margin-top: 0; margin-left: auto; }
 
-  .hero { padding-top: 1.9rem; padding-bottom: 1.4rem; }
+  .hero { padding-top: 1.1rem; padding-bottom: 1rem; } /* compact first screen */
   .hero::after { left: 70%; }
 
   .article-page { padding: 1.1rem; }
 }
 
+@media (max-width: 420px) {
+  /* slightly smaller brand kegel so line 1 (brand + actions) stays on one row */
+  .brand-title { font-size: .92rem; }
+}
+
 @media (max-width: 400px) {
-  .brand-title { font-size: .8rem; }
+  .brand-title { font-size: .85rem; }
   .brand-sep { margin: 0 .3em; }
-  .gt-slot .goog-te-combo { max-width: 88px; padding: 0 1.2rem 0 .7rem; }
-  .nav-toggle { width: 40px; }
+  .gt-slot .goog-te-combo { width: 68px; max-width: 68px; padding: 0 1.05rem 0 .55rem; }
+  .nav-toggle { width: 38px; height: 38px; }
 }
 
 @media (min-width: 768px) {
