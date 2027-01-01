@@ -904,6 +904,12 @@ body { top: 0 !important; }
   flex: none;
 }
 .doc-row__actions .btn { padding: .55rem .95rem; font-size: .84rem; }
+/* attribution line for third-party (UWW) documents — source link only */
+.doc-row__attr {
+  margin: .4rem 0 0;
+  font-size: .76rem;
+  color: var(--muted);
+}
 
 /* ---------- Tournament regulations: fight-poster tickets ---------- */
 

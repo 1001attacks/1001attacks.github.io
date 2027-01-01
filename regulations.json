@@ -10,7 +10,8 @@
       "style": "Вольная борьба",
       "age": "Кадеты (до 17 лет)",
       "file": "docs/regulations-volga-cup-2026.pdf",
-      "size": "51 КБ"
+      "size": "51 КБ",
+      "rights": "unknown"
     },
     {
       "id": "golden-belt-2026",
@@ -22,7 +23,9 @@
       "style": "Греко-римская борьба",
       "age": "Юниоры (до 20 лет)",
       "file": "docs/regulations-golden-belt-2026.pdf",
-      "size": "51 КБ"
+      "size": "51 КБ",
+      "rights": "uww",
+      "needs_url": true
     }
   ]
 }
