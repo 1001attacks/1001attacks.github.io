@@ -10,7 +10,8 @@
       "file": "docs/uww-wrestling-rules-2022.pdf",
       "size": "232 КБ",
       "rights": "uww",
-      "needs_url": true
+      "category": "wrestling_rules",
+      "url": "https://uww.org"
     },
     {
       "id": "uww-rules-of-conduct-2019",
@@ -22,7 +23,8 @@
       "file": "docs/uww-rules-of-conduct-2019.pdf",
       "size": "296 КБ",
       "rights": "uww",
-      "needs_url": true
+      "category": "gen_reg",
+      "url": "https://uww.org"
     }
   ]
 }

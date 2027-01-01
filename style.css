@@ -276,9 +276,9 @@ a, button, .video-facade { touch-action: manipulation; }
 /* ---------- Wrestling-mat sign ("Dojo Ink") — the only header logo ----------
    Top view of a wrestling mat drawn as a minimal vector SVG:
    wide crimson outer ring (passivity area) → charcoal working area →
-   thin crimson circle right in the centre. No text next to it. */
+   thin crimson circle right in the centre. */
 .brand {
-  gap: 0;                    /* just the round mat sign inside the link */
+  gap: 10px;                 /* logo + wordmark sit on one line */
 }
 .brand-mark {                /* legacy badge: hidden — replaced by .brand-mat */
   display: none;
@@ -304,9 +304,12 @@ a, button, .video-facade { touch-action: manipulation; }
 .brand-name {
   display: inline-flex;
   align-items: center;
+  font-family: var(--brand);
   font-weight: 800;
-  color: #fff;
-  font-size: 1.32rem;           /* mobile: bigger, bolder wordmark */
+  color: #FFFFFF;
+  font-size: 1.18rem;           /* mobile-first: fits 360–430px in one line */
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 .brand-sep {
   font-weight: 600;
@@ -559,7 +562,7 @@ a, button, .video-facade { touch-action: manipulation; }
   .main-nav a.is-active { border-bottom-color: var(--orange); }
   .nav-toggle { display: none; }
   .masthead { padding-top: 14px; padding-bottom: 14px; }
-  .brand-name { font-size: 1.5rem; }   /* desktop: large brand wordmark */
+  .brand-name { font-size: 1.45rem; }   /* desktop: large brand wordmark */
   .header-search {
     order: 2;               /* brand → search → actions, one neat line */
     flex: 0 1 260px;        /* 240–280px comfortable width */
@@ -1513,9 +1516,10 @@ body { top: 0 !important; }
     padding-bottom: 12px;
   }
   .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
-  /* the round mat sign stays a crisp 40×40 on phones — it is the only logo */
+  /* the round mat sign stays a crisp 40×40 on phones; the «1001attacks»
+     wordmark rides the same line next to it */
   .brand-mat { width: 40px; height: 40px; }
-  .brand { gap: 0; }           /* no text next to the sign — nothing to space */
+  .brand { gap: 10px; }
   .header-actions {
     order: 2;
     display: flex;
@@ -1901,9 +1905,13 @@ body { top: 0 !important; }
 
 /* ---------- Wrestling-mat sign ("Dojo Ink") — final sizing ----------
    40×40 circular mark inside .brand: wide crimson passivity ring, charcoal
-   working area, thin crimson centre circle. No wordmark text next to it. */
+   working area, thin crimson centre circle. The «1001attacks» wordmark
+   (.brand-name) sits on the same line right next to the mat logo. */
 .brand {
-  gap: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
   flex: none !important;             /* fixed-size sign, never squeezed/wrapped */
   overflow: visible;
 }
@@ -1913,21 +1921,29 @@ body { top: 0 !important; }
   display: block;
   flex: none;
 }
-/* brand wordmark: legacy rules kept inert (no text renders in the header) */
+/* brand wordmark: shown next to the mat logo (no "WRESTLING MEDIA" tag —
+   it would not fit 360–430px phones on a single masthead line) */
 .brand-title,
 .brand-sep,
-.brand-tag,
-.brand-name {
+.brand-tag {
   display: none;
+}
+.brand-name {
+  display: inline-flex;
+  font-family: var(--brand);
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+  font-size: 1.18rem;                /* mobile (360–430px): one neat line */
 }
 @media (min-width: 768px) {
   .brand-name {
-    display: none;                   /* desktop too: only the mat sign shows */
+    font-size: 1.45rem;              /* desktop: large brand wordmark */
   }
 }
 @media (max-width: 480px) {
   .brand-name {
-    display: none;
+    font-size: 1.18rem;
   }
 }
 
