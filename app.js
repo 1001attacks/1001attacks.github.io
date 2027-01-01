@@ -1119,16 +1119,27 @@
       row.appendChild(body);
 
       var act = el("div", "doc-row__actions");
-      var open = el("a", "btn", "Открыть положение");
-      open.href = r.file;
-      open.target = "_blank";
-      open.rel = "noopener";
-      act.appendChild(open);
-      var dl = el("a", "btn btn-primary", "Скачать PDF");
-      dl.href = r.file;
-      dl.setAttribute("download", "");
-      act.appendChild(dl);
-      row.appendChild(act);
+      if (isUww(r)) {
+        /* UWW regulations: never hand out the local copy — link to source only */
+        var openSrc = el("a", "btn", "Открыть источник");
+        openSrc.href = uwwSourceUrl(r);
+        openSrc.target = "_blank";
+        openSrc.rel = "noopener";
+        act.appendChild(openSrc);
+        row.appendChild(act);
+        uwwAttribution(row);
+      } else {
+        var open = el("a", "btn", "Открыть положение");
+        open.href = r.file;
+        open.target = "_blank";
+        open.rel = "noopener";
+        act.appendChild(open);
+        var dl = el("a", "btn btn-primary", "Скачать PDF");
+        dl.href = r.file;
+        dl.setAttribute("download", "");
+        act.appendChild(dl);
+        row.appendChild(act);
+      }
       list.appendChild(row);
     });
     observeReveals(list);
@@ -1137,6 +1148,42 @@
   /* ================= DOCUMENTS ================= */
 
   var DOCS = null;
+
+  /* ---- UWW copyright guard ---------------------------------------------
+     United World Wrestling Terms & Conditions forbid copying / archiving /
+     making their documents available without written permission, so for UWW
+     records we never serve the local PDF copy: only one "Открыть источник"
+     link to uww.org plus an attribution line. Russian government documents
+     and unclassified records keep the old Open + Download behaviour.
+     Classification is data-driven via the record's "rights" field. */
+
+  var UWW_HOME = "https://uww.org";
+
+  function isUww(d) {
+    /* explicit data classification always wins */
+    if (d && d.rights === "ru_gov") return false;
+    if (d && d.rights === "unknown") return false;
+    if (d && d.rights === "uww") return true;
+    /* fallback heuristics for records without an explicit "rights" field:
+       only a direct UWW attribution or a uww.org link counts as UWW */
+    var hay = ((d && d.source || "") + " " + (d && d.description || "")).toLowerCase();
+    return hay.indexOf("united world wrestling") !== -1 || hay.indexOf("uww.org") !== -1;
+  }
+
+  /* Official URL of the document on uww.org; when unknown we fall back to
+     the relevant uww.org section and flag the record with needs_url:true. */
+  function uwwSourceUrl(d) {
+    if (d.url) return d.url;
+    if (d.file && String(d.file).indexOf("conduct") !== -1) {
+      return UWW_HOME + "/about-uww/statutes-and-regulations"; /* needs_url */
+    }
+    return UWW_HOME + "/wrestling/international-wrestling-rules"; /* needs_url */
+  }
+
+  function uwwAttribution(row) {
+    var at = el("p", "doc-row__attr", "© United World Wrestling · uww.org");
+    row.appendChild(at);
+  }
 
   function loadDocs() {
     return fetch("documents.json")
@@ -1177,16 +1224,27 @@
       row.appendChild(body);
 
       var act = el("div", "doc-row__actions");
-      var open = el("a", "btn", "Открыть");
-      open.href = d.file;
-      open.target = "_blank";
-      open.rel = "noopener";
-      act.appendChild(open);
-      var dl = el("a", "btn btn-primary", "Скачать");
-      dl.href = d.file;
-      dl.setAttribute("download", "");
-      act.appendChild(dl);
-      row.appendChild(act);
+      if (isUww(d)) {
+        /* UWW document: no local copy served, no download — source link only */
+        var openSrc = el("a", "btn", "Открыть источник");
+        openSrc.href = uwwSourceUrl(d);
+        openSrc.target = "_blank";
+        openSrc.rel = "noopener";
+        act.appendChild(openSrc);
+        row.appendChild(act);
+        uwwAttribution(row);
+      } else {
+        var open = el("a", "btn", "Открыть");
+        open.href = d.file;
+        open.target = "_blank";
+        open.rel = "noopener";
+        act.appendChild(open);
+        var dl = el("a", "btn btn-primary", "Скачать");
+        dl.href = d.file;
+        dl.setAttribute("download", "");
+        act.appendChild(dl);
+        row.appendChild(act);
+      }
       list.appendChild(row);
     });
     observeReveals(list);

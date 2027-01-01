@@ -8,7 +8,9 @@
       "date": "2022-01-25",
       "lang": "en",
       "file": "docs/uww-wrestling-rules-2022.pdf",
-      "size": "232 КБ"
+      "size": "232 КБ",
+      "rights": "uww",
+      "needs_url": true
     },
     {
       "id": "uww-rules-of-conduct-2019",
@@ -18,7 +20,9 @@
       "date": "2019-01-01",
       "lang": "es",
       "file": "docs/uww-rules-of-conduct-2019.pdf",
-      "size": "296 КБ"
+      "size": "296 КБ",
+      "rights": "uww",
+      "needs_url": true
     }
   ]
 }
