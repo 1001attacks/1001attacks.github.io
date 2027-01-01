@@ -1310,7 +1310,8 @@
   /* open the current page in Yandex Translate (new tab), then reset the
      selector to Russian right away */
   function openYandexTranslate(lang) {
-    window.open("https://yandex.ru" + encodeURIComponent(window.location.href) + "&lang=ru-" + lang, "_blank", "noopener");
+    var url = "https://translate.yandex.com/?url=" + encodeURIComponent(window.location.href) + "&lang=ru-" + lang;
+    window.open(url, "_blank", "noopener");
     var sel = document.getElementById("lang-select");
     if (sel) sel.value = "ru";
     try { sessionStorage.setItem("site-lang", "ru"); } catch (e) { /* ignore */ }
@@ -1318,17 +1319,8 @@
     if (badge) badge.textContent = "RU";
   }
 
-  function applyLang(code) {
-    code = (code || "ru").toLowerCase();
-    if (LANG_LIST.indexOf(code) === -1) code = "ru";
-    var sel = document.getElementById("lang-select");
-    if (code !== "ru") {
-      openYandexTranslate(code); /* translated externally; this page stays ru */
-      return;
-    }
-    if (sel && sel.value !== code) sel.value = code;
-    try { sessionStorage.setItem("site-lang", "ru"); } catch (e) { /* storage unavailable -- ignore */ }
-  }
+  /* kept for reference: the site itself is always served in Russian, foreign
+     languages are handled externally via openYandexTranslate() above */
 
   function initLangPicker() {
     var sel = document.getElementById("lang-select");
@@ -1344,10 +1336,9 @@
     if (sel) {
       /* the site itself is always served in Russian: reset any stale value */
       sel.value = "ru";
-      sel.addEventListener("change", function () {
-        applyLang(sel.value);
-        syncBadge();
-      });
+      /* badge sync only — opening Yandex Translate is handled by the single
+         delegated document "change" listener at the end of this file */
+      sel.addEventListener("change", syncBadge);
     }
 
     /* «RU ▾» in the masthead: open the menu and focus the select so the tap
@@ -1446,4 +1437,18 @@
   } else if (PAGE === "article") {
     initArticle();
   }
+
+  /* ---------- delegated change handler for #lang-select → Yandex Translate ----------
+     Single document-level listener: picking a foreign language opens the current
+     page in Yandex Translate in a new tab, then the selector resets back to "ru". */
+  document.addEventListener("change", function (e) {
+    var sel = e.target;
+    if (!sel || sel.id !== "lang-select") return;
+    var lang = (sel.value || "ru").toLowerCase();
+    if (LANG_LIST.indexOf(lang) === -1) lang = "ru";
+    if (lang !== "ru") openYandexTranslate(lang); /* opens tab + resets select to "ru" */
+    else sel.value = "ru";
+    var badge = document.getElementById("lang-code");
+    if (badge) badge.textContent = "RU";
+  });
 })();
