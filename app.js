@@ -1283,17 +1283,17 @@
     if (!btn || !input || !form) return;
     var row = form.closest(".search-row") || form;
 
-    var isOpen = function () { return row.classList.contains("is-open"); };
+    var isOpen = function () { return row.classList.contains("open"); };
 
     var open = function () {
-      row.classList.add("is-open");
+      row.classList.add("open");
       btn.setAttribute("aria-expanded", "true");
       input.focus(); /* focus lands straight in the field */
     };
 
     var close = function (refocus) {
       if (!isOpen()) return;
-      row.classList.remove("is-open");
+      row.classList.remove("open");
       btn.setAttribute("aria-expanded", "false");
       if (refocus) btn.focus();
     };
