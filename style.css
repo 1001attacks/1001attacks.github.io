@@ -274,25 +274,25 @@ a, button, .video-facade { touch-action: manipulation; }
   white-space: nowrap;
 }
 /* ---------- Wrestling-mat sign ("Dojo Ink") — the only header logo ----------
-   Top view of a wrestling mat drawn as a minimal vector SVG:
-   wide crimson outer ring (passivity area) → charcoal working area →
-   thin crimson circle right in the centre. No text next to it. */
+   Transparent PNG (images/logo-mat.png): wide crimson outer ring (passivity
+   area) → charcoal working area → thin crimson circle in the centre.
+   Rendered as <img class="brand-logo-img"> inside .brand. No text next to it. */
 .brand {
   gap: 0;                    /* just the round mat sign inside the link */
 }
-.brand-mark {                /* legacy badge: hidden — replaced by .brand-mat */
+.brand-mark {                /* legacy badge: hidden — replaced by the PNG logo */
   display: none;
 }
-.brand-mat {
+.brand-logo-img {
   display: block;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
   flex: none;
-  /* the three mat rings live inside the inline SVG itself */
 }
-.brand-mat .mat-ring    { fill: var(--dojo-crimson, #D7263D); }          /* passivity ring */
-.brand-mat .mat-center  { fill: var(--dojo-ink, #0E0F11); }              /* working area   */
-.brand-mat .mat-middle  { fill: none; stroke: var(--dojo-crimson, #D7263D); stroke-width: 1.6; }
+.brand-mat {                 /* legacy inline-SVG sign: no longer in markup */
+  display: none;
+}
 .brand-name {
   display: inline-flex;
   align-items: center;
@@ -1499,8 +1499,9 @@ body { top: 0 !important; }
     padding-bottom: 12px;
   }
   .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
-  /* the round mat sign stays a crisp 40×40 on phones — it is the only logo */
-  .brand-mat { width: 40px; height: 40px; }
+  /* the mat-sign logo shrinks a touch on phones (38×38) so the header row
+     (logo + 4 action buttons) still fits on one line */
+  .brand-logo-img { width: 38px; height: 38px; }
   .brand { gap: 0; }           /* no text next to the sign — nothing to space */
   .header-actions {
     order: 2;
@@ -1878,26 +1879,36 @@ body { top: 0 !important; }
   min-height: 76px;
 }
 
-/* The old crimson «1001» plate badge is gone — the header logo is now the
-   round wrestling-mat SVG sign (.brand-mat) defined further above. */
+/* The old crimson «1001» plate badge and the legacy inline-SVG sign are gone —
+   the header logo is now the transparent PNG (.brand-logo-img) defined above. */
 .brand-mark,
 .brand-mark::after {
   display: none !important;
 }
+.brand-mat {
+  display: none !important;
+}
 
-/* ---------- Wrestling-mat sign ("Dojo Ink") — final sizing ----------
-   40×40 circular mark inside .brand: wide crimson passivity ring, charcoal
-   working area, thin crimson centre circle. No wordmark text next to it. */
+/* ---------- Wrestling-mat PNG logo ("Dojo Ink") — final sizing ----------
+   42×42 (38×38 on phones) inside .brand, vertically centred on the same
+   line as the header action buttons. No wordmark text next to it. */
 .brand {
   gap: 0 !important;
   flex: none !important;             /* fixed-size sign, never squeezed/wrapped */
   overflow: visible;
 }
-.brand-mat {
-  width: 40px !important;
-  height: 40px !important;
+.brand-logo-img {
+  width: 42px !important;
+  height: 42px !important;
+  object-fit: contain;
   display: block;
   flex: none;
+}
+@media (max-width: 767px) {
+  .brand-logo-img {
+    width: 38px !important;          /* phones: slightly smaller, one-line row */
+    height: 38px !important;
+  }
 }
 /* brand wordmark: legacy rules kept inert (no text renders in the header) */
 .brand-title,
