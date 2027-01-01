@@ -1477,10 +1477,19 @@ body { top: 0 !important; }
     justify-content: space-between;
     align-items: center;
     gap: .5rem;
-    padding-top: 14px;
-    padding-bottom: 14px;
+    padding-top: 12px;      /* solid, on-brand bar — same feel as desktop */
+    padding-bottom: 12px;
   }
   .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+  /* brass «1001» monogram stays visible on mobile too — slightly smaller */
+  .brand-mark {
+    display: inline-flex;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: .72rem;
+  }
+  .brand { gap: 8px; }        /* tighter badge↔name spacing on phones */
   .header-actions {
     order: 2;
     display: flex;
@@ -1488,19 +1497,20 @@ body { top: 0 !important; }
     justify-content: flex-end;
     flex: none;
     margin-left: auto;
-    gap: 6px;               /* one neat row of circles, never wraps */
+    gap: 5px;               /* one neat row of buttons, never wraps */
     flex-wrap: nowrap;
   }
-  /* every control in the actions cluster is a uniform 40×40 transparent
+  /* every control in the actions cluster is a uniform 34×34 transparent
      circle with a thin var(--line-navy) border — #search-toggle included
-     (SVG magnifier only, never a white box) */
+     (SVG magnifier only, never a white box); the language pill is ~48px
+     wide so even 360px phones keep badge + wordmark + 4 icons on one line */
   .search-toggle {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 40px;
-    height: 40px;
+    width: 34px;
+    height: 34px;
     padding: 0;
     border: 1px solid var(--line-navy);
     border-radius: 50%;
@@ -1508,9 +1518,9 @@ body { top: 0 !important; }
     color: #fff;
   }
   .search-toggle svg { width: 16px; height: 16px; }
-  .theme-toggle { width: 40px; height: 40px; background: transparent; }
-  .nav-toggle { width: 40px; height: 40px; background: transparent; }
-  .lang-btn { width: 40px; height: 40px; }
+  .theme-toggle { width: 34px; height: 34px; background: transparent; }
+  .nav-toggle { width: 34px; height: 34px; background: transparent; }
+  .lang-btn { width: 48px; height: 34px; }
 
   /* collapsible search row: fully hidden on mobile by default; it only
      appears below the masthead line once JS adds the .open class —
@@ -1561,21 +1571,24 @@ body { top: 0 !important; }
   html { scroll-padding-top: 4.9rem; }
 }
 
-/* very narrow phones (≤430px): hide «| WRESTLING MEDIA», shrink the logo so
-   the masthead line is guaranteed never to wrap */
+/* very narrow phones (≤430px): hide «| WRESTLING MEDIA» but keep the brass
+   «1001» badge, shrink the wordmark so the masthead line never wraps */
 @media (max-width: 430px) {
   .brand-tag,
-  .brand-sep,
-  .brand-mark { display: none; }
+  .brand-sep { display: none; }
   .brand-title { font-size: 1rem; }
-  .brand-name { font-size: 1.12rem; }
+  .brand-name { font-size: 1.15rem; }
 }
 
 @media (max-width: 480px) {
   :root { --pad: 1rem; } /* exactly 16px side padding on phones */
 
-  .masthead { gap: .5rem; padding-top: 14px; padding-bottom: 14px; }
+  .masthead { gap: .5rem; padding-top: 12px; padding-bottom: 12px; }
   .brand-title { font-size: 1rem; }
+  /* «| WRESTLING MEDIA» stays hidden ≤480px so badge + big name fit one line */
+  .brand-tag,
+  .brand-sep { display: none; }
+  .brand-name { font-size: 1.15rem; }
 
   /* documents & tickets: stack the row, buttons go full-width */
   .doc-row { flex-direction: column; align-items: stretch; }
