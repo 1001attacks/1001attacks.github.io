@@ -1854,3 +1854,47 @@ body { top: 0 !important; }
   font-size: .78rem;
   color: var(--muted);
 }
+
+
+/* ==========================================================================
+   FINAL OVERRIDES — taller, more substantial masthead (~78–82px)
+   Placed last so these rules beat every previous header sizing rule.
+   ========================================================================== */
+.masthead {
+  padding-top: 18px !important;
+  padding-bottom: 18px !important;
+  min-height: 78px;
+}
+
+/* brass «1001» monogram badge grows to fill the new bar height */
+.brand-mark {
+  width: 42px !important;
+  height: 42px !important;
+  font-size: 0.85rem !important;
+  border-radius: 10px;
+}
+
+/* brand wordmark: mobile sizing */
+.brand-name {
+  font-size: 1.25rem !important;
+}
+@media (min-width: 768px) {
+  .brand-name {
+    font-size: 1.55rem !important;   /* desktop: larger wordmark */
+  }
+}
+
+/* keep the right-side action cluster compact (34×34, tight gap) so the
+   whole header still fits on a single horizontal line on any phone */
+.header-actions {
+  gap: 4px !important;
+}
+.header-actions .search-toggle,
+.header-actions .theme-toggle,
+.header-actions .nav-toggle {
+  width: 34px !important;
+  height: 34px !important;
+}
+.header-actions .lang-btn {
+  height: 34px !important;
+}
