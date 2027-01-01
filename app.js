@@ -599,6 +599,8 @@
         if (cover.parentNode) cover.parentNode.removeChild(cover);
       });
       cover.appendChild(img);
+      var coverCap = caption(a.imageCaption);
+      if (coverCap) cover.appendChild(el("figcaption", "image-caption", coverCap));
       root.appendChild(cover);
     }
 

@@ -1002,6 +1002,12 @@ body { top: 0 !important; }
   background: none; /* no colored rectangle if the photo file is missing */
   border-radius: var(--radius-s);
 }
+.image-caption {
+  margin: .45rem 0 0;
+  font-size: .82rem;
+  color: var(--muted);
+  font-family: var(--sans);
+}
 
 .article-head h1 {
   margin: .5em 0 .35em;
