@@ -18,14 +18,18 @@
     try { if (localStorage.getItem("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}</script>
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
+  <!-- Umami analytics (cookieless, GDPR/152-FZ friendly). NOTE: the site is
+       served over HTTPS on github.io; keep the endpoint https://umami.is -->
+  <script defer src="https://umami.is" data-website-id="REPLACE_ME"></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#articles">Перейти к статьям</a>
 
   <header class="site-header">
     <div class="container masthead">
-      <a class="brand" href="index.html" aria-label="1001attacks | WRESTLING MEDIA — на главную">
+      <a class="brand" href="index.html" aria-label="1001attacks — на главную">
         <img src="images/logo-mat.png" alt="1001attacks" class="brand-logo-img">
+        <span class="brand-name notranslate">1001attacks</span>
       </a>
       <div class="search-row">
         <form class="header-search" id="header-search" role="search">
@@ -169,22 +173,14 @@
   <div class="toast" id="toast" role="status" hidden></div>
 
   <!-- Hidden Google Translate gadget: the visible UI is the native
-       #lang-select (system picker). app.js forwards choices here. -->
+       #lang-select (system picker). app.js forwards choices here.
+       FAZА 3 / 152-ФЗ: element.js is NOT loaded on page open — app.js
+       injects it lazily, only after the reader explicitly picks a
+       non-Russian language in the header selector. -->
   <div id="google_translate_element" class="gt-hidden" aria-hidden="true"></div>
 
   <script src="app.js" defer></script>
-  <!-- Google Translate: full-site translation into any language -->
-  <script>
-    function googleTranslateElementInit() {
-      new google.translate.TranslateElement({
-        pageLanguage: "ru",
-        includedLanguages: "ru,en,es,fr,tr,de,ar,it,pt,ja",
-        layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
-        autoDisplay: false
-      }, "google_translate_element");
-    }
-  </script>
-  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-          onerror="document.getElementById('google_translate_element').style.display='none'"></script>
+  <script src="cookie.js" defer></script>
+  <script src="analytics.js" defer></script>
 </body>
 </html>

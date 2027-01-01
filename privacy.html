@@ -17,14 +17,17 @@
     try { if (localStorage.getItem("theme") === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}</script>
   <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="style.css">
+  <!-- Umami analytics (cookieless, GDPR/152-ФЗ friendly) -->
+  <script defer src="https://umami.is" data-website-id="REPLACE_ME"></script>
 </head>
 <body data-page="home">
   <a class="skip-link" href="#privacy-main">Перейти к содержанию</a>
 
   <header class="site-header">
     <div class="container masthead">
-      <a class="brand" href="index.html" aria-label="1001attacks | WRESTLING MEDIA — на главную">
+      <a class="brand" href="index.html" aria-label="1001attacks — на главную">
         <img src="images/logo-mat.png" alt="1001attacks" class="brand-logo-img">
+        <span class="brand-name notranslate">1001attacks</span>
       </a>
       <div class="header-actions">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Тёмная тема" aria-pressed="false" title="Тёмная тема">
@@ -142,5 +145,6 @@
 
   <script src="app.js" defer></script>
   <script src="cookie.js" defer></script>
+  <script src="analytics.js" defer></script>
 </body>
 </html>
