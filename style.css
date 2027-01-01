@@ -293,6 +293,14 @@ a, button, .video-facade { touch-action: manipulation; }
 .brand-mat .mat-ring    { fill: var(--dojo-crimson, #D7263D); }          /* passivity ring */
 .brand-mat .mat-center  { fill: var(--dojo-ink, #0E0F11); }              /* working area   */
 .brand-mat .mat-middle  { fill: none; stroke: var(--dojo-crimson, #D7263D); stroke-width: 1.6; }
+/* raster logo image inside .brand — sits on the same line as header buttons */
+.brand-logo-img {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+  flex: none;
+}
 .brand-name {
   display: inline-flex;
   align-items: center;
@@ -1945,4 +1953,22 @@ body { top: 0 !important; }
 }
 .header-actions .lang-btn {
   height: 34px !important;
+}
+
+/* ---------- Raster logo image (.brand-logo-img) — final sizing ----------
+   The header logo is now images/logo-mat.png inside the .brand link.
+   42×42 on desktop; 38×38 on phones so it still sits on one line with
+   the action buttons (align-items: center keeps it on the same axis). */
+.brand-logo-img {
+  width: 42px !important;
+  height: 42px !important;
+  object-fit: contain;
+  display: block;
+  flex: none;
+}
+@media (max-width: 767px) {
+  .brand-logo-img {
+    width: 38px !important;
+    height: 38px !important;
+  }
 }
