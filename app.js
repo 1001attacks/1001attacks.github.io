@@ -1310,7 +1310,8 @@
   /* open the current page in Yandex Translate (new tab), then reset the
      selector to Russian right away */
   function openYandexTranslate(lang) {
-    var url = "https://translate.yandex.ru/translate?url= + encodeURIComponent(window.location.href) + "&lang=ru-" + lang;
+  var url = "https://yandex.ru" + encodeURIComponent(window.location.href) + "&lang=ru-" + lang;
+
     window.open(url, "_blank", "noopener");
     var sel = document.getElementById("lang-select");
     if (sel) sel.value = "ru";
