@@ -1319,30 +1319,116 @@
     else if (mq.addListener) mq.addListener(onMq);
   }
 
-  /* ---------- mobile «RU ▾» badge mirrors the Google Translate combo ----------
-     The native select sits fully transparent over the badge (style.css ≤767px),
-     so it stays functional; here we only sync the badge label with the chosen
-     language ("Выберите язык…" → "RU ▾", English → "EN ▾"). No duplicated text. */
+  /* ---------- system language picker (#lang-select → Google Translate) ----------
+     The visible UI is a native <select> (first item of .main-nav): on phones the
+     OS opens its own styled list with radio circles instead of the truncated
+     Google gadget. Every choice is forwarded to the hidden .goog-te-combo, and
+     mirrored in the compact «RU ▾» header button (#lang-code). */
 
-  function initGtBadge() {
-    var badge = document.querySelector(".gt-badge");
-    if (!badge) return;
-    var code = function () {
+  var LANG_LIST = ["ru", "en", "es", "fr", "tr", "de", "ar", "it", "pt", "ja"];
+
+  function langFromCookie() {
+    /* GT stores the active pair as googtrans=/ru/<code> */
+    var m = /googtrans=[^;]*\/ru\/([^;/]+)(?:;|$)/i.exec(document.cookie);
+    var v = m && m[1] ? decodeURIComponent(m[1]) : "";
+    return (v && v !== "undefined" && v !== "original") ? v.toLowerCase() : "";
+  }
+
+  function currentLang() {
+    var combo = document.querySelector(".goog-te-combo");
+    if (combo && combo.value) return combo.value.toLowerCase();
+    var sel = document.getElementById("lang-select");
+    if (sel && sel.value) return sel.value;
+    return langFromCookie() || "ru";
+  }
+
+  function applyLang(code) {
+    code = (code || "ru").toLowerCase();
+    if (LANG_LIST.indexOf(code) === -1) code = "ru";
+    var sel = document.getElementById("lang-select");
+    if (sel && sel.value !== code) sel.value = code;
+    try {
+      sessionStorage.setItem("site-lang", code);
+      if (code === "ru") sessionStorage.removeItem("original");
+    } catch (e) { /* storage unavailable — ignore */ }
+    driveCombo(code);
+  }
+
+  /* set the hidden Google combo as soon as it exists (widget loads async) */
+  function driveCombo(code) {
+    var tries = 0;
+    (function push() {
       var combo = document.querySelector(".goog-te-combo");
-      var v = combo && combo.value ? combo.value : (/googtrans=\/ru\/([^;%]+)/i.exec(document.cookie) || [])[1];
-      return (v && v !== "undefined" && v !== "original") ? v.toUpperCase().slice(0, 2) : "RU";
+      if (combo) {
+        if (combo.value !== code) {
+          combo.value = code;            /* ru → original, else /ru/<code> */
+          combo.dispatchEvent(new Event("change"));
+        }
+        return;
+      }
+      /* widget blocked / offline: the googtrans cookie still asks GT to serve
+         the translated page on the next navigation */
+      try {
+        document.cookie = "googtrans=" + (code === "ru" ? "" : "/ru/" + code) +
+          "; expires=" + (code === "ru" ? "Thu, 01 Jan 1970 00:00:00 UTC" : "") +
+          "; path=/";
+      } catch (e) { /* ignore */ }
+      if (++tries > 40) return;          /* ~12 s: give up quietly */
+      setTimeout(push, 300);
+    })();
+  }
+
+  function initLangPicker() {
+    var sel = document.getElementById("lang-select");
+    var badge = document.getElementById("lang-code");
+    var btn = document.getElementById("lang-btn");
+    var nav = document.getElementById("main-nav");
+    var navBtn = document.getElementById("nav-toggle");
+
+    var syncBadge = function () {
+      if (badge) badge.textContent = currentLang().toUpperCase().slice(0, 2);
     };
-    var sync = function () { badge.textContent = code() + " \u25BE"; };
-    sync();
-    /* the combo is injected asynchronously by the Translate gadget */
+
+    if (sel) {
+      /* restore a previously chosen language (cookie or session) */
+      var saved = langFromCookie();
+      if (!saved) { try { saved = sessionStorage.getItem("site-lang"); } catch (e) {} }
+      if (saved && saved !== "ru" && LANG_LIST.indexOf(saved) !== -1) {
+        sel.value = saved;
+        driveCombo(saved);
+      }
+      sel.addEventListener("change", function () {
+        applyLang(sel.value);
+        syncBadge();
+      });
+    }
+
+    /* «RU ▾» in the masthead: open the menu and focus the select so the tap
+       lands straight on the system language sheet */
+    if (btn) {
+      btn.addEventListener("click", function () {
+        if (nav && !nav.classList.contains("open") && navBtn) navBtn.click();
+        if (sel) {
+          sel.focus({ preventScroll: true });
+          /* iOS Safari only shows the system picker after a direct gesture */
+          try { sel.click(); } catch (e) { /* not supported — focus is enough */ }
+        }
+      });
+    }
+
+    /* keep the badge honest when GT changes state on its own */
+    syncBadge();
     var tries = 0;
     var watch = setInterval(function () {
       var combo = document.querySelector(".goog-te-combo");
       if (combo) {
         clearInterval(watch);
-        combo.addEventListener("change", sync);
-        sync();
-      } else if (++tries > 60) clearInterval(watch); /* give up after ~6s offline */
+        combo.addEventListener("change", function () {
+          if (sel && LANG_LIST.indexOf(combo.value) !== -1) sel.value = combo.value || "ru";
+          syncBadge();
+        });
+        syncBadge();
+      } else if (++tries > 60) clearInterval(watch); /* ~6 s offline — stop */
     }, 100);
   }
 
@@ -1453,7 +1539,7 @@
   initTheme();
   initSearch();
   initSearchToggle();
-  initGtBadge();
+  initLangPicker();
   initNav();
   initMailCopy();
   initReadProgress();

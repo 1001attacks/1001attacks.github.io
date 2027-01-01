@@ -374,23 +374,89 @@ a, button, .video-facade { touch-action: manipulation; }
 .search-toggle:hover { background: rgba(255, 255, 255, .10); border-color: var(--orange); }
 .search-toggle[aria-expanded="true"] { background: var(--orange); border-color: var(--orange); color: var(--navy); }
 
-/* ---------- Compact «Язык ▾» badge over the native Google Translate select ---------- */
+/* ---------- Header language button («RU ▾») ----------
+   Compact circle in .header-actions; tapping it opens the native menu where
+   #lang-select lives — the OS renders its own styled list (radio circles). */
 
-.gt-badge {
-  display: none; /* mobile-only: replaces the truncated gadget text (see ≤767px block) */
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+.lang-btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: .15em;
-  pointer-events: none;
-  font-family: var(--sans);
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .01em;
-  white-space: nowrap;
+  gap: .18em;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--line-navy);
+  border-radius: 999px;
+  background: transparent;
   color: #fff;
+  font-family: var(--sans);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .2s var(--ease), border-color .2s var(--ease);
+}
+.lang-btn svg { width: 15px; height: 15px; display: block; flex: none; }
+.lang-btn__code { display: inline-block; }
+.lang-btn__caret { font-size: .55em; opacity: .65; }
+.lang-btn:hover { background: rgba(255, 255, 255, .10); border-color: var(--orange); }
+@media (min-width: 768px) {
+  /* desktop has room for the full select inside the inline nav line */
+  .lang-btn { display: none; }
+}
+
+/* ---------- Language row inside the nav (first item on mobile) ---------- */
+
+.lang-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  min-height: 48px;
+  padding: .35rem 0;
+  border-bottom: 1px solid var(--line-navy);
+  font-family: var(--brand);
+}
+.lang-pick__label {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .65);
+}
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  max-width: 58%;
+  min-height: 40px;
+  padding: .35rem 1.7rem .35rem .8rem;
+  border: 1px solid var(--line-navy);
+  border-radius: 999px;
+  background: var(--navy-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23F59E0B' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right .7rem center;
+  font-family: var(--sans);
+  font-size: .88rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+}
+.lang-select:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+.lang-select option { color: #111; font-weight: 500; background: #fff; }
+@media (min-width: 768px) {
+  .lang-pick {
+    min-height: 34px;
+    gap: .55rem;
+    border-bottom: 0;
+    padding: 0;
+  }
+  .lang-pick__label { display: none; }
+  .lang-select {
+    min-height: 34px;
+    font-size: .78rem;
+    padding: .25rem 1.6rem .25rem .7rem;
+  }
 }
 
 .main-nav {
@@ -501,52 +567,21 @@ a, button, .video-facade { touch-action: manipulation; }
 body { top: 0 !important; }
 .goog-te-banner-frame, .skiptranslate > iframe, #goog-gt-tt { display: none !important; }
 
-/* The slot styled like the rest of the header controls */
-.gt-slot {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--line-navy);
-  border-radius: 999px;
+/* The Google gadget is only a translation engine now: the visible UI is the
+   native #lang-select. Keep the injected combo in the DOM (so GT still works
+   and app.js can drive it) but clip it out of sight without display:none. */
+.gt-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-}
-.gt-slot::after {
-  content: "▾";
-  position: absolute;
-  right: .55rem;
-  pointer-events: none;
-  font-size: .62rem;
-  color: rgba(255, 255, 255, .55);
-}
-/* strip Google's default gadget chrome: logo, "Powered by", stray label text */
-.gt-slot .goog-te-gadget {
-  font-size: 0 !important;
-  line-height: 1;
-  margin: 0 !important;
-}
-.gt-slot .goog-logo-link,
-.gt-slot .goog-te-gadget > span > a,
-.gt-slot .goog-te-gadget-icon { display: none !important; }
-.gt-slot .goog-te-combo {
-  appearance: none;
-  -webkit-appearance: none;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  font-family: var(--sans);
-  font-size: .78rem;
-  font-weight: 600;
-  color: #fff;
-  min-height: 44px;
-  max-width: clamp(96px, 24vw, 150px);
-  padding: 0 1.35rem 0 .85rem;
-  text-overflow: ellipsis;
-  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
-  outline-offset: -2px;
 }
-.gt-slot .goog-te-combo:focus-visible { outline: 2px solid var(--orange); }
-.gt-slot .goog-te-combo option { color: #111; font-weight: 500; }
+.gt-hidden .goog-te-gadget { font-size: 0; margin: 0; }
+.gt-hidden .goog-logo-link,
+.gt-hidden .goog-te-gadget-icon { display: none !important; }
 
 /* ---------- auto-translate notice bar ---------- */
 .tr-note {
@@ -1519,9 +1554,9 @@ body { top: 0 !important; }
 /* ---------- Breakpoints ---------- */
 
 @media (max-width: 767px) {
-  /* Mobile: one-line masthead — brand left, actions right. The search is
-     collapsed behind the magnifier button and slides open as a full-width
-     row below the line; no permanent search plate. */
+  /* Mobile: one clean line — brand left, three round buttons right.
+     The search collapses behind the magnifier and slides open as a
+     full-width row below the masthead; no permanent search plate. */
   .masthead {
     display: flex;
     flex-wrap: nowrap;      /* strictly ONE line: brand left, actions right */
@@ -1532,27 +1567,40 @@ body { top: 0 !important; }
     padding-bottom: .4rem;
   }
   .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
-  .header-actions { order: 2; display: flex; align-items: center; justify-content: flex-end; flex: none; margin-left: auto; gap: 6px; flex-wrap: nowrap; }
-  /* every control in the actions cluster is a uniform 36px-tall element —
-     #search-toggle is a transparent circle like .nav-toggle (no white box) */
+  .header-actions {
+    order: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: none;
+    margin-left: auto;
+    gap: 8px;               /* one neat row of three circles */
+    flex-wrap: nowrap;
+  }
+  /* every control in the actions cluster is a uniform 38×38 transparent
+     circle with a thin var(--line-navy) border — #search-toggle included
+     (SVG magnifier only, never a white box) */
   .search-toggle {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     padding: 0;
     border: 1px solid var(--line-navy);
     border-radius: 50%;
     background: transparent !important;
     color: #fff;
   }
-  .theme-toggle { width: 36px; height: 36px; background: transparent; }
-  .nav-toggle { width: 36px; height: 36px; background: transparent; }
+  .search-toggle svg { width: 16px; height: 16px; }
+  .theme-toggle { width: 38px; height: 38px; background: transparent; }
+  .nav-toggle { width: 38px; height: 38px; background: transparent; }
+  .lang-btn { width: 38px; height: 38px; }
 
   /* collapsible search row: fully hidden on mobile by default; it only
-     appears below the masthead line once JS adds the .open class */
+     appears below the masthead line once JS adds the .open class —
+     then it eases open and #site-search receives autofocus (app.js) */
   .search-row {
     display: none !important;
   }
@@ -1561,6 +1609,11 @@ body { top: 0 !important; }
     order: 3;
     flex: 1 1 100%;
     padding: 8px var(--pad) 10px;
+    animation: search-drop .22s var(--ease);
+  }
+  @keyframes search-drop {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
   }
   .header-search {
     width: 100%;
@@ -1574,54 +1627,22 @@ body { top: 0 !important; }
      keep just the clear "×" while typing */
   .search-go { display: none; }
   .search-input {
-    height: 36px;
-    min-height: 36px;
+    height: 38px;
+    min-height: 38px;
     padding: .35rem 2.1rem .35rem 2.1rem; /* room for the clear "×" only */
     font-size: .85rem;
   }
   .search-clear { right: .3rem; }
 
-  /* compact «RU ▾» badge instead of the truncated "Выбра…" selector text:
-     the native Google select lies fully transparent ON TOP of the badge
-     (still clickable), so the two never render as duplicate words */
-  .gt-slot {
-    position: relative;
-    width: 52px;
-    min-width: 52px;
-    height: 36px;
-    flex: none;
-    overflow: hidden;
-  }
-  .gt-badge {
-    display: flex;
-    position: absolute;
-    inset: 0;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-  }
-  .gt-slot .goog-te-gadget { width: 100%; height: 100%; }
-  .gt-slot .goog-te-combo {
-    opacity: 0;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    cursor: pointer;
-    z-index: 2;
-    border: 0;
-    padding: 0;
-    margin: 0;
-    background: transparent;
-    font-size: 13px; /* keeps the native dropdown list readable */
-  }
-  .gt-slot .goog-te-combo::-webkit-display-combobox { display: none; }
-  .gt-slot .goog-te-combo option { width: auto; font-size: 13px; color: #111; }
-  .gt-slot::after { content: none; }
+  /* «RU ▾» header button: tapping it (app.js) opens the hamburger menu and
+     focuses this native select — the OS shows its own system picker */
+  .lang-pick { padding: .45rem 0; }
+  .lang-select { min-height: 44px; font-size: 16px; } /* 16px: no iOS zoom */
 
-  /* compact hero: header + cover + first headline fit on a phone's first screen */
+  /* compact hero (~2× shorter): header + hero + first headline fit on a
+     phone's first screen */
   .hero-band { padding-bottom: .6rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 0 100%); }
-  .hero { padding-top: 14px; padding-bottom: 14px; }
+  .hero { padding: 14px 0; font-size: 1.15rem; }
   .hero-over { margin-bottom: .4rem; padding: .24rem .6rem; font-size: .58rem; letter-spacing: .2em; }
   .hero-line {
     font-size: 1.15rem;
@@ -1640,22 +1661,22 @@ body { top: 0 !important; }
   .section-head { margin: 1.5rem 0 1rem; }
 
   /* single-line header + hamburger menu overlay — anchors sit right under it */
-  html { scroll-padding-top: 3.6rem; }
+  html { scroll-padding-top: 3.9rem; }
 }
 
-/* very narrow phones: drop the long tag + separator and shrink the logo kegel
-   so the masthead line is guaranteed never to wrap */
+/* very narrow phones (≤430px): hide «| WRESTLING MEDIA», shrink the logo so
+   the masthead line is guaranteed never to wrap */
 @media (max-width: 430px) {
   .brand-tag,
   .brand-sep { display: none; }
-  .brand-title { font-size: .95rem; }
+  .brand-title { font-size: 1rem; }
 }
 
 @media (max-width: 480px) {
   :root { --pad: 1rem; } /* exactly 16px side padding on phones */
 
   .masthead { gap: .5rem; padding-top: .4rem; padding-bottom: .4rem; }
-  .brand-title { font-size: .95rem; }
+  .brand-title { font-size: 1rem; }
 
   /* documents & tickets: stack the row, buttons go full-width */
   .doc-row { flex-direction: column; align-items: stretch; }
