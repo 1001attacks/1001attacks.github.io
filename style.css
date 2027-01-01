@@ -1861,17 +1861,33 @@ body { top: 0 !important; }
    Placed last so these rules beat every previous header sizing rule.
    ========================================================================== */
 .masthead {
-  padding-top: 18px !important;
-  padding-bottom: 18px !important;
-  min-height: 78px;
+  padding-top: 16px !important;
+  padding-bottom: 16px !important;
+  min-height: 76px;
 }
 
-/* brass «1001» monogram badge grows to fill the new bar height */
+/* brass «1001» badge styled as a stylised wrestling mat:
+   square brass plate with a circle (the working area of the mat) drawn
+   inside via ::after, framing the digits "1001" */
 .brand-mark {
+  position: relative;                /* anchor for the mat-circle ::after */
   width: 42px !important;
   height: 42px !important;
-  font-size: 0.85rem !important;
   border-radius: 10px;
+  background: #C9A227;               /* brass / gold mat surface */
+  color: #0E0F11;                    /* charcoal-ink digits */
+  font-family: "Montserrat", "League Spartan", sans-serif;
+  font-weight: 800;
+  font-size: 0.78rem !important;
+  letter-spacing: -0.02em;
+}
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(14, 15, 17, 0.35);
+  pointer-events: none;
 }
 
 /* brand wordmark: mobile sizing */
@@ -1880,7 +1896,14 @@ body { top: 0 !important; }
 }
 @media (min-width: 768px) {
   .brand-name {
-    font-size: 1.55rem !important;   /* desktop: larger wordmark */
+    font-size: 1.5rem !important;   /* desktop: larger wordmark */
+  }
+}
+/* keep the wordmark at the mobile size on very narrow phones too (beats
+   the earlier ≤430/≤480px rules so one line still fits) */
+@media (max-width: 480px) {
+  .brand-name {
+    font-size: 1.25rem !important;
   }
 }
 
