@@ -356,6 +356,7 @@ a, button, .video-facade { touch-action: manipulation; }
 
 .search-toggle {
   display: none; /* desktop keeps the permanently docked search field */
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 38px;
@@ -1522,7 +1523,8 @@ body { top: 0 !important; }
      collapsed behind the magnifier button and slides open as a full-width
      row below the line; no permanent search plate. */
   .masthead {
-    flex-wrap: nowrap;
+    display: flex;
+    flex-wrap: nowrap;      /* strictly ONE line: brand left, actions right */
     justify-content: space-between;
     align-items: center;
     gap: .5rem;
@@ -1531,31 +1533,33 @@ body { top: 0 !important; }
   }
   .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
   .header-actions { order: 2; display: flex; align-items: center; justify-content: flex-end; flex: none; margin-left: auto; gap: .4rem; flex-wrap: nowrap; }
-  /* every control in the actions cluster is a uniform 38×38 circle */
-  .search-toggle { display: inline-flex; width: 38px; height: 38px; }
-  .theme-toggle { width: 38px; height: 38px; }
-  .nav-toggle { width: 38px; height: 38px; }
+  /* every control in the actions cluster is a uniform 38×38 transparent
+     circle — #search-toggle mirrors .nav-toggle exactly (no white square) */
+  .search-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--line-navy);
+    border-radius: 999px;
+    background: transparent;
+    color: #fff;
+  }
+  .theme-toggle { width: 38px; height: 38px; background: transparent; }
+  .nav-toggle { width: 38px; height: 38px; background: transparent; }
 
-  /* collapsible search row: hidden by default, smooth slide when opened */
+  /* collapsible search row: fully hidden on mobile by default; it only
+     appears below the masthead line once JS adds the .open class */
   .search-row {
-    display: block;
+    display: none !important;
+  }
+  .search-row.open {
+    display: block !important;
     order: 3;
     flex: 1 1 100%;
-    max-height: 0;
-    opacity: 0;
-    transform: translateY(-6px);
-    visibility: hidden;
-    overflow: hidden;
-    transition: max-height .28s var(--ease), opacity .22s var(--ease),
-                transform .28s var(--ease), visibility 0s linear .28s;
-  }
-  .search-row.is-open {
-    max-height: 90px;
-    opacity: 1;
-    transform: none;
-    visibility: visible;
-    transition: max-height .28s var(--ease), opacity .22s var(--ease),
-                transform .28s var(--ease), visibility 0s;
   }
   .header-search {
     width: 100%;
@@ -1577,28 +1581,35 @@ body { top: 0 !important; }
   .search-clear { right: .3rem; }
 
   /* compact «Язык ▾» badge instead of the truncated "Выбра…" selector text:
-     the native Google select stays fully functional underneath the label */
+     the native Google select sits on top, fully invisible by text but still
+     clickable; the badge lives strictly underneath it — no duplicated words */
   .gt-slot {
     position: relative;
     width: 58px;
     min-width: 58px;
     height: 38px;
     flex: none;
+    overflow: hidden;
   }
-  .gt-badge { display: inline-flex; }
-  .gt-slot .goog-te-gadget { width: 100%; }
-  .gt-slot .goog-te-combo {
+  .gt-badge {
+    display: flex;
     position: absolute;
     inset: 0;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .gt-slot .goog-te-gadget { width: 100%; }
+  .gt-slot .goog-te-combo {
+    color: transparent !important;
+    width: 64px;
+    position: relative;
     z-index: 2;
-    width: 100% !important;
-    max-width: 58px;
-    min-height: 38px;
     height: 38px;
+    min-height: 38px;
+    max-width: 64px;
     padding: 0;
-    font-size: 1px;      /* hide the raw gadget option text under the badge */
-    color: transparent;
-    text-shadow: none;
+    font-size: 1px;
     background: transparent;
   }
   .gt-slot .goog-te-combo::-webkit-display-combobox { display: none; }
@@ -1633,7 +1644,7 @@ body { top: 0 !important; }
 @media (max-width: 430px) {
   .brand-tag,
   .brand-sep { display: none; }
-  .brand-title { font-size: .92rem; }
+  .brand-title { font-size: .95rem; }
 }
 
 @media (max-width: 480px) {
