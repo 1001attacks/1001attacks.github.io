@@ -176,10 +176,11 @@
     rail.hidden = false;
   }
 
-  function sortedArticles() {
-    return DATA.articles.slice().sort(function (a, b) {
-      return (b.date || "").localeCompare(a.date || "");
-    });
+  /* Articles are shown strictly in the order they appear in articles.json:
+     the first element of the array is the newest article. No automatic
+     sorting by date — new articles must be prepended to the array. */
+  function orderedArticles() {
+    return DATA.articles.slice();
   }
 
   var toastTimer = null;
@@ -423,7 +424,7 @@
     if (!grid || !DATA) return; /* article page has no feed */
     grid.textContent = "";
 
-    var list = sortedArticles().filter(matchesQuery);
+    var list = orderedArticles().filter(matchesQuery);
 
     if (!list.length) {
       grid.appendChild(el("p", "status-box", query
@@ -679,7 +680,7 @@
        position locally (the old globals `idx`/`list` were removed together
        with the poster code; referencing them threw ReferenceError and left
        the reader stuck on the loading spinner) */
-    var ordered = sortedArticles();
+    var ordered = orderedArticles();
     var idx2 = -1;
     for (var oi = 0; oi < ordered.length; oi++) {
       if (ordered[oi].id === a.id) { idx2 = oi; break; }
