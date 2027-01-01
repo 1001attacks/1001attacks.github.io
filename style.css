@@ -1532,24 +1532,24 @@ body { top: 0 !important; }
     padding-bottom: .4rem;
   }
   .brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
-  .header-actions { order: 2; display: flex; align-items: center; justify-content: flex-end; flex: none; margin-left: auto; gap: .4rem; flex-wrap: nowrap; }
-  /* every control in the actions cluster is a uniform 38×38 transparent
-     circle — #search-toggle mirrors .nav-toggle exactly (no white square) */
+  .header-actions { order: 2; display: flex; align-items: center; justify-content: flex-end; flex: none; margin-left: auto; gap: 6px; flex-wrap: nowrap; }
+  /* every control in the actions cluster is a uniform 36px-tall element —
+     #search-toggle is a transparent circle like .nav-toggle (no white box) */
   .search-toggle {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     padding: 0;
     border: 1px solid var(--line-navy);
-    border-radius: 999px;
-    background: transparent;
+    border-radius: 50%;
+    background: transparent !important;
     color: #fff;
   }
-  .theme-toggle { width: 38px; height: 38px; background: transparent; }
-  .nav-toggle { width: 38px; height: 38px; background: transparent; }
+  .theme-toggle { width: 36px; height: 36px; background: transparent; }
+  .nav-toggle { width: 36px; height: 36px; background: transparent; }
 
   /* collapsible search row: fully hidden on mobile by default; it only
      appears below the masthead line once JS adds the .open class */
@@ -1560,34 +1560,35 @@ body { top: 0 !important; }
     display: block !important;
     order: 3;
     flex: 1 1 100%;
+    padding: 8px var(--pad) 10px;
   }
   .header-search {
     width: 100%;
     flex: 1 1 100%;
     min-width: 0;
     max-width: none;
-    margin: 0 0 .45rem;
+    margin: 0;
     padding-bottom: 0;
   }
   /* one tidy magnifier on the left only: drop the duplicate amber button,
      keep just the clear "×" while typing */
   .search-go { display: none; }
   .search-input {
-    height: 38px;
-    min-height: 38px;
+    height: 36px;
+    min-height: 36px;
     padding: .35rem 2.1rem .35rem 2.1rem; /* room for the clear "×" only */
     font-size: .85rem;
   }
   .search-clear { right: .3rem; }
 
-  /* compact «Язык ▾» badge instead of the truncated "Выбра…" selector text:
-     the native Google select sits on top, fully invisible by text but still
-     clickable; the badge lives strictly underneath it — no duplicated words */
+  /* compact «RU ▾» badge instead of the truncated "Выбра…" selector text:
+     the native Google select lies fully transparent ON TOP of the badge
+     (still clickable), so the two never render as duplicate words */
   .gt-slot {
     position: relative;
-    width: 58px;
-    min-width: 58px;
-    height: 38px;
+    width: 52px;
+    min-width: 52px;
+    height: 36px;
     flex: none;
     overflow: hidden;
   }
@@ -1599,44 +1600,47 @@ body { top: 0 !important; }
     justify-content: center;
     pointer-events: none;
   }
-  .gt-slot .goog-te-gadget { width: 100%; }
+  .gt-slot .goog-te-gadget { width: 100%; height: 100%; }
   .gt-slot .goog-te-combo {
-    color: transparent !important;
-    width: 64px;
-    position: relative;
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
     z-index: 2;
-    height: 38px;
-    min-height: 38px;
-    max-width: 64px;
+    border: 0;
     padding: 0;
-    font-size: 1px;
+    margin: 0;
     background: transparent;
+    font-size: 13px; /* keeps the native dropdown list readable */
   }
   .gt-slot .goog-te-combo::-webkit-display-combobox { display: none; }
   .gt-slot .goog-te-combo option { width: auto; font-size: 13px; color: #111; }
   .gt-slot::after { content: none; }
 
-  /* compact hero: title fits above the fold, feed starts right below */
-  .hero-band { padding-bottom: .7rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 0 100%); }
-  .hero { padding-top: 1.1rem; padding-bottom: 1rem; }
-  .hero-over { margin-bottom: .45rem; padding: .28rem .65rem; font-size: .6rem; letter-spacing: .2em; }
+  /* compact hero: header + cover + first headline fit on a phone's first screen */
+  .hero-band { padding-bottom: .6rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), 0 100%); }
+  .hero { padding-top: 14px; padding-bottom: 14px; }
+  .hero-over { margin-bottom: .4rem; padding: .24rem .6rem; font-size: .58rem; letter-spacing: .2em; }
   .hero-line {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     line-height: 1.25;
     max-width: none;
   }
   .hero-cta {
-    min-height: 38px;
-    margin-top: .6rem;
-    padding: .45rem 1rem;
-    font-size: .75rem;
+    height: 34px;
+    min-height: 34px;
+    margin-top: 10px;
+    padding: 0 .85rem;
+    font-size: .72rem;
   }
   /* tighten the lead-in to the «Статьи» section so the first card is visible */
   #articles > .section-head:first-of-type { margin-top: 1.5rem; }
   .section-head { margin: 1.5rem 0 1rem; }
 
   /* single-line header + hamburger menu overlay — anchors sit right under it */
-  html { scroll-padding-top: 4.8rem; }
+  html { scroll-padding-top: 3.6rem; }
 }
 
 /* very narrow phones: drop the long tag + separator and shrink the logo kegel
@@ -1670,7 +1674,6 @@ body { top: 0 !important; }
   }
   .tour-when__badge { margin-top: 0; margin-left: auto; }
 
-  .hero { padding-top: 1.1rem; padding-bottom: 1rem; } /* compact first screen */
   .hero::after { left: 70%; }
 
   .article-page { padding: 1.1rem; }

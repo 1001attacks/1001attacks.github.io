@@ -1319,6 +1319,33 @@
     else if (mq.addListener) mq.addListener(onMq);
   }
 
+  /* ---------- mobile «RU ▾» badge mirrors the Google Translate combo ----------
+     The native select sits fully transparent over the badge (style.css ≤767px),
+     so it stays functional; here we only sync the badge label with the chosen
+     language ("Выберите язык…" → "RU ▾", English → "EN ▾"). No duplicated text. */
+
+  function initGtBadge() {
+    var badge = document.querySelector(".gt-badge");
+    if (!badge) return;
+    var code = function () {
+      var combo = document.querySelector(".goog-te-combo");
+      var v = combo && combo.value ? combo.value : (/googtrans=\/ru\/([^;%]+)/i.exec(document.cookie) || [])[1];
+      return (v && v !== "undefined" && v !== "original") ? v.toUpperCase().slice(0, 2) : "RU";
+    };
+    var sync = function () { badge.textContent = code() + " \u25BE"; };
+    sync();
+    /* the combo is injected asynchronously by the Translate gadget */
+    var tries = 0;
+    var watch = setInterval(function () {
+      var combo = document.querySelector(".goog-te-combo");
+      if (combo) {
+        clearInterval(watch);
+        combo.addEventListener("change", sync);
+        sync();
+      } else if (++tries > 60) clearInterval(watch); /* give up after ~6s offline */
+    }, 100);
+  }
+
   function initNav() {
     var btn = document.getElementById("nav-toggle");
     var nav = document.getElementById("main-nav");
@@ -1426,6 +1453,7 @@
   initTheme();
   initSearch();
   initSearchToggle();
+  initGtBadge();
   initNav();
   initMailCopy();
   initReadProgress();
