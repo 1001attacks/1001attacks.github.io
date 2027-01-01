@@ -52,7 +52,7 @@ Append an object to the `articles` array:
 Rules and options:
 
 - `id` — URL slug, lowercase letters/numbers/hyphens; must be unique. The article URL becomes `article.html?id=my-new-article-slug`.
-- `category` — `technical` | `news` | `story`. The label on the rubric chip comes from the `categories` array at the top of the file (rename labels freely; there are no category filters — the feed is a single editorial stream, only the header search narrows it).
+- `category` — `technical` | `news` | `story` | `analytics`. The label on the rubric chip comes from the `categories` array at the top of the file (rename labels freely; there are no category filters — the feed is a single editorial stream, only the header search narrows it).
 - `date` — `YYYY-MM-DD`; the feed sorts by date, newest first. The first card in the list is rendered as the large "lead" card.
 - `readTime` — integer minutes, shown in the meta line.
 - `title` / `excerpt` / `body` — **write in ONE language, any language** (Russian, English, Persian, Georgian — whichever you drafted in). No translation pairs needed: the built-in Google Translate selector translates the whole site, these texts included, for every visitor. `body` is an array of HTML block strings (`<p>`, `<h2>`, `<h3>`, `<ul>/<li>`, `<ol>`, `<blockquote>`, `<strong>`, `<em>`, `<a href>`). Rendered as-is, so keep it to these tags. Long reads of 5,000–15,000 characters are what the reader view is designed for.

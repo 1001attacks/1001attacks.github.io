@@ -212,6 +212,7 @@ a, button, .video-facade { touch-action: manipulation; }
 .chip[data-cat="technical"] { border-color: var(--navy); color: var(--navy); }
 .chip[data-cat="news"]      { border-color: var(--orange); color: var(--orange-dark); }
 .chip[data-cat="story"]     { border-color: var(--navy); background: var(--navy); color: #fff; }
+.chip[data-cat="analytics"] { border-color: var(--gold); background: rgba(245, 158, 11, .12); color: var(--orange-dark); }
 
 /* PDF format badge — official registry stamp */
 .chip[data-format="pdf"] {

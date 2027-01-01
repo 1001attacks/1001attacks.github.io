@@ -765,7 +765,7 @@
      home page live search (?q=...). Accepts strings or {type,label} pairs. */
   function buildEntities(entities) {
     if (!Array.isArray(entities) || !entities.length) return null;
-    var ICONS = { country: "📍", person: "👤", athlete: "👤", tournament: "🏆", org: "🏢", organization: "🏢" };
+    var ICONS = { country: "📍", person: "👤", athlete: "👤", tournament: "🏆", org: "🏢", organization: "🏢", document: "📄" };
     var tags = [];
     entities.forEach(function (e) {
       if (typeof e === "string" && e.trim()) tags.push({ type: "", label: e.trim() });
