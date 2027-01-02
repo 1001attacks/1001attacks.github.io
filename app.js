@@ -1292,12 +1292,13 @@
     else if (mq.addListener) mq.addListener(onMq);
   }
 
-  /* ---------- system language picker (#lang-select → Yandex Translate) ----------
+  /* ---------- system language picker (#lang-select → Google Translate) ----------
      The visible UI is a native <select> (first item of .main-nav): on phones the
-     OS opens its own styled list with radio circles. Picking a foreign language
-     does NOT load any third-party script: the current page is simply opened in
-     Yandex Translate in a new browser tab, and the selector snaps back to "ru".
-     Nothing is persisted -- no cookies, no counters, no trackers (152-FZ). */
+     OS opens its own styled list with radio circles. Translation happens inside
+     the current page via Google Translate, but the third-party script is loaded
+     LAZILY: nothing is requested from Google when the site merely opens -- the
+     widget script is injected only after the user explicitly picks a foreign
+     language. Picking "ru" clears the googtrans cookie and resets the page. */
 
   var LANG_LIST = ["ru", "en", "es", "fr", "tr", "de", "ar", "it", "pt", "ja"];
 
@@ -1307,20 +1308,110 @@
     return "ru";
   }
 
-  /* open the current page in Yandex Translate (new tab), then reset the
-     selector to Russian right away */
-  function openYandexTranslate(lang) {
-  var url = "https://translate." + "yandex.ru/translate?url=" + encodeURIComponent(window.location.href) + "&lang=ru-" + lang;
-  window.open(url, "_blank", "noopener");
+  /* simple first-party cookie helpers (path=/ so googtrans applies site-wide) */
+  function setCookie(name, value, days) {
+    var c = name + "=" + encodeURIComponent(value) + "; path=/; max-age=" +
+      (days ? days * 86400 : 60 * 60 * 24 * 365) + "; SameSite=Lax";
+    try { document.cookie = c; } catch (e) { /* ignore */ }
+  }
+
+  function deleteCookie(name) {
+    try {
+      document.cookie = name + "=; path=/; max-age=0";
+      document.cookie = name + "=; path=/; domain=" + location.hostname + "; max-age=0";
+    } catch (e) { /* ignore */ }
+  }
+
+  /* hide the Google toolbar that gets injected at the top of the page */
+  function hideGoogleBar() {
+    var banner = document.querySelector(".goog-te-banner-frame");
+    if (banner) banner.style.display = "none";
+    var skip = document.querySelectorAll(".skiptranslate");
+    for (var i = 0; i < skip.length; i++) skip[i].style.display = "none";
+    document.body.style.top = "0";
+  }
+
+  /* Google Translate callback: runs once element.js has been lazily loaded */
+  window.googleTranslateElementInit = function () {
+    try {
+      new google.translate.TranslateElement({
+        pageLanguage: "ru",
+        includedLanguages: "en,es,fr,tr,de,ar,it,pt,ja",
+        autoDisplay: false
+      }, "google_translate_element");
+    } catch (e) { /* widget unavailable -- silently give up */ }
+    hideGoogleBar();
+  };
+
+  var gtLoading = false;
+
+  /* lazily inject the Google Translate element script (only on user click) */
+  function loadGoogleTranslate() {
+    if (window.google && window.google.translate) return true;
+    if (gtLoading) return false;
+    gtLoading = true;
+    var s = document.createElement("script");
+    s.src = "https://translate.google." + "com/translate_a/element.js?cb=googleTranslateElementInit";
+    s.async = true;
+    document.body.appendChild(s);
+    return false;
+  }
+
+  /* wait (briefly) for the widget's hidden <select class="goog-te-combo"> and
+     switch it to the requested language, firing "change" so Google re-renders */
+  function setGoogCombo(lang, attempts) {
+    attempts = attempts || 0;
+    var combo = document.querySelector(".goog-te-combo");
+    if (combo) {
+      combo.value = lang;
+      var ev;
+      try { ev = new Event("change", { bubbles: true }); }
+      catch (e) {
+        ev = document.createEvent("HTMLEvents");
+        ev.initEvent("change", true, false);
+      }
+      combo.dispatchEvent(ev);
+      setTimeout(hideGoogleBar, 300);
+      return;
+    }
+    if (attempts < 40) {
+      setTimeout(function () { setGoogCombo(lang, attempts + 1); }, 250);
+    }
+  }
+
+  /* translate the current page in place (no new tab) */
+  function openGoogleTranslate(lang) {
+    setCookie("googtrans", "/ru/" + lang);
+    if (loadGoogleTranslate()) setGoogCombo(lang);
+    /* keep the visible select in sync with the active translation */
+    var sel = document.getElementById("lang-select");
+    if (sel) sel.value = lang;
+    var badge = document.getElementById("lang-code");
+    if (badge) badge.textContent = lang.toUpperCase().slice(0, 2);
+    try { sessionStorage.setItem("site-lang", lang); } catch (e) { /* ignore */ }
+  }
+
+  /* reset back to Russian: drop the cookie and undo an active translation */
+  function resetGoogleTranslate() {
+    deleteCookie("googtrans");
+    var combo = document.querySelector(".goog-te-combo");
+    if (combo) {
+      combo.value = "";
+      var ev;
+      try { ev = new Event("change", { bubbles: true }); }
+      catch (e) {
+        ev = document.createEvent("HTMLEvents");
+        ev.initEvent("change", true, false);
+      }
+      combo.dispatchEvent(ev);
+    }
+    hideGoogleBar();
     var sel = document.getElementById("lang-select");
     if (sel) sel.value = "ru";
     try { sessionStorage.setItem("site-lang", "ru"); } catch (e) { /* ignore */ }
     var badge = document.getElementById("lang-code");
     if (badge) badge.textContent = "RU";
   }
-
-  /* kept for reference: the site itself is always served in Russian, foreign
-     languages are handled externally via openYandexTranslate() above */
 
   function initLangPicker() {
     var sel = document.getElementById("lang-select");
@@ -1336,7 +1427,7 @@
     if (sel) {
       /* the site itself is always served in Russian: reset any stale value */
       sel.value = "ru";
-      /* badge sync only — opening Yandex Translate is handled by the single
+      /* badge sync only — in-page Google Translate is handled by the single
          delegated document "change" listener at the end of this file */
       sel.addEventListener("change", syncBadge);
     }
@@ -1438,17 +1529,16 @@
     initArticle();
   }
 
-  /* ---------- delegated change handler for #lang-select → Yandex Translate ----------
-     Single document-level listener: picking a foreign language opens the current
-     page in Yandex Translate in a new tab, then the selector resets back to "ru". */
+  /* ---------- delegated change handler for #lang-select → Google Translate ----------
+     Single document-level listener: picking a foreign language lazily loads the
+     Google Translate widget and translates the current page in place; picking
+     "ru" clears the googtrans cookie and resets the translation. */
   document.addEventListener("change", function (e) {
     var sel = e.target;
     if (!sel || sel.id !== "lang-select") return;
     var lang = (sel.value || "ru").toLowerCase();
     if (LANG_LIST.indexOf(lang) === -1) lang = "ru";
-    if (lang !== "ru") openYandexTranslate(lang); /* opens tab + resets select to "ru" */
-    else sel.value = "ru";
-    var badge = document.getElementById("lang-code");
-    if (badge) badge.textContent = "RU";
+    if (lang !== "ru") openGoogleTranslate(lang); /* lazy load + in-page translate */
+    else resetGoogleTranslate(); /* clears cookie + resets translation */
   });
 })();
